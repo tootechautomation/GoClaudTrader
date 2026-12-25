@@ -1,0 +1,3882 @@
+[
+  {
+    "Date": "20190712 09:30:00 US/Eastern",
+    "Open": 10.3,
+    "High": 10.32,
+    "Low": 10.27,
+    "Close": 10.31,
+    "Volume": 148770,
+    "Wap": 10.2958,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 09:31:00 US/Eastern",
+    "Open": 10.33,
+    "High": 10.36,
+    "Low": 10.33,
+    "Close": 10.36,
+    "Volume": 224625,
+    "Wap": 10.3355333,
+    "BarCount": 26
+  },
+  {
+    "Date": "20190712 09:32:00 US/Eastern",
+    "Open": 10.36,
+    "High": 10.39,
+    "Low": 10.35,
+    "Close": 10.39,
+    "Volume": 66480,
+    "Wap": 10.3767333,
+    "BarCount": 35
+  },
+  {
+    "Date": "20190712 09:33:00 US/Eastern",
+    "Open": 10.39,
+    "High": 10.41,
+    "Low": 10.38,
+    "Close": 10.41,
+    "Volume": 118350,
+    "Wap": 10.3888,
+    "BarCount": 28
+  },
+  {
+    "Date": "20190712 09:34:00 US/Eastern",
+    "Open": 10.41,
+    "High": 10.43,
+    "Low": 10.38,
+    "Close": 10.42,
+    "Volume": 24990,
+    "Wap": 10.4078,
+    "BarCount": 12
+  },
+  {
+    "Date": "20190712 09:35:00 US/Eastern",
+    "Open": 10.4,
+    "High": 10.42,
+    "Low": 10.4,
+    "Close": 10.42,
+    "Volume": 83805,
+    "Wap": 10.4125333,
+    "BarCount": 27
+  },
+  {
+    "Date": "20190712 09:36:00 US/Eastern",
+    "Open": 10.42,
+    "High": 10.43,
+    "Low": 10.4,
+    "Close": 10.42,
+    "Volume": 41685,
+    "Wap": 10.4150666,
+    "BarCount": 20
+  },
+  {
+    "Date": "20190712 09:37:00 US/Eastern",
+    "Open": 10.43,
+    "High": 10.44,
+    "Low": 10.42,
+    "Close": 10.42,
+    "Volume": 102315,
+    "Wap": 10.4262666,
+    "BarCount": 34
+  },
+  {
+    "Date": "20190712 09:38:00 US/Eastern",
+    "Open": 10.44,
+    "High": 10.45,
+    "Low": 10.43,
+    "Close": 10.44,
+    "Volume": 64425,
+    "Wap": 10.4390666,
+    "BarCount": 22
+  },
+  {
+    "Date": "20190712 09:39:00 US/Eastern",
+    "Open": 10.46,
+    "High": 10.53,
+    "Low": 10.45,
+    "Close": 10.53,
+    "Volume": 175290,
+    "Wap": 10.4874666,
+    "BarCount": 50
+  },
+  {
+    "Date": "20190712 09:40:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.54,
+    "Low": 10.52,
+    "Close": 10.53,
+    "Volume": 55650,
+    "Wap": 10.5306666,
+    "BarCount": 23
+  },
+  {
+    "Date": "20190712 09:41:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.53,
+    "Low": 10.5,
+    "Close": 10.53,
+    "Volume": 53265,
+    "Wap": 10.5162,
+    "BarCount": 18
+  },
+  {
+    "Date": "20190712 09:42:00 US/Eastern",
+    "Open": 10.53,
+    "High": 10.54,
+    "Low": 10.52,
+    "Close": 10.53,
+    "Volume": 79305,
+    "Wap": 10.5310666,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 09:43:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.55,
+    "Low": 10.53,
+    "Close": 10.55,
+    "Volume": 64845,
+    "Wap": 10.5427333,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 09:44:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.55,
+    "Low": 10.52,
+    "Close": 10.55,
+    "Volume": 29175,
+    "Wap": 10.5282,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 09:45:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.56,
+    "Low": 10.55,
+    "Close": 10.55,
+    "Volume": 18000,
+    "Wap": 10.5532,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 09:46:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.6,
+    "Low": 10.55,
+    "Close": 10.58,
+    "Volume": 22770,
+    "Wap": 10.5707333,
+    "BarCount": 13
+  },
+  {
+    "Date": "20190712 09:47:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.62,
+    "Low": 10.59,
+    "Close": 10.61,
+    "Volume": 49125,
+    "Wap": 10.6011333,
+    "BarCount": 13
+  },
+  {
+    "Date": "20190712 09:48:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.61,
+    "Low": 10.61,
+    "Close": 10.61,
+    "Volume": 43455,
+    "Wap": 10.612,
+    "BarCount": 18
+  },
+  {
+    "Date": "20190712 09:49:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.59,
+    "Close": 10.61,
+    "Volume": 42165,
+    "Wap": 10.6076666,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 09:50:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.61,
+    "Low": 10.59,
+    "Close": 10.59,
+    "Volume": 46980,
+    "Wap": 10.5905333,
+    "BarCount": 25
+  },
+  {
+    "Date": "20190712 09:51:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.59,
+    "Low": 10.57,
+    "Close": 10.59,
+    "Volume": 23295,
+    "Wap": 10.5858666,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 09:52:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.61,
+    "Low": 10.6,
+    "Close": 10.61,
+    "Volume": 46710,
+    "Wap": 10.6066,
+    "BarCount": 12
+  },
+  {
+    "Date": "20190712 09:53:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.61,
+    "Low": 10.58,
+    "Close": 10.6,
+    "Volume": 59850,
+    "Wap": 10.6051333,
+    "BarCount": 26
+  },
+  {
+    "Date": "20190712 09:54:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.63,
+    "Low": 10.6,
+    "Close": 10.61,
+    "Volume": 78405,
+    "Wap": 10.6148666,
+    "BarCount": 29
+  },
+  {
+    "Date": "20190712 09:55:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.61,
+    "Low": 10.59,
+    "Close": 10.59,
+    "Volume": 31500,
+    "Wap": 10.6026,
+    "BarCount": 16
+  },
+  {
+    "Date": "20190712 09:56:00 US/Eastern",
+    "Open": 10.58,
+    "High": 10.6,
+    "Low": 10.57,
+    "Close": 10.59,
+    "Volume": 32805,
+    "Wap": 10.5827333,
+    "BarCount": 17
+  },
+  {
+    "Date": "20190712 09:57:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.6,
+    "Low": 10.59,
+    "Close": 10.6,
+    "Volume": 11250,
+    "Wap": 10.5923333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 09:58:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.59,
+    "Low": 10.58,
+    "Close": 10.59,
+    "Volume": 55425,
+    "Wap": 10.5850666,
+    "BarCount": 32
+  },
+  {
+    "Date": "20190712 09:59:00 US/Eastern",
+    "Open": 10.58,
+    "High": 10.6,
+    "Low": 10.58,
+    "Close": 10.58,
+    "Volume": 75975,
+    "Wap": 10.5898666,
+    "BarCount": 27
+  },
+  {
+    "Date": "20190712 10:00:00 US/Eastern",
+    "Open": 10.58,
+    "High": 10.6,
+    "Low": 10.58,
+    "Close": 10.59,
+    "Volume": 62430,
+    "Wap": 10.5895333,
+    "BarCount": 34
+  },
+  {
+    "Date": "20190712 10:01:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.59,
+    "Low": 10.56,
+    "Close": 10.58,
+    "Volume": 96780,
+    "Wap": 10.5730666,
+    "BarCount": 49
+  },
+  {
+    "Date": "20190712 10:02:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.61,
+    "Low": 10.59,
+    "Close": 10.6,
+    "Volume": 132060,
+    "Wap": 10.6018,
+    "BarCount": 55
+  },
+  {
+    "Date": "20190712 10:03:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.62,
+    "Low": 10.6,
+    "Close": 10.61,
+    "Volume": 200700,
+    "Wap": 10.6134,
+    "BarCount": 106
+  },
+  {
+    "Date": "20190712 10:04:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.63,
+    "Low": 10.59,
+    "Close": 10.62,
+    "Volume": 65970,
+    "Wap": 10.6025333,
+    "BarCount": 24
+  },
+  {
+    "Date": "20190712 10:05:00 US/Eastern",
+    "Open": 10.63,
+    "High": 10.63,
+    "Low": 10.62,
+    "Close": 10.63,
+    "Volume": 64365,
+    "Wap": 10.6313333,
+    "BarCount": 35
+  },
+  {
+    "Date": "20190712 10:06:00 US/Eastern",
+    "Open": 10.63,
+    "High": 10.64,
+    "Low": 10.62,
+    "Close": 10.63,
+    "Volume": 44595,
+    "Wap": 10.6306,
+    "BarCount": 16
+  },
+  {
+    "Date": "20190712 10:07:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.62,
+    "Close": 10.62,
+    "Volume": 3000,
+    "Wap": 10.62,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 10:08:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.64,
+    "Low": 10.62,
+    "Close": 10.64,
+    "Volume": 82560,
+    "Wap": 10.6343333,
+    "BarCount": 35
+  },
+  {
+    "Date": "20190712 10:09:00 US/Eastern",
+    "Open": 10.64,
+    "High": 10.65,
+    "Low": 10.64,
+    "Close": 10.65,
+    "Volume": 57330,
+    "Wap": 10.6450666,
+    "BarCount": 35
+  },
+  {
+    "Date": "20190712 10:10:00 US/Eastern",
+    "Open": 10.63,
+    "High": 10.63,
+    "Low": 10.61,
+    "Close": 10.62,
+    "Volume": 32445,
+    "Wap": 10.6206,
+    "BarCount": 19
+  },
+  {
+    "Date": "20190712 10:11:00 US/Eastern",
+    "Open": 10.63,
+    "High": 10.63,
+    "Low": 10.59,
+    "Close": 10.6,
+    "Volume": 52815,
+    "Wap": 10.6098666,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 10:12:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.62,
+    "Low": 10.59,
+    "Close": 10.62,
+    "Volume": 32730,
+    "Wap": 10.6022666,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 10:13:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.62,
+    "Low": 10.6,
+    "Close": 10.62,
+    "Volume": 24510,
+    "Wap": 10.6138,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 10:14:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.59,
+    "Low": 10.59,
+    "Close": 10.59,
+    "Volume": 4440,
+    "Wap": 10.5916,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 10:15:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.59,
+    "Low": 10.56,
+    "Close": 10.57,
+    "Volume": 32565,
+    "Wap": 10.5748,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 10:16:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.53,
+    "Close": 10.53,
+    "Volume": 136590,
+    "Wap": 10.5473333,
+    "BarCount": 37
+  },
+  {
+    "Date": "20190712 10:17:00 US/Eastern",
+    "Open": 10.53,
+    "High": 10.55,
+    "Low": 10.53,
+    "Close": 10.55,
+    "Volume": 67215,
+    "Wap": 10.5355333,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 10:18:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.55,
+    "Low": 10.54,
+    "Close": 10.55,
+    "Volume": 57960,
+    "Wap": 10.5428666,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 10:19:00 US/Eastern",
+    "Open": 10.56,
+    "High": 10.56,
+    "Low": 10.56,
+    "Close": 10.56,
+    "Volume": 13200,
+    "Wap": 10.5596666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 10:20:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.55,
+    "Low": 10.54,
+    "Close": 10.54,
+    "Volume": 19950,
+    "Wap": 10.5444,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 10:21:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.55,
+    "Low": 10.53,
+    "Close": 10.55,
+    "Volume": 14400,
+    "Wap": 10.538,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 10:22:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.56,
+    "Low": 10.55,
+    "Close": 10.56,
+    "Volume": 7500,
+    "Wap": 10.5537333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 10:23:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.55,
+    "Close": 10.55,
+    "Volume": 56415,
+    "Wap": 10.5560666,
+    "BarCount": 29
+  },
+  {
+    "Date": "20190712 10:24:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.55,
+    "Low": 10.54,
+    "Close": 10.55,
+    "Volume": 15315,
+    "Wap": 10.5497333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 10:25:00 US/Eastern",
+    "Open": 10.53,
+    "High": 10.53,
+    "Low": 10.51,
+    "Close": 10.52,
+    "Volume": 82110,
+    "Wap": 10.5199333,
+    "BarCount": 45
+  },
+  {
+    "Date": "20190712 10:26:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.52,
+    "Low": 10.5,
+    "Close": 10.5,
+    "Volume": 44850,
+    "Wap": 10.5116666,
+    "BarCount": 24
+  },
+  {
+    "Date": "20190712 10:27:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.52,
+    "Low": 10.51,
+    "Close": 10.52,
+    "Volume": 7485,
+    "Wap": 10.5178,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 10:28:00 US/Eastern",
+    "Open": 10.53,
+    "High": 10.53,
+    "Low": 10.52,
+    "Close": 10.53,
+    "Volume": 7500,
+    "Wap": 10.5271333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 10:29:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.55,
+    "Low": 10.53,
+    "Close": 10.53,
+    "Volume": 31500,
+    "Wap": 10.5398666,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 10:30:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.55,
+    "Low": 10.54,
+    "Close": 10.55,
+    "Volume": 11820,
+    "Wap": 10.5467333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 10:31:00 US/Eastern",
+    "Open": 10.53,
+    "High": 10.53,
+    "Low": 10.52,
+    "Close": 10.53,
+    "Volume": 209175,
+    "Wap": 10.5288666,
+    "BarCount": 115
+  },
+  {
+    "Date": "20190712 10:32:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.52,
+    "Low": 10.51,
+    "Close": 10.51,
+    "Volume": 18945,
+    "Wap": 10.5194666,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 10:33:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.51,
+    "Low": 10.51,
+    "Close": 10.51,
+    "Volume": 0,
+    "Wap": 10.5093333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 10:34:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.53,
+    "Low": 10.51,
+    "Close": 10.53,
+    "Volume": 14250,
+    "Wap": 10.5211333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 10:35:00 US/Eastern",
+    "Open": 10.53,
+    "High": 10.54,
+    "Low": 10.53,
+    "Close": 10.53,
+    "Volume": 40320,
+    "Wap": 10.5331333,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 10:36:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.54,
+    "Low": 10.52,
+    "Close": 10.54,
+    "Volume": 3525,
+    "Wap": 10.5297333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 10:37:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.56,
+    "Low": 10.55,
+    "Close": 10.56,
+    "Volume": 16500,
+    "Wap": 10.5532666,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 10:38:00 US/Eastern",
+    "Open": 10.56,
+    "High": 10.56,
+    "Low": 10.53,
+    "Close": 10.53,
+    "Volume": 23880,
+    "Wap": 10.538,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 10:39:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.53,
+    "Low": 10.52,
+    "Close": 10.52,
+    "Volume": 18150,
+    "Wap": 10.5252666,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 10:40:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.52,
+    "Low": 10.51,
+    "Close": 10.51,
+    "Volume": 10875,
+    "Wap": 10.5139333,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 10:41:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.52,
+    "Low": 10.5,
+    "Close": 10.51,
+    "Volume": 36750,
+    "Wap": 10.5047333,
+    "BarCount": 13
+  },
+  {
+    "Date": "20190712 10:42:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.5,
+    "Low": 10.49,
+    "Close": 10.49,
+    "Volume": 6030,
+    "Wap": 10.4933333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 10:43:00 US/Eastern",
+    "Open": 10.49,
+    "High": 10.49,
+    "Low": 10.49,
+    "Close": 10.49,
+    "Volume": 18000,
+    "Wap": 10.491,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 10:44:00 US/Eastern",
+    "Open": 10.48,
+    "High": 10.48,
+    "Low": 10.46,
+    "Close": 10.46,
+    "Volume": 33600,
+    "Wap": 10.4715333,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 10:45:00 US/Eastern",
+    "Open": 10.46,
+    "High": 10.46,
+    "Low": 10.46,
+    "Close": 10.46,
+    "Volume": 16260,
+    "Wap": 10.4586666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 10:46:00 US/Eastern",
+    "Open": 10.45,
+    "High": 10.45,
+    "Low": 10.45,
+    "Close": 10.45,
+    "Volume": 4500,
+    "Wap": 10.4515333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 10:47:00 US/Eastern",
+    "Open": 10.48,
+    "High": 10.49,
+    "Low": 10.48,
+    "Close": 10.49,
+    "Volume": 19950,
+    "Wap": 10.4846,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 10:48:00 US/Eastern",
+    "Open": 10.49,
+    "High": 10.49,
+    "Low": 10.49,
+    "Close": 10.49,
+    "Volume": 4500,
+    "Wap": 10.4862,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 10:49:00 US/Eastern",
+    "Open": 10.49,
+    "High": 10.5,
+    "Low": 10.48,
+    "Close": 10.5,
+    "Volume": 29055,
+    "Wap": 10.4947333,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 10:50:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.51,
+    "Low": 10.5,
+    "Close": 10.51,
+    "Volume": 19800,
+    "Wap": 10.5013333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 10:51:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.52,
+    "Low": 10.51,
+    "Close": 10.52,
+    "Volume": 13500,
+    "Wap": 10.5126666,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 10:52:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.52,
+    "Low": 10.5,
+    "Close": 10.51,
+    "Volume": 14805,
+    "Wap": 10.5124666,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 10:53:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.51,
+    "Low": 10.5,
+    "Close": 10.51,
+    "Volume": 6585,
+    "Wap": 10.5055333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 10:54:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.51,
+    "Low": 10.51,
+    "Close": 10.51,
+    "Volume": 1500,
+    "Wap": 10.5093333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 10:55:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.51,
+    "Low": 10.5,
+    "Close": 10.51,
+    "Volume": 9480,
+    "Wap": 10.5064,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 10:56:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.51,
+    "Low": 10.5,
+    "Close": 10.5,
+    "Volume": 14370,
+    "Wap": 10.5043333,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 10:57:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.5,
+    "Low": 10.5,
+    "Close": 10.5,
+    "Volume": 0,
+    "Wap": 10.5,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 10:58:00 US/Eastern",
+    "Open": 10.47,
+    "High": 10.47,
+    "Low": 10.47,
+    "Close": 10.47,
+    "Volume": 13020,
+    "Wap": 10.4708,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 10:59:00 US/Eastern",
+    "Open": 10.49,
+    "High": 10.49,
+    "Low": 10.48,
+    "Close": 10.48,
+    "Volume": 9750,
+    "Wap": 10.4862666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:00:00 US/Eastern",
+    "Open": 10.47,
+    "High": 10.47,
+    "Low": 10.47,
+    "Close": 10.47,
+    "Volume": 20700,
+    "Wap": 10.4681333,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 11:01:00 US/Eastern",
+    "Open": 10.47,
+    "High": 10.49,
+    "Low": 10.47,
+    "Close": 10.49,
+    "Volume": 9000,
+    "Wap": 10.4806,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 11:02:00 US/Eastern",
+    "Open": 10.49,
+    "High": 10.5,
+    "Low": 10.49,
+    "Close": 10.5,
+    "Volume": 3300,
+    "Wap": 10.4964666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:03:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.5,
+    "Low": 10.5,
+    "Close": 10.5,
+    "Volume": 5610,
+    "Wap": 10.4974,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:04:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.5,
+    "Low": 10.49,
+    "Close": 10.49,
+    "Volume": 6750,
+    "Wap": 10.4916666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 11:05:00 US/Eastern",
+    "Open": 10.48,
+    "High": 10.48,
+    "Low": 10.47,
+    "Close": 10.48,
+    "Volume": 4500,
+    "Wap": 10.4765333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 11:06:00 US/Eastern",
+    "Open": 10.49,
+    "High": 10.49,
+    "Low": 10.49,
+    "Close": 10.49,
+    "Volume": 1500,
+    "Wap": 10.4907333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:07:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.5,
+    "Low": 10.5,
+    "Close": 10.5,
+    "Volume": 1500,
+    "Wap": 10.4953333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:08:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.51,
+    "Low": 10.51,
+    "Close": 10.51,
+    "Volume": 16005,
+    "Wap": 10.5066,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 11:09:00 US/Eastern",
+    "Open": 10.5,
+    "High": 10.5,
+    "Low": 10.5,
+    "Close": 10.5,
+    "Volume": 1500,
+    "Wap": 10.5026666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:10:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.52,
+    "Low": 10.51,
+    "Close": 10.52,
+    "Volume": 5250,
+    "Wap": 10.5166666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 11:11:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.52,
+    "Low": 10.51,
+    "Close": 10.52,
+    "Volume": 13200,
+    "Wap": 10.5182666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 11:12:00 US/Eastern",
+    "Open": 10.52,
+    "High": 10.52,
+    "Low": 10.52,
+    "Close": 10.52,
+    "Volume": 0,
+    "Wap": 10.5186666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 11:13:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.51,
+    "Low": 10.51,
+    "Close": 10.51,
+    "Volume": 2700,
+    "Wap": 10.5079333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:14:00 US/Eastern",
+    "Open": 10.51,
+    "High": 10.52,
+    "Low": 10.51,
+    "Close": 10.52,
+    "Volume": 8400,
+    "Wap": 10.5178666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 11:15:00 US/Eastern",
+    "Open": 10.53,
+    "High": 10.53,
+    "Low": 10.53,
+    "Close": 10.53,
+    "Volume": 56760,
+    "Wap": 10.5344,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 11:16:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.54,
+    "Low": 10.54,
+    "Close": 10.54,
+    "Volume": 7500,
+    "Wap": 10.5376,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 11:17:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.55,
+    "Low": 10.54,
+    "Close": 10.55,
+    "Volume": 25725,
+    "Wap": 10.5422,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 11:18:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.55,
+    "Low": 10.54,
+    "Close": 10.55,
+    "Volume": 4470,
+    "Wap": 10.5439333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:19:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.57,
+    "Low": 10.55,
+    "Close": 10.56,
+    "Volume": 65160,
+    "Wap": 10.5608666,
+    "BarCount": 22
+  },
+  {
+    "Date": "20190712 11:20:00 US/Eastern",
+    "Open": 10.56,
+    "High": 10.56,
+    "Low": 10.54,
+    "Close": 10.54,
+    "Volume": 58650,
+    "Wap": 10.5564666,
+    "BarCount": 31
+  },
+  {
+    "Date": "20190712 11:21:00 US/Eastern",
+    "Open": 10.54,
+    "High": 10.55,
+    "Low": 10.53,
+    "Close": 10.53,
+    "Volume": 33000,
+    "Wap": 10.5472666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 11:22:00 US/Eastern",
+    "Open": 10.55,
+    "High": 10.56,
+    "Low": 10.55,
+    "Close": 10.56,
+    "Volume": 3000,
+    "Wap": 10.5526666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:23:00 US/Eastern",
+    "Open": 10.56,
+    "High": 10.56,
+    "Low": 10.55,
+    "Close": 10.55,
+    "Volume": 3000,
+    "Wap": 10.5534,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:24:00 US/Eastern",
+    "Open": 10.56,
+    "High": 10.57,
+    "Low": 10.56,
+    "Close": 10.57,
+    "Volume": 3000,
+    "Wap": 10.564,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:25:00 US/Eastern",
+    "Open": 10.56,
+    "High": 10.56,
+    "Low": 10.56,
+    "Close": 10.56,
+    "Volume": 12990,
+    "Wap": 10.5582666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 11:26:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.57,
+    "Close": 10.57,
+    "Volume": 18000,
+    "Wap": 10.5665333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 11:27:00 US/Eastern",
+    "Open": 10.56,
+    "High": 10.57,
+    "Low": 10.56,
+    "Close": 10.57,
+    "Volume": 8310,
+    "Wap": 10.5649333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 11:28:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.56,
+    "Close": 10.57,
+    "Volume": 19500,
+    "Wap": 10.5677333,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 11:29:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.56,
+    "Close": 10.57,
+    "Volume": 34800,
+    "Wap": 10.5663333,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 11:30:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.56,
+    "Close": 10.57,
+    "Volume": 15750,
+    "Wap": 10.5656666,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 11:31:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.56,
+    "Close": 10.57,
+    "Volume": 1500,
+    "Wap": 10.5650666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:32:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.57,
+    "Low": 10.57,
+    "Close": 10.57,
+    "Volume": 1500,
+    "Wap": 10.568,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:33:00 US/Eastern",
+    "Open": 10.57,
+    "High": 10.58,
+    "Low": 10.57,
+    "Close": 10.58,
+    "Volume": 12300,
+    "Wap": 10.5768666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 11:34:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.59,
+    "Low": 10.58,
+    "Close": 10.59,
+    "Volume": 23640,
+    "Wap": 10.5857333,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 11:35:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.6,
+    "Low": 10.59,
+    "Close": 10.6,
+    "Volume": 12750,
+    "Wap": 10.5971333,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 11:36:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.61,
+    "Low": 10.59,
+    "Close": 10.61,
+    "Volume": 31710,
+    "Wap": 10.6008,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 11:37:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.62,
+    "Low": 10.6,
+    "Close": 10.6,
+    "Volume": 18000,
+    "Wap": 10.6077333,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 11:38:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.59,
+    "Low": 10.59,
+    "Close": 10.59,
+    "Volume": 3675,
+    "Wap": 10.5913333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:39:00 US/Eastern",
+    "Open": 10.58,
+    "High": 10.58,
+    "Low": 10.57,
+    "Close": 10.57,
+    "Volume": 3000,
+    "Wap": 10.5783333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:40:00 US/Eastern",
+    "Open": 10.58,
+    "High": 10.58,
+    "Low": 10.58,
+    "Close": 10.58,
+    "Volume": 1500,
+    "Wap": 10.584,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:41:00 US/Eastern",
+    "Open": 10.58,
+    "High": 10.59,
+    "Low": 10.58,
+    "Close": 10.59,
+    "Volume": 6000,
+    "Wap": 10.5831333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:42:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.6,
+    "Low": 10.59,
+    "Close": 10.59,
+    "Volume": 18000,
+    "Wap": 10.5967333,
+    "BarCount": 12
+  },
+  {
+    "Date": "20190712 11:43:00 US/Eastern",
+    "Open": 10.59,
+    "High": 10.59,
+    "Low": 10.59,
+    "Close": 10.59,
+    "Volume": 3000,
+    "Wap": 10.5924666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:44:00 US/Eastern",
+    "Open": 10.6,
+    "High": 10.62,
+    "Low": 10.6,
+    "Close": 10.62,
+    "Volume": 7500,
+    "Wap": 10.6187333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 11:45:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.62,
+    "Close": 10.62,
+    "Volume": 10500,
+    "Wap": 10.6198666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 11:46:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.61,
+    "Close": 10.61,
+    "Volume": 12750,
+    "Wap": 10.6150666,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 11:47:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.61,
+    "Low": 10.61,
+    "Close": 10.61,
+    "Volume": 1500,
+    "Wap": 10.6097333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:48:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.61,
+    "Close": 10.62,
+    "Volume": 16980,
+    "Wap": 10.6150666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 11:49:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.61,
+    "Low": 10.61,
+    "Close": 10.61,
+    "Volume": 54645,
+    "Wap": 10.6136,
+    "BarCount": 21
+  },
+  {
+    "Date": "20190712 11:50:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.61,
+    "Low": 10.61,
+    "Close": 10.61,
+    "Volume": 16500,
+    "Wap": 10.6107333,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 11:51:00 US/Eastern",
+    "Open": 10.61,
+    "High": 10.62,
+    "Low": 10.61,
+    "Close": 10.62,
+    "Volume": 3000,
+    "Wap": 10.6173333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:52:00 US/Eastern",
+    "Open": 10.63,
+    "High": 10.63,
+    "Low": 10.63,
+    "Close": 10.63,
+    "Volume": 56295,
+    "Wap": 10.6327333,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 11:53:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.62,
+    "Close": 10.62,
+    "Volume": 5010,
+    "Wap": 10.6196,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 11:54:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.62,
+    "Close": 10.62,
+    "Volume": 8385,
+    "Wap": 10.6195333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 11:55:00 US/Eastern",
+    "Open": 10.62,
+    "High": 10.62,
+    "Low": 10.62,
+    "Close": 10.62,
+    "Volume": 4500,
+    "Wap": 10.6191333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 11:56:00 US/Eastern",
+    "Open": 10.63,
+    "High": 10.63,
+    "Low": 10.63,
+    "Close": 10.63,
+    "Volume": 35955,
+    "Wap": 10.6322666,
+    "BarCount": 18
+  },
+  {
+    "Date": "20190712 11:57:00 US/Eastern",
+    "Open": 10.64,
+    "High": 10.64,
+    "Low": 10.64,
+    "Close": 10.64,
+    "Volume": 94200,
+    "Wap": 10.6413333,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 11:58:00 US/Eastern",
+    "Open": 10.64,
+    "High": 10.65,
+    "Low": 10.64,
+    "Close": 10.64,
+    "Volume": 193860,
+    "Wap": 10.6443333,
+    "BarCount": 36
+  },
+  {
+    "Date": "20190712 11:59:00 US/Eastern",
+    "Open": 10.65,
+    "High": 10.65,
+    "Low": 10.64,
+    "Close": 10.65,
+    "Volume": 6000,
+    "Wap": 10.6504666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:00:00 US/Eastern",
+    "Open": 10.64,
+    "High": 10.65,
+    "Low": 10.64,
+    "Close": 10.64,
+    "Volume": 19500,
+    "Wap": 10.6400666,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 12:01:00 US/Eastern",
+    "Open": 10.64,
+    "High": 10.64,
+    "Low": 10.64,
+    "Close": 10.64,
+    "Volume": 3750,
+    "Wap": 10.6376,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 12:02:00 US/Eastern",
+    "Open": 10.65,
+    "High": 10.66,
+    "Low": 10.64,
+    "Close": 10.66,
+    "Volume": 27030,
+    "Wap": 10.6564666,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 12:03:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.67,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 170550,
+    "Wap": 10.6654666,
+    "BarCount": 74
+  },
+  {
+    "Date": "20190712 12:04:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.65,
+    "Close": 10.66,
+    "Volume": 4500,
+    "Wap": 10.6594666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:05:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 1500,
+    "Wap": 10.66,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:06:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.66,
+    "Close": 10.67,
+    "Volume": 29835,
+    "Wap": 10.6686666,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 12:07:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 39630,
+    "Wap": 10.6738666,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 12:08:00 US/Eastern",
+    "Open": 10.65,
+    "High": 10.66,
+    "Low": 10.65,
+    "Close": 10.66,
+    "Volume": 9600,
+    "Wap": 10.6546,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 12:09:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.67,
+    "Low": 10.65,
+    "Close": 10.66,
+    "Volume": 34530,
+    "Wap": 10.6576666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 12:10:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 3000,
+    "Wap": 10.6666666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:11:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 3000,
+    "Wap": 10.6645333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:12:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 9000,
+    "Wap": 10.6566666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 12:13:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 0,
+    "Wap": 10.656,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 12:14:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.65,
+    "Close": 10.66,
+    "Volume": 7230,
+    "Wap": 10.6565333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:15:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.68,
+    "Low": 10.67,
+    "Close": 10.68,
+    "Volume": 20640,
+    "Wap": 10.6727333,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 12:16:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 66000,
+    "Wap": 10.6813333,
+    "BarCount": 29
+  },
+  {
+    "Date": "20190712 12:17:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 3705,
+    "Wap": 10.6773333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:18:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.69,
+    "Volume": 55080,
+    "Wap": 10.6884666,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 12:19:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 62940,
+    "Wap": 10.6836666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 12:20:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.67,
+    "Close": 10.68,
+    "Volume": 25500,
+    "Wap": 10.6763333,
+    "BarCount": 17
+  },
+  {
+    "Date": "20190712 12:21:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 1500,
+    "Wap": 10.6866666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:22:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 4500,
+    "Wap": 10.684,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:23:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 4500,
+    "Wap": 10.6842,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:24:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 9150,
+    "Wap": 10.6849333,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 12:25:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 0,
+    "Wap": 10.676,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 12:26:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 35100,
+    "Wap": 10.6927333,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 12:27:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.7,
+    "Volume": 24000,
+    "Wap": 10.6934,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 12:28:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 5250,
+    "Wap": 10.6963333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:29:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 4500,
+    "Wap": 10.6833333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:30:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 7560,
+    "Wap": 10.6919333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:31:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 1500,
+    "Wap": 10.6846666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:32:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 22935,
+    "Wap": 10.6671333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 12:33:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 18225,
+    "Wap": 10.6720666,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 12:34:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 0,
+    "Wap": 10.672,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 12:35:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 0,
+    "Wap": 10.672,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 12:36:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 1500,
+    "Wap": 10.6726666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:37:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 1500,
+    "Wap": 10.6766666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:38:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 13500,
+    "Wap": 10.6751333,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 12:39:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 8955,
+    "Wap": 10.6963333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 12:40:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.7,
+    "Volume": 54750,
+    "Wap": 10.6978,
+    "BarCount": 22
+  },
+  {
+    "Date": "20190712 12:41:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.7,
+    "Volume": 24315,
+    "Wap": 10.6954,
+    "BarCount": 12
+  },
+  {
+    "Date": "20190712 12:42:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 3000,
+    "Wap": 10.6966666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 12:43:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 0,
+    "Wap": 10.696,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 12:44:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 1500,
+    "Wap": 10.7,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:45:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 8175,
+    "Wap": 10.7,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:46:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 15000,
+    "Wap": 10.7006666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:47:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.71,
+    "Volume": 12780,
+    "Wap": 10.7048666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 12:48:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 15000,
+    "Wap": 10.7113333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 12:49:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 10500,
+    "Wap": 10.7106,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:50:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.72,
+    "Volume": 20355,
+    "Wap": 10.7116666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 12:51:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 7500,
+    "Wap": 10.7191333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 12:52:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 4500,
+    "Wap": 10.7186666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:53:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 6000,
+    "Wap": 10.7132,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 12:54:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 16875,
+    "Wap": 10.7196666,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 12:55:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 7800,
+    "Wap": 10.6999333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 12:56:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.7,
+    "Volume": 42990,
+    "Wap": 10.6976666,
+    "BarCount": 12
+  },
+  {
+    "Date": "20190712 12:57:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 27000,
+    "Wap": 10.7132,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 12:58:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.72,
+    "Volume": 24045,
+    "Wap": 10.7150666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 12:59:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 46665,
+    "Wap": 10.7047333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:00:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.71,
+    "Volume": 212265,
+    "Wap": 10.7034,
+    "BarCount": 66
+  },
+  {
+    "Date": "20190712 13:01:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.72,
+    "Volume": 4500,
+    "Wap": 10.7186666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:02:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 58560,
+    "Wap": 10.7102,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 13:03:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 0,
+    "Wap": 10.7,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:04:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.7,
+    "Volume": 3975,
+    "Wap": 10.6924,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:05:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 0,
+    "Wap": 10.6953333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:06:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 9000,
+    "Wap": 10.6856666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:07:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 7290,
+    "Wap": 10.6894666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:08:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 6000,
+    "Wap": 10.6867333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 13:09:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 6855,
+    "Wap": 10.6818,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:10:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 0,
+    "Wap": 10.6786666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:11:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 1500,
+    "Wap": 10.6921333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:12:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 25500,
+    "Wap": 10.6905333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 13:13:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 21000,
+    "Wap": 10.6782666,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 13:14:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 1500,
+    "Wap": 10.6896666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:15:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 0,
+    "Wap": 10.6893333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:16:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.69,
+    "Volume": 36735,
+    "Wap": 10.6848666,
+    "BarCount": 20
+  },
+  {
+    "Date": "20190712 13:17:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 1500,
+    "Wap": 10.6893333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:18:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 0,
+    "Wap": 10.6893333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:19:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 12000,
+    "Wap": 10.6903333,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 13:20:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.71,
+    "Volume": 14925,
+    "Wap": 10.7051333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 13:21:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 4740,
+    "Wap": 10.7093333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 13:22:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 7500,
+    "Wap": 10.7130666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 13:23:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.72,
+    "Volume": 19815,
+    "Wap": 10.7162666,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 13:24:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 1635,
+    "Wap": 10.712,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:25:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 15000,
+    "Wap": 10.7126666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:26:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 4500,
+    "Wap": 10.7184,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 13:27:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.72,
+    "Volume": 12240,
+    "Wap": 10.7195333,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 13:28:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.73,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 10500,
+    "Wap": 10.7214666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 13:29:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 6000,
+    "Wap": 10.7209333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 13:30:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 177885,
+    "Wap": 10.7034,
+    "BarCount": 36
+  },
+  {
+    "Date": "20190712 13:31:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 7500,
+    "Wap": 10.6889333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:32:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 9000,
+    "Wap": 10.7038,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 13:33:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 18750,
+    "Wap": 10.6994,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 13:34:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 0,
+    "Wap": 10.7026666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:35:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 0,
+    "Wap": 10.7026666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:36:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.69,
+    "Close": 10.7,
+    "Volume": 39375,
+    "Wap": 10.6957333,
+    "BarCount": 25
+  },
+  {
+    "Date": "20190712 13:37:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 1500,
+    "Wap": 10.6922666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:38:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 9300,
+    "Wap": 10.6802,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 13:39:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 0,
+    "Wap": 10.6826666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:40:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.66,
+    "Close": 10.67,
+    "Volume": 25950,
+    "Wap": 10.6652,
+    "BarCount": 15
+  },
+  {
+    "Date": "20190712 13:41:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 3000,
+    "Wap": 10.6708,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:42:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 20715,
+    "Wap": 10.6666666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:43:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 65865,
+    "Wap": 10.6596,
+    "BarCount": 30
+  },
+  {
+    "Date": "20190712 13:44:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 0,
+    "Wap": 10.6586666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:45:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 0,
+    "Wap": 10.6586666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:46:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 30375,
+    "Wap": 10.6631333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:47:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 0,
+    "Wap": 10.6633333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:48:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.67,
+    "Low": 10.66,
+    "Close": 10.67,
+    "Volume": 13425,
+    "Wap": 10.6655333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 13:49:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 10500,
+    "Wap": 10.664,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 13:50:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 0,
+    "Wap": 10.6633333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:51:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 0,
+    "Wap": 10.6633333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:52:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 30000,
+    "Wap": 10.6600666,
+    "BarCount": 18
+  },
+  {
+    "Date": "20190712 13:53:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 4500,
+    "Wap": 10.6666666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 13:54:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.68,
+    "Low": 10.67,
+    "Close": 10.68,
+    "Volume": 12000,
+    "Wap": 10.6768666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 13:55:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 0,
+    "Wap": 10.6786666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:56:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.68,
+    "Low": 10.67,
+    "Close": 10.68,
+    "Volume": 10635,
+    "Wap": 10.6776,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 13:57:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 0,
+    "Wap": 10.6826666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:58:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 0,
+    "Wap": 10.6826666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 13:59:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 0,
+    "Wap": 10.6826666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 14:00:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 7500,
+    "Wap": 10.6721333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 14:01:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 0,
+    "Wap": 10.6713333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 14:02:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 6300,
+    "Wap": 10.6671333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 14:03:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 15000,
+    "Wap": 10.6813333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:04:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 1500,
+    "Wap": 10.6693333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:05:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 18780,
+    "Wap": 10.6634666,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 14:06:00 US/Eastern",
+    "Open": 10.66,
+    "High": 10.66,
+    "Low": 10.66,
+    "Close": 10.66,
+    "Volume": 1875,
+    "Wap": 10.6646666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:07:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 3000,
+    "Wap": 10.6733333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:08:00 US/Eastern",
+    "Open": 10.67,
+    "High": 10.67,
+    "Low": 10.67,
+    "Close": 10.67,
+    "Volume": 0,
+    "Wap": 10.6733333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 14:09:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.68,
+    "Low": 10.68,
+    "Close": 10.68,
+    "Volume": 3000,
+    "Wap": 10.6790666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:10:00 US/Eastern",
+    "Open": 10.68,
+    "High": 10.69,
+    "Low": 10.68,
+    "Close": 10.69,
+    "Volume": 3000,
+    "Wap": 10.6845333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:11:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 1500,
+    "Wap": 10.6933333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:12:00 US/Eastern",
+    "Open": 10.69,
+    "High": 10.69,
+    "Low": 10.69,
+    "Close": 10.69,
+    "Volume": 1500,
+    "Wap": 10.6913333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:13:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.69,
+    "Close": 10.7,
+    "Volume": 5520,
+    "Wap": 10.6970666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 14:14:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.71,
+    "Volume": 10785,
+    "Wap": 10.7052,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 14:15:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.72,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 19950,
+    "Wap": 10.7126,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 14:16:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.7,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 0,
+    "Wap": 10.7046666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 14:17:00 US/Eastern",
+    "Open": 10.7,
+    "High": 10.71,
+    "Low": 10.7,
+    "Close": 10.71,
+    "Volume": 6000,
+    "Wap": 10.7070666,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 14:18:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 5595,
+    "Wap": 10.7148666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:19:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 12105,
+    "Wap": 10.7112666,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 14:20:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 1500,
+    "Wap": 10.7153333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:21:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 9000,
+    "Wap": 10.7198666,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 14:22:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.73,
+    "Low": 10.72,
+    "Close": 10.73,
+    "Volume": 9000,
+    "Wap": 10.7248666,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 14:23:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 1500,
+    "Wap": 10.7233333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:24:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 27000,
+    "Wap": 10.7238666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:25:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 1500,
+    "Wap": 10.7133333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:26:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 9000,
+    "Wap": 10.7116666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 14:27:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.7,
+    "Close": 10.7,
+    "Volume": 6000,
+    "Wap": 10.7038,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 14:28:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 6000,
+    "Wap": 10.7120666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:29:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.71,
+    "Low": 10.71,
+    "Close": 10.71,
+    "Volume": 1500,
+    "Wap": 10.706,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:30:00 US/Eastern",
+    "Open": 10.72,
+    "High": 10.72,
+    "Low": 10.72,
+    "Close": 10.72,
+    "Volume": 3000,
+    "Wap": 10.7193333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:31:00 US/Eastern",
+    "Open": 10.71,
+    "High": 10.72,
+    "Low": 10.71,
+    "Close": 10.72,
+    "Volume": 10500,
+    "Wap": 10.7137333,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 14:32:00 US/Eastern",
+    "Open": 10.73,
+    "High": 10.73,
+    "Low": 10.72,
+    "Close": 10.73,
+    "Volume": 40875,
+    "Wap": 10.728,
+    "BarCount": 19
+  },
+  {
+    "Date": "20190712 14:33:00 US/Eastern",
+    "Open": 10.73,
+    "High": 10.74,
+    "Low": 10.73,
+    "Close": 10.74,
+    "Volume": 111405,
+    "Wap": 10.7334,
+    "BarCount": 26
+  },
+  {
+    "Date": "20190712 14:34:00 US/Eastern",
+    "Open": 10.74,
+    "High": 10.74,
+    "Low": 10.73,
+    "Close": 10.73,
+    "Volume": 22500,
+    "Wap": 10.7344,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 14:35:00 US/Eastern",
+    "Open": 10.74,
+    "High": 10.74,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 19275,
+    "Wap": 10.7403333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 14:36:00 US/Eastern",
+    "Open": 10.74,
+    "High": 10.74,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 1500,
+    "Wap": 10.736,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:37:00 US/Eastern",
+    "Open": 10.73,
+    "High": 10.74,
+    "Low": 10.73,
+    "Close": 10.74,
+    "Volume": 6120,
+    "Wap": 10.7386,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 14:38:00 US/Eastern",
+    "Open": 10.74,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 6885,
+    "Wap": 10.7445333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 14:39:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.75,
+    "Volume": 16140,
+    "Wap": 10.7474,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 14:40:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 62385,
+    "Wap": 10.7538666,
+    "BarCount": 12
+  },
+  {
+    "Date": "20190712 14:41:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 40935,
+    "Wap": 10.7593333,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 14:42:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 3735,
+    "Wap": 10.7513333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 14:43:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 4500,
+    "Wap": 10.7526,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:44:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 2400,
+    "Wap": 10.7602,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:45:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 1500,
+    "Wap": 10.7526666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:46:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.75,
+    "Volume": 28545,
+    "Wap": 10.7436,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 14:47:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 0,
+    "Wap": 10.7513333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 14:48:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 1500,
+    "Wap": 10.7550666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:49:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 1500,
+    "Wap": 10.7593333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 14:50:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 11250,
+    "Wap": 10.7569333,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 14:51:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 0,
+    "Wap": 10.7633333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 14:52:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 13500,
+    "Wap": 10.7562666,
+    "BarCount": 9
+  },
+  {
+    "Date": "20190712 14:53:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.77,
+    "Volume": 12885,
+    "Wap": 10.7651333,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 14:54:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 16500,
+    "Wap": 10.7578,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 14:55:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 4500,
+    "Wap": 10.7624666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 14:56:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 0,
+    "Wap": 10.7626666,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 14:57:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 4500,
+    "Wap": 10.7666666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 14:58:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 6000,
+    "Wap": 10.7696666,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 14:59:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 15000,
+    "Wap": 10.7708,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 15:00:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.78,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 25500,
+    "Wap": 10.7694666,
+    "BarCount": 14
+  },
+  {
+    "Date": "20190712 15:01:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 1500,
+    "Wap": 10.7568666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:02:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 4500,
+    "Wap": 10.7601333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:03:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 11250,
+    "Wap": 10.7536666,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 15:04:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.77,
+    "Low": 10.75,
+    "Close": 10.77,
+    "Volume": 13725,
+    "Wap": 10.7556,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 15:05:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 0,
+    "Wap": 10.766,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 15:06:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 12750,
+    "Wap": 10.7608,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 15:07:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.77,
+    "Volume": 22305,
+    "Wap": 10.7642666,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 15:08:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.78,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 8250,
+    "Wap": 10.7729333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 15:09:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 1500,
+    "Wap": 10.764,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:10:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 56250,
+    "Wap": 10.7671333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:11:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 15000,
+    "Wap": 10.7660666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:12:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 3750,
+    "Wap": 10.77,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:13:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 3000,
+    "Wap": 10.7626666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 15:14:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 1500,
+    "Wap": 10.7606666,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:15:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 16725,
+    "Wap": 10.7536666,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 15:16:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 21000,
+    "Wap": 10.7479333,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 15:17:00 US/Eastern",
+    "Open": 10.74,
+    "High": 10.74,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 3000,
+    "Wap": 10.7440666,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 15:18:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 12825,
+    "Wap": 10.7544,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 15:19:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 13485,
+    "Wap": 10.7597333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:20:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 3750,
+    "Wap": 10.7508,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:21:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 100155,
+    "Wap": 10.7634,
+    "BarCount": 17
+  },
+  {
+    "Date": "20190712 15:22:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 1500,
+    "Wap": 10.7616,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:23:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 0,
+    "Wap": 10.7613333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 15:24:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 0,
+    "Wap": 10.7613333,
+    "BarCount": 0
+  },
+  {
+    "Date": "20190712 15:25:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 9000,
+    "Wap": 10.7565333,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 15:26:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.73,
+    "Close": 10.74,
+    "Volume": 204165,
+    "Wap": 10.7393333,
+    "BarCount": 107
+  },
+  {
+    "Date": "20190712 15:27:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 7635,
+    "Wap": 10.7420666,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:28:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 12180,
+    "Wap": 10.7443333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 15:29:00 US/Eastern",
+    "Open": 10.73,
+    "High": 10.74,
+    "Low": 10.73,
+    "Close": 10.74,
+    "Volume": 43500,
+    "Wap": 10.7348666,
+    "BarCount": 11
+  },
+  {
+    "Date": "20190712 15:30:00 US/Eastern",
+    "Open": 10.74,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.75,
+    "Volume": 21750,
+    "Wap": 10.7443333,
+    "BarCount": 13
+  },
+  {
+    "Date": "20190712 15:31:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 4500,
+    "Wap": 10.7511333,
+    "BarCount": 1
+  },
+  {
+    "Date": "20190712 15:32:00 US/Eastern",
+    "Open": 10.74,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.75,
+    "Volume": 9000,
+    "Wap": 10.7442,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 15:33:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 10500,
+    "Wap": 10.7490666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 15:34:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 17370,
+    "Wap": 10.7517333,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 15:35:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 10875,
+    "Wap": 10.7428666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 15:36:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 7500,
+    "Wap": 10.7532,
+    "BarCount": 2
+  },
+  {
+    "Date": "20190712 15:37:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 7500,
+    "Wap": 10.7556,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:38:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 7500,
+    "Wap": 10.7548666,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:39:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.77,
+    "Volume": 24750,
+    "Wap": 10.7618666,
+    "BarCount": 15
+  },
+  {
+    "Date": "20190712 15:40:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 31875,
+    "Wap": 10.7724,
+    "BarCount": 6
+  },
+  {
+    "Date": "20190712 15:41:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.78,
+    "Low": 10.77,
+    "Close": 10.78,
+    "Volume": 7500,
+    "Wap": 10.7725333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:42:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 8040,
+    "Wap": 10.7684,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:43:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.77,
+    "Volume": 6000,
+    "Wap": 10.7653333,
+    "BarCount": 3
+  },
+  {
+    "Date": "20190712 15:44:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.78,
+    "Low": 10.76,
+    "Close": 10.77,
+    "Volume": 42750,
+    "Wap": 10.7728,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 15:45:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 9000,
+    "Wap": 10.7625333,
+    "BarCount": 5
+  },
+  {
+    "Date": "20190712 15:46:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 14250,
+    "Wap": 10.7662,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:47:00 US/Eastern",
+    "Open": 10.78,
+    "High": 10.78,
+    "Low": 10.76,
+    "Close": 10.77,
+    "Volume": 20250,
+    "Wap": 10.7665333,
+    "BarCount": 8
+  },
+  {
+    "Date": "20190712 15:48:00 US/Eastern",
+    "Open": 10.77,
+    "High": 10.77,
+    "Low": 10.77,
+    "Close": 10.77,
+    "Volume": 15945,
+    "Wap": 10.7683333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:49:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.77,
+    "Low": 10.76,
+    "Close": 10.77,
+    "Volume": 6405,
+    "Wap": 10.7647333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:50:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.76,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 12000,
+    "Wap": 10.7552666,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:51:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.76,
+    "Low": 10.74,
+    "Close": 10.74,
+    "Volume": 21900,
+    "Wap": 10.7520666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 15:52:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 9000,
+    "Wap": 10.7517333,
+    "BarCount": 4
+  },
+  {
+    "Date": "20190712 15:53:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 19770,
+    "Wap": 10.7506666,
+    "BarCount": 10
+  },
+  {
+    "Date": "20190712 15:54:00 US/Eastern",
+    "Open": 10.75,
+    "High": 10.75,
+    "Low": 10.75,
+    "Close": 10.75,
+    "Volume": 38085,
+    "Wap": 10.7484666,
+    "BarCount": 20
+  },
+  {
+    "Date": "20190712 15:55:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.77,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 147000,
+    "Wap": 10.764,
+    "BarCount": 88
+  },
+  {
+    "Date": "20190712 15:56:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.76,
+    "Low": 10.76,
+    "Close": 10.76,
+    "Volume": 18345,
+    "Wap": 10.7588666,
+    "BarCount": 7
+  },
+  {
+    "Date": "20190712 15:57:00 US/Eastern",
+    "Open": 10.76,
+    "High": 10.77,
+    "Low": 10.75,
+    "Close": 10.76,
+    "Volume": 46635,
+    "Wap": 10.7632,
+    "BarCount": 15
+  }
+]

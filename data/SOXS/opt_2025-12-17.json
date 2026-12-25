@@ -1,0 +1,15 @@
+{
+  "Horizon": 5,
+  "RegLookback": 30,
+  "ATRPeriod": 14,
+  "EMAFast": 8,
+  "EMASlow": 34,
+  "ClampATR": 2.3,
+  "PivotLeft": 3,
+  "PivotRight": 2,
+  "BandTouchATR": 0.55,
+  "SlippagePerShare": 0.01,
+  "FeesPerTrade": 0,
+  "Units": 1300,
+  "MidlineFlipConfidence": 0.6
+}

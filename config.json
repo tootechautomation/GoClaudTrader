@@ -1,0 +1,152 @@
+{
+  "monitor": {
+    "source": "kalshi",
+    "symbols": [
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "DOGE/USD",
+      "BNB/USD",
+      "ZEC/USD"
+    ],
+    "trendEnabled": false,
+    "timeframe": "1m",
+    "pollSeconds": 5,
+    "minRiskReward": 1.5,
+    "maxRiskReward": 4.0,
+    "cooldownBarsAfterStop": 3,
+    "journalDir": "journal",
+    "alertBell": true,
+    "testBarSeconds": 5,
+    "testEntryEverySeconds": 60,
+    "krakenBaseUrl": "https://api.kraken.com",
+    "weexBaseUrl": "https://api-contract.weex.com",
+    "okxBaseUrl": "https://www.okx.com",
+    "kalshiBaseUrl": "https://external-api.kalshi.com/trade-api/v2",
+    "limitOrders": {
+      "offsetATR": 0.1,
+      "validBars": 3,
+      "fillBufferPct": 0.02
+    },
+    "swing": {
+      "enabled": false,
+      "timeframes": [
+        "1h",
+        "4h"
+      ],
+      "pollSeconds": 30,
+      "minRiskReward": 2.0,
+      "maxRiskReward": 5.0,
+      "retestWindowBars": 12,
+      "minVolumeRatio": 1.2,
+      "limitOffsetATR": 0.1,
+      "stopBufferATR": 1.0,
+      "cooldownBars": 2
+    },
+    "trailingSwing": {
+      "enabled": true,
+      "timeframes": [
+        "4h"
+      ],
+      "pollSeconds": 60,
+      "lookbackBars": 20,
+      "limitOffsetATR": 0.5,
+      "validBars": 5,
+      "trailATR": 3.0,
+      "marketEntry": true,
+      "shorts": true,
+      "regimeDays": 50,
+      "minEfficiency": 0,
+      "trailLatest": true
+    },
+    "recorder": {
+      "enabled": true,
+      "dir": "data/recorded",
+      "timeframes": [
+        "1m",
+        "1h"
+      ],
+      "everyMinutes": 60,
+      "maxMB": 500,
+      "retentionDays": 730
+    },
+    "fees": {
+      "weex": { "makerPct": 0.018, "takerPct": 0.055, "slippagePct": 0.02 },
+      "okx": { "makerPct": 0.02, "takerPct": 0.05, "slippagePct": 0.02 },
+      "kalshi": { "makerPct": 0.02, "takerPct": 0.12, "slippagePct": 0.02 },
+      "kraken": { "makerPct": 0.40, "takerPct": 0.80, "slippagePct": 0.02 }
+    },
+    "account": {
+      "equity": 10000,
+      "riskPct": 0.75,
+      "adaptRisk": true,
+      "calmRiskPct": 1.0,
+      "wildRiskPct": 0.375,
+      "maxOpenTrades": 3,
+      "maxDrawdownPct": 35,
+      "maxLeverage": 1.0
+    },
+    "savings": {
+      "enabled": false,
+      "sweepAbovePct": 10,
+      "buy": { "BTC/USD": 70, "ETH/USD": 30 }
+    }
+  },
+  "soxlTrend": {
+    "enabled": true,
+    "equity": 10000,
+    "averageDays": 200,
+    "targetVolPct": 40,
+    "bandPct": 10,
+    "costPct": 0.05
+  },
+  "liveParams": {
+    "emaFast": 10,
+    "emaSlow": 34,
+    "clampATR": 2.0,
+    "bandTouchATR": 0.55,
+    "midlineConfidence": 0.6
+  },
+  "tradeSymbol": "SOXL",
+  "tradeShares": 1300.0,
+  "period": "1",
+  "profitTarget": 1000.0,
+  "backtestMonths": [
+    11
+  ],
+  "replayDebug": false,
+  "replayYear": 2025,
+  "paper": {
+    "enabled": false,
+    "startingCash": 35000.0,
+    "commissionPerShare": 0.005,
+    "slippageBps": 2
+  },
+  "safety": {
+    "enabled": false,
+    "lossLimit": -250.0,
+    "trailingStopPct": 0.5,
+    "riskPerTrade": 250.0,
+    "enableAtrStop": true,
+    "enableTrail": true,
+    "enableEquityTrail": false,
+    "enableDailyLoss": false,
+    "atrStopMult": 3.2,
+    "stopCloseOnly": true,
+    "reentryCooldownBars": 2,
+    "trailStartR": 1.8,
+    "trailGivebackR": 0.75,
+    "scaleOutAtAdverseR": 1.0,
+    "maxDailyLoss": -250.0,
+    "equityTrail": 400.0,
+    "consecutiveStopCloses": 2
+  },
+  "liquidity": {
+    "fredApiKey": "a48993f64395096337c6b0bbaf4b8b84",
+    "rocLookbackWeeks": 12,
+    "maLookbackWeeks": 10,
+    "rocBullThreshold": 0.03,
+    "rocBearThreshold": -0.03,
+    "minConsecutiveWeeks": 3
+  }
+}
