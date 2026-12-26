@@ -50,11 +50,11 @@
       ],
       "pollSeconds": 60,
       "lookbackBars": 20,
-      "limitOffsetATR": 0.5,
+      "limitOffsetATR": 0.1,
       "validBars": 5,
       "trailATR": 3.0,
-      "marketEntry": true,
-      "shorts": true,
+      "marketEntry": false,
+      "shorts": false,
       "regimeDays": 50,
       "minEfficiency": 0,
       "trailLatest": true
@@ -91,6 +91,14 @@
       "sweepAbovePct": 10,
       "buy": { "BTC/USD": 70, "ETH/USD": 30 }
     }
+  },
+  "planAlerts": {
+    "enabled": true,
+    "equity": 10000,
+    "feePct": 0.25,
+    "bandPct": 2,
+    "maxDrawdownPct": 25,
+    "dailySummary": true
   },
   "soxlTrend": {
     "enabled": true,
@@ -140,13 +148,5 @@
     "maxDailyLoss": -250.0,
     "equityTrail": 400.0,
     "consecutiveStopCloses": 2
-  },
-  "liquidity": {
-    "fredApiKey": "a48993f64395096337c6b0bbaf4b8b84",
-    "rocLookbackWeeks": 12,
-    "maLookbackWeeks": 10,
-    "rocBullThreshold": 0.03,
-    "rocBearThreshold": -0.03,
-    "minConsecutiveWeeks": 3
   }
 }

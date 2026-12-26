@@ -10,7 +10,7 @@ It cannot place orders: there is no broker connection, account or API key.
 |---|---|---|---|
 | Trend | 1m by default (`timeframe`) | Trend-channel signals | Stop, target, or the strategy reversing |
 | Swing | 1h and 4h by default (`swing.timeframes`) | A candle closes through a swing level on volume; a limit waits at the level for the retest | Stop or target only |
-| Trail | 4h by default (`trailingSwing.timeframes`) | A candle closes beyond its 20-candle high or low, in the direction of the 50-day average; enter at that close | Trailing stop only |
+| Trail | 4h by default (`trailingSwing.timeframes`) | A candle closes beyond its 20-candle high or low, in the direction of the 50-day average; a limit waits 0.1 ATR back from that close | Trailing stop only |
 
 **Only Trail is on by default.** Tested on six coins from 2021 to December 2026 with perp fees and funding,
 Trend lost on 1m, 5m, 15m and 1h, and Swing did poorly after 2023. Turn them on with `trendEnabled` and `swing.enabled`.
@@ -20,6 +20,46 @@ failed breaks of yesterday's high or low, opening-range breakouts and their fake
 RSI, MACD and moving-average signals on 5m, 15m, 30m and 1h; and pullback entries (RSI, moving average, fib 50-62%,
 support/resistance) timed on 5m with 4h and 1h agreeing. Entering the 4h breakout early on a 1h close looked better in the
 earlier years, then failed the final test period.
+
+**Trail entries are limit orders**, so you can copy them: posted when the 4h candle closes, good for 5 candles (20 hours).
+The test results in this file were measured entering at the close instead (`marketEntry: true`). A comparison of the two on
+4h Binance prices for the six default coins, Kalshi fees, no funding and no account limits:
+
+| Entry | Filled | Total R 2021-2023 | 2024 to June 2025 | July 2025 to Dec 2026 |
+|---|---|---|---|---|
+| At the close | 100% | +175 | +51 | +76 |
+| **Limit 0.1 ATR back** | **94%** | **+164** | **+46** | **+89** |
+| Limit 0.25 ATR back | 87% | +156 | +39 | +76 |
+| Limit 0.5 ATR back | 75% | +101 | +16 | +81 |
+
+## Alerts
+
+The app can message you when a limit order is posted, filled, cancelled or expired, when a stop moves, when a stop or
+target is hit, and on SOXL orders. Put the variables in a `.env` file next to `config.json`, one `NAME=value` per line without
+`export`, or set them in the shell. Git ignores `.env`. Don't put them in `config.json`.
+
+**Telegram:** message `@BotFather`, send `/newbot` and copy the token. Send your new bot any message, then open
+`https://api.telegram.org/bot<token>/getUpdates` and copy the `chat` `id`.
+
+    export TELEGRAM_BOT_TOKEN=...
+    export TELEGRAM_CHAT_ID=...
+
+**Email** (port 587 with STARTTLS; Gmail needs an app password):
+
+    export SMTP_HOST=smtp.gmail.com
+    export SMTP_USER=you@gmail.com
+    export SMTP_PASS=...
+    export ALERT_EMAIL_TO=you@gmail.com
+
+Then run `go run . test-alert`. SMS and Signal aren't built in. Alerts are only sent while the app is running, and
+prices are checked about once a minute, so an alert can trail your own order's fill. Place your stop at the exchange.
+
+## Daily spot plan alerts
+
+With `planAlerts.enabled`, the app follows the `plan` rule on a paper account (spot, buy only, no leverage). Once per
+finished day (UTC) it sends what to buy or sell to the alerts above. `go run . plan-alert` does the same check once and
+exits, for a scheduler. It places no orders and doesn't know your real holdings: match the percentages, not the dollars.
+The record is `journal/plan_paper.json`. At `maxDrawdownPct` below its best it stops suggesting buys.
 
 ## The trailing stop
 
@@ -158,6 +198,7 @@ target and expiry, so you can place the same order.
     go run . backtest-recorded  # backtest every strategy on recorded live data, after fees
     go run . review          # compare results so far with testing
     go run . sweep           # profit to move into long-term spot
+    go run . test-alert      # check Telegram and email alerts
     go run . plan            # long-term holdings: how much of each coin to hold now
     go run . data            # recorded data and the space it uses
     go run . help            # all options

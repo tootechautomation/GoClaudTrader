@@ -24,8 +24,8 @@ type Config struct {
 	Safety     SafetyConfig     `json:"safety"`
 	LiveParams LiveParamsConfig `json:"liveParams"`
 	Paper      PaperConfig      `json:"paper"`
-	Liquidity  LiquidityConfig  `json:"liquidity"`
 	SOXL       SOXLConfig       `json:"soxlTrend"`
+	Plan       PlanConfig       `json:"planAlerts"`
 }
 
 // SOXLConfig controls the once-a-day SOXL paper strategy.
@@ -58,6 +58,33 @@ func (c SOXLConfig) WithDefaults() SOXLConfig {
 	}
 	if c.BaseURL == "" {
 		c.BaseURL = "https://query1.finance.yahoo.com"
+	}
+	return c
+}
+
+// PlanConfig controls the daily spot holdings alerts and their paper account.
+type PlanConfig struct {
+	Enabled        bool    `json:"enabled"`
+	Equity         float64 `json:"equity"`         // paper account
+	FeePct         float64 `json:"feePct"`         // cost of each buy or sell
+	BandPct        float64 `json:"bandPct"`        // ignore differences from the target smaller than this
+	MaxDrawdownPct float64 `json:"maxDrawdownPct"` // stop buying this far below the best value
+	DailySummary   bool    `json:"dailySummary"`   // send a message on days with no trades too
+}
+
+// WithDefaults fills in any setting left out of config.json.
+func (c PlanConfig) WithDefaults() PlanConfig {
+	if c.Equity <= 0 {
+		c.Equity = 10000
+	}
+	if c.FeePct <= 0 {
+		c.FeePct = 0.25
+	}
+	if c.BandPct <= 0 {
+		c.BandPct = 2
+	}
+	if c.MaxDrawdownPct <= 0 {
+		c.MaxDrawdownPct = 25
 	}
 	return c
 }
@@ -312,15 +339,6 @@ func (m MonitorConfig) WithDefaults() MonitorConfig {
 		m.Swing.CooldownBars = 0
 	}
 	return m
-}
-
-type LiquidityConfig struct {
-	FredApiKey          string  `json:"fredApiKey"`
-	RocLookbackWeeks    int     `json:"rocLookbackWeeks"`
-	MaLookbackWeeks     int     `json:"maLookbackWeeks"`
-	RocBullThreshold    float64 `json:"rocBullThreshold"`
-	RocBearThreshold    float64 `json:"rocBearThreshold"`
-	MinConsecutiveWeeks int     `json:"minConsecutiveWeeks"`
 }
 
 type SafetyConfig struct {

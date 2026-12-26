@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"trendtraderv2025/m/v2/config"
-	liquidity "trendtraderv2025/m/v2/fed"
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/strategy"
 )
@@ -45,7 +44,6 @@ type View struct {
 	Warnings   []string
 	Panel      []string // extra lines for the live screen
 	CSVPath    string
-	Macro      string
 	Account    Capital
 	OpenTrades int
 	Market     string  // "calm", "normal", "wild" or "" if unknown
@@ -86,7 +84,6 @@ type Monitor struct {
 	errs       map[string]string
 	updated    map[string]time.Time
 	journalErr string
-	macro      string
 	lastIdea   time.Time
 	nextInject int
 
@@ -103,6 +100,7 @@ type Monitor struct {
 	watchCancel context.CancelFunc
 
 	extraWarnings func() []string
+	alert         func(Event)
 	panel         func() []string
 	levels        map[string]strategy.DayLevels
 	readings      map[string]map[string]strategy.Reading // by symbol, then timeframe
@@ -124,6 +122,9 @@ func (m *Monitor) fetchBackground(ctx context.Context, feed market.Feed, symbol 
 
 // SetPanel adds lines to the live screen. Call it before Run.
 func (m *Monitor) SetPanel(f func() []string) { m.panel = f }
+
+// SetAlert is called with every event once it is saved. It must not block. Call it before Run.
+func (m *Monitor) SetAlert(f func(Event)) { m.alert = f }
 
 // SetWarnings adds a source of messages to show alongside the journal's. Call it before Run.
 func (m *Monitor) SetWarnings(f func() []string) { m.extraWarnings = f }
@@ -356,7 +357,6 @@ func (m *Monitor) notify() {
 func (m *Monitor) Run(ctx context.Context) {
 	defer close(m.events)
 	if !m.feed.Simulated() {
-		go m.runMacro(ctx)
 		go m.runMarketState(ctx)
 		go m.runLevels(ctx)
 		go m.runReadings(ctx)
@@ -653,6 +653,9 @@ func (m *Monitor) publish(ev Event) {
 		m.lastIdea = time.Now()
 	}
 	m.mu.Unlock()
+	if m.alert != nil {
+		m.alert(ev)
+	}
 	select {
 	case m.events <- ev:
 	default: // nobody is reading fast enough; the journal still has it
@@ -808,38 +811,13 @@ func (m *Monitor) runReadings(ctx context.Context) {
 	wg.Wait()
 }
 
-func (m *Monitor) runMacro(ctx context.Context) {
-	refresh := func() {
-		snap, err := liquidity.GetLiquiditySnapshot()
-		text := "unavailable"
-		if err == nil && snap != nil {
-			mb := liquidity.ComputeMacroBias(snap, time.Now())
-			text = fmt.Sprintf("%s (%+.2f)", mb.Label, mb.Score)
-		}
-		m.mu.Lock()
-		m.macro = text
-		m.mu.Unlock()
-	}
-	refresh()
-	tick := time.NewTicker(6 * time.Hour)
-	defer tick.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-tick.C:
-			refresh()
-		}
-	}
-}
-
 // View returns the current state for display.
 func (m *Monitor) View() View {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	v := View{
 		SourceName: m.feed.Name(), Simulated: m.feed.Simulated(), Interval: m.feed.Interval(),
-		Ideas: m.journal.Ideas(), JournalErr: m.journalErr, Warnings: m.journal.Warnings, CSVPath: m.journal.CSVPath(), Macro: m.macro,
+		Ideas: m.journal.Ideas(), JournalErr: m.journalErr, Warnings: m.journal.Warnings, CSVPath: m.journal.CSVPath(),
 	}
 	v.Account, v.OpenTrades, v.Limits = m.capital(false), m.openTrades(), m.cfg.Account
 	v.Market = m.market()

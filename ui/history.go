@@ -187,12 +187,13 @@ func EventCard(ev monitor.Event) string {
 	}
 	if i.Status == monitor.StatusMissed {
 		fmt.Fprintf(&sb, "[%s] NOT FILLED #%d%s  %s %s  (%s): %s\n", stamp(i.ClosedAt), i.ID, tag, orderLabel(i.Side), i.Symbol, i.Setup(), i.ExitReason)
+		sb.WriteString("    Cancel your order if it is still open.\n")
 		return sb.String()
 	}
 	if ev.Type == monitor.EventOpen {
 		if i.Status == monitor.StatusPending {
 			fmt.Fprintf(&sb, "[%s] NEW LIMIT ORDER #%d%s  %s %s  (%s)\n", stamp(i.OpenedAt), i.ID, tag, orderLabel(i.Side), i.Symbol, i.Setup())
-			fmt.Fprintf(&sb, "    Limit  %s  (good until %s)\n", Price(i.Entry), i.ExpiresAt.Format("01-02 15:04:05"))
+			fmt.Fprintf(&sb, "    Limit  %s  (good until %s)\n", Price(i.Entry), i.ExpiresAt.Format("01-02 15:04 MST"))
 		} else {
 			fmt.Fprintf(&sb, "[%s] NEW TRADE IDEA #%d%s  %s %s  (%s)\n", stamp(i.OpenedAt), i.ID, tag, sideLabel(i.Side), i.Symbol, i.Setup())
 			fmt.Fprintf(&sb, "    Entry  %s\n", Price(i.Entry))

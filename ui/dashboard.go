@@ -85,9 +85,6 @@ func header(v monitor.View, w int, now time.Time) []string {
 		info += " + " + cTrail.Sprint("trail "+tfs)
 	}
 	info += cDim.Sprint(" · ideas only, no orders placed")
-	if v.Macro != "" {
-		info += cDim.Sprint(" · macro ") + v.Macro
-	}
 	return []string{top, " " + badge + info}
 }
 

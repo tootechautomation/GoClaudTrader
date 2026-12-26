@@ -9,12 +9,14 @@ import (
 	"os/signal"
 	"strings"
 	"syscall"
+	"time"
 
 	"trendtraderv2025/m/v2/backtest"
 	"trendtraderv2025/m/v2/config"
 	"trendtraderv2025/m/v2/history"
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/monitor"
+	"trendtraderv2025/m/v2/notify"
 	"trendtraderv2025/m/v2/soxl"
 	"trendtraderv2025/m/v2/ui"
 )
@@ -135,6 +137,8 @@ Usage:
   go run . soxl              SOXL paper account and what it would hold now
   go run . backtest-soxl     Backtest the SOXL strategy on all available daily prices
   go run . plan              Long-term holdings: how much of each coin to hold now
+  go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
+  go run . test-alert        Send a test message to Telegram and email
   go run . data              Show recorded data and the space it uses
   go run . help              Show this message
 
@@ -159,6 +163,11 @@ func main() {
 	cmd := "monitor"
 	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
 		cmd, args = args[0], args[1:]
+	}
+
+	if err := notify.LoadEnv(".env"); err != nil {
+		log.SetFlags(0)
+		log.Fatalf("Error reading .env: %v", err)
 	}
 
 	var err error
@@ -196,6 +205,10 @@ func main() {
 		err = runReview(args)
 	case "sweep":
 		err = runSweep(args)
+	case "test-alert":
+		err = runTestAlert()
+	case "plan-alert":
+		err = runPlanAlert()
 	case "plan":
 		err = runPlan(args)
 	case "data":
@@ -264,6 +277,23 @@ func runMonitor(args []string) error {
 		return err
 	}
 	mon := monitor.New(cfg, feeds, journal)
+	alerts, err := notify.FromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
+	var warnings []func() []string
+	if alerts != nil {
+		defer alerts.Close(20 * time.Second)
+		mon.SetAlert(func(ev monitor.Event) { alerts.Send(ui.AlertText(ev)) })
+		warnings = append(warnings, alerts.Warnings)
+	}
+	mon.SetWarnings(func() []string {
+		var out []string
+		for _, w := range warnings {
+			out = append(out, w()...)
+		}
+		return out
+	})
 
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
@@ -272,30 +302,73 @@ func runMonitor(args []string) error {
 		if err != nil {
 			return err
 		}
-		mon.SetWarnings(rec.Warnings)
+		warnings = append(warnings, rec.Warnings)
 		go rec.Run(ctx)
 	}
+	var panels []func() []string
 	if cfg.SOXL.Enabled {
 		t, err := soxl.Open(cfg.SOXL.WithDefaults(), cfg.Monitor.JournalDir, cfg.Monitor.WeexBaseURL)
 		if err != nil {
 			return err
 		}
 		t.OnChange = func(line string) {
+			if alerts != nil {
+				alerts.Send(line)
+			}
 			if !ui.IsInteractive() {
 				fmt.Println(line)
 			} else if cfg.Monitor.AlertBell {
 				fmt.Print("\a")
 			}
 		}
-		mon.SetPanel(t.Lines)
+		panels = append(panels, t.Lines)
 		go t.Run(ctx)
 	}
+	if cfg.Plan.Enabled && cfg.Monitor.Source != "test" {
+		p := newPlanner(cfg, feeds)
+		p.Notify = func(text string) {
+			if alerts != nil {
+				alerts.Send(text)
+			}
+			if !ui.IsInteractive() {
+				fmt.Println(text)
+			} else if cfg.Monitor.AlertBell {
+				fmt.Print("\a")
+			}
+		}
+		panels = append(panels, p.Lines)
+		go p.Run(ctx)
+	}
+	mon.SetPanel(func() []string {
+		var out []string
+		for _, lines := range panels {
+			out = append(out, lines()...)
+		}
+		return out
+	})
 	if ui.IsInteractive() {
 		ui.RunDashboard(ctx, cancel, mon, cfg.Monitor.AlertBell)
 		ui.PrintSessionSummary(journal.Ideas(), journal.CSVPath())
 	} else {
 		ui.RunPlain(ctx, mon)
 	}
+	return nil
+}
+
+func runTestAlert() error {
+	alerts, err := notify.FromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
+	if alerts == nil {
+		return fmt.Errorf("no alerts are set up; see Alerts in README.md")
+	}
+	alerts.Send("GoTrendTrader test alert\nAlerts are working.")
+	alerts.Close(time.Minute)
+	if w := alerts.Warnings(); len(w) > 0 {
+		return fmt.Errorf("%s", strings.Join(w, "; "))
+	}
+	fmt.Println("Test alert sent to " + alerts.Channels() + ".")
 	return nil
 }
 
