@@ -27,6 +27,15 @@ type Config struct {
 	SOXL       SOXLConfig       `json:"soxlTrend"`
 	NewsEvents []NewsEvent      `json:"newsEvents"` // scheduled releases to warn about
 	Plan       PlanConfig       `json:"planAlerts"`
+	WM         WMConfig         `json:"wmAlerts"`
+}
+
+// WMConfig controls the alerts for W formations. They are messages only, not trades.
+type WMConfig struct {
+	Enabled   bool    `json:"enabled"`
+	Symbol    string  `json:"symbol"`
+	MinVolume float64 `json:"minVolume"`         // volume at the second low against normal; 0 = any
+	Require4h bool    `json:"require4hBuilding"` // only while a 4h bottom is building
 }
 
 // SOXLConfig controls the once-a-day SOXL paper strategy.

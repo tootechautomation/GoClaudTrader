@@ -1,11 +1,30 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.5** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.6** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
 with a stop loss, take profit and risk/reward, then follows each one to its exit.
 It cannot place orders: there is no broker connection, account or API key.
+
+## W alerts (ETH)
+
+A message when a W (double bottom) forms on the 15-minute ETH chart, volume at the second
+low is at least 1.5 times normal and a 4-hour bottom is building. Follow-ups say when it
+closes above the neckline, carries up to a 1-hour or 4-hour W, or breaks its base.
+These are prompts to look, not trades: nothing is ordered and the trade journal is untouched.
+
+    go run . setups            # results, comparing the ones you took with the ones you skipped
+    go run . setups took 3     # record that you took #3
+
+Set it up under `wmAlerts` in `config.json`. Each alert shows momentum readings (RSI higher
+at the second low, close above the 9 EMA, size of the fall into the base) but does not
+filter on them.
+
+**What testing showed** (ETH, 2018 to 2026): taking such setups mechanically did not earn
+a reliable profit, and lost with fixed percentage targets. About half of all 15-minute W's
+ran 0.75% before breaking their base, and a quarter ran 3%. The point of the alerts is to
+find out whether your own selection does better.
 
 ## Strategies
 

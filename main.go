@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -21,6 +22,7 @@ import (
 	"trendtraderv2025/m/v2/notify"
 	"trendtraderv2025/m/v2/soxl"
 	"trendtraderv2025/m/v2/ui"
+	"trendtraderv2025/m/v2/wm"
 )
 
 // BEST:
@@ -141,6 +143,7 @@ Usage:
   go run . plan              Long-term holdings: how much of each coin to hold now
   go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
   go run . test-alert        Send a test message to Telegram and email
+  go run . setups            W alerts and their results (setups took 3 marks one)
   go run . version           Show which version this is
   go run . data              Show recorded data and the space it uses
   go run . help              Show this message
@@ -214,6 +217,8 @@ func main() {
 		err = runReview(args)
 	case "sweep":
 		err = runSweep(args)
+	case "setups":
+		err = runSetups(args)
 	case "version":
 		fmt.Println("GoTrendTrader " + ui.Version)
 	case "test-alert":
@@ -350,6 +355,25 @@ func runMonitor(args []string) error {
 		panels = append(panels, p.Lines)
 		go p.Run(ctx)
 	}
+	if cfg.WM.Enabled && cfg.Monitor.Source != "test" {
+		w, err := wm.New(wm.Options{Symbol: cfg.WM.Symbol, MinVolume: cfg.WM.MinVolume, Require4h: cfg.WM.Require4h,
+			Path: wm.Path(cfg.Monitor.JournalDir, cfg.Monitor.Source)}, feeds)
+		if err != nil {
+			return err
+		}
+		w.Notify = func(text string) {
+			if alerts != nil {
+				alerts.Send(text)
+			}
+			if !ui.IsInteractive() {
+				fmt.Println(text)
+			} else if cfg.Monitor.AlertBell {
+				fmt.Print("\a")
+			}
+		}
+		panels = append(panels, w.Lines)
+		go w.Run(ctx)
+	}
 	cal, err := news.New(cfg.NewsEvents, cfg.Monitor.JournalDir)
 	if err != nil {
 		return err
@@ -382,6 +406,27 @@ func runMonitor(args []string) error {
 		ui.RunPlain(ctx, mon)
 	}
 	return nil
+}
+
+// runSetups lists the W alerts and their results, or records one you took.
+func runSetups(args []string) error {
+	mc := mustLoadConfig().Monitor.WithDefaults()
+	path := wm.Path(mc.JournalDir, strings.ToLower(mc.Source))
+	if len(args) == 0 {
+		return wm.Report(os.Stdout, path)
+	}
+	if len(args) == 2 && args[0] == "took" {
+		id, err := strconv.Atoi(strings.TrimPrefix(args[1], "#"))
+		if err != nil {
+			return fmt.Errorf("%q is not a setup number", args[1])
+		}
+		if err := wm.MarkTaken(path, id); err != nil {
+			return err
+		}
+		fmt.Printf("Marked #%d as taken.\n", id)
+		return nil
+	}
+	return fmt.Errorf("use: go run . setups, or go run . setups took 3")
 }
 
 func runTestAlert() error {
