@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.3** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.4** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -244,6 +244,15 @@ Keys: `1`-`9` or `[` `]` chart timeframe · `n` next symbol · `a` auto chart ·
 
 **On the chart**, keys `1` to `9` switch instantly. This is for viewing only: the strategies
 keep running on their own timeframes, so it can't affect an open order.
+
+**Reading the chart.** The key on the top line names each colour.
+
+- Candles are gray until the app has a trade on the coin, then green through a long and red through a short,
+  until it closes. These are the app's own ideas, from any timeframe, not the positions at your exchange.
+- `EMA 21` and `EMA 50` are labelled at the right edge. They are a guide only: no strategy trades on them.
+- The `50-day avg` line is the one the breakout does use: it buys only while the last day closed above it. When it
+  is off the chart, its value still shows in the key. Charts without 50 days of candles leave it out.
+- The trendlines join the last two swing highs and the last two swing lows on screen. Also a guide only.
 
 **For a strategy**, set `timeframe` (trend) and `swing.timeframes` in `config.json`, or run:
 

@@ -2,6 +2,7 @@
 package chart
 
 import (
+	"fmt"
 	"math"
 	"sort"
 	"strconv"
@@ -48,13 +49,26 @@ type Marker struct {
 	Kind  MarkerKind
 }
 
+// Position is a stretch of time a trade was held. A zero To means it is still open.
+type Position struct {
+	From, To time.Time
+	Short    bool
+}
+
 // Options describes one chart.
 type Options struct {
-	Bars        []strategy.Bar // closed candles, oldest first
-	Forming     *strategy.Bar  // candle in progress, drawn last
-	Width       int
-	Height      int // rows including the time axis
-	EMAPeriod   int // 0 hides the EMA
+	Bars       []strategy.Bar // closed candles, oldest first
+	Forming    *strategy.Bar  // candle in progress, drawn last
+	Width      int
+	Height     int     // rows including the time axis
+	EMAs       []int   // exponential moving averages to draw, by period; up to two get their own colour
+	Average    float64 // the 50-day average of daily closes; 0 hides it
+	Trendlines bool    // lines through the last two swing highs and the last two swing lows
+	Legend     bool    // a colour key on its own row above the chart
+
+	// ByPosition leaves candles gray until a trade is held: green through a long, red through a short.
+	ByPosition  bool
+	Positions   []Position
 	Levels      []Level
 	Markers     []Marker
 	FormatPrice func(float64) string
@@ -68,6 +82,10 @@ const (
 	stUp
 	stDown
 	stEMA
+	stEMA2
+	stAverage
+	stTrend
+	stFlat
 	stEntry
 	stStop
 	stTarget
@@ -76,15 +94,19 @@ const (
 )
 
 var styles = map[style]*color.Color{
-	stNone:   color.New(color.Reset),
-	stUp:     color.New(color.FgHiGreen),
-	stDown:   color.New(color.FgHiRed),
-	stEMA:    color.New(color.FgYellow),
-	stEntry:  color.New(color.FgHiCyan),
-	stStop:   color.New(color.FgRed),
-	stTarget: color.New(color.FgGreen),
-	stAxis:   color.New(color.FgHiBlack),
-	stLast:   color.New(color.FgHiWhite, color.Bold),
+	stNone:    color.New(color.Reset),
+	stUp:      color.New(color.FgHiGreen),
+	stDown:    color.New(color.FgHiRed),
+	stEMA:     color.New(color.FgHiYellow),
+	stEMA2:    color.New(color.FgHiMagenta),
+	stAverage: color.New(color.FgHiBlue),
+	stTrend:   color.New(color.FgCyan),
+	stFlat:    color.New(color.FgWhite),
+	stEntry:   color.New(color.FgHiCyan),
+	stStop:    color.New(color.FgRed),
+	stTarget:  color.New(color.FgGreen),
+	stAxis:    color.New(color.FgHiBlack),
+	stLast:    color.New(color.FgHiWhite, color.Bold),
 }
 
 type cell struct {
@@ -98,7 +120,10 @@ func Render(o Options) []string {
 	if o.Forming != nil {
 		bars = append(append([]strategy.Bar(nil), bars...), *o.Forming)
 	}
-	plotRows := o.Height - 1
+	plotRows := o.Height - 1 // the time axis
+	if o.Legend {
+		plotRows--
+	}
 	if len(bars) == 0 || plotRows < 3 || o.Width < 40 {
 		return nil
 	}
@@ -117,6 +142,11 @@ func Render(o Options) []string {
 	if n := len(format(bars[len(bars)-1].Close)) + 2; n > labelWidth {
 		labelWidth = n
 	}
+	for _, p := range o.EMAs {
+		if n := len(fmt.Sprintf("◄ EMA%d %s", p, format(bars[len(bars)-1].Close))); n > labelWidth+2 {
+			labelWidth = n - 2 // "◄" is three bytes and one column
+		}
+	}
 	probe := 0
 	for _, b := range bars {
 		if n := len(format(b.High)); n > probe {
@@ -129,15 +159,16 @@ func Render(o Options) []string {
 		return nil
 	}
 
-	// EMA is computed on all bars so the visible part is properly seeded.
-	var emas []float64
-	if o.EMAPeriod > 0 {
-		emas = ema(bars, o.EMAPeriod)
+	// EMAs are computed on all bars so the visible part is properly seeded.
+	var emas [][]float64
+	for _, p := range o.EMAs {
+		line := ema(bars, p)
+		if len(line) > plotCols {
+			line = line[len(line)-plotCols:]
+		}
+		emas = append(emas, line)
 	}
 	if len(bars) > plotCols {
-		if emas != nil {
-			emas = emas[len(bars)-plotCols:]
-		}
 		bars = bars[len(bars)-plotCols:]
 	}
 
@@ -179,15 +210,54 @@ func Render(o Options) []string {
 			grid[r][c] = cell{'╌', levelStyle(l.Kind)}
 		}
 	}
-	for i := range emas {
-		if r := toRow(emas[i]); grid[r][i+offset].ch == ' ' || grid[r][i+offset].ch == '╌' {
-			grid[r][i+offset] = cell{'·', stEMA}
+	// Lines go under the candles and never stretch the price scale: parts off the chart are left out.
+	put := func(col int, price float64, ch rune, st style) {
+		if price < lo || price > hi {
+			return
+		}
+		if r := toRow(price); grid[r][col].ch == ' ' || grid[r][col].ch == '╌' {
+			grid[r][col] = cell{ch, st}
+		}
+	}
+	for n := len(emas) - 1; n >= 0; n-- { // the first listed wins where they cross
+		for i, v := range emas[n] {
+			put(i+offset, v, '•', emaStyle(n))
+		}
+	}
+	if o.Average > 0 {
+		for c := range grid[0] {
+			put(c, o.Average, '┄', stAverage)
+		}
+	}
+	if o.Trendlines {
+		for _, high := range []bool{true, false} {
+			t, ok := trendline(bars, high)
+			if !ok {
+				continue
+			}
+			ch := '─'
+			switch rise := t.slope / (hi - lo) * float64(plotRows); {
+			case rise > 0.1:
+				ch = '╱'
+			case rise < -0.1:
+				ch = '╲'
+			}
+			for i := t.from; i < len(bars); i++ {
+				put(i+offset, t.price+t.slope*float64(i-t.from), ch, stTrend)
+			}
 		}
 	}
 	for i, b := range bars {
 		st := stUp
 		if b.Close < b.Open {
 			st = stDown
+		}
+		if o.ByPosition {
+			var end time.Time // when the next candle starts; zero for the newest
+			if i+1 < len(bars) {
+				end = bars[i+1].Time
+			}
+			st = heldStyle(o.Positions, b.Time, end)
 		}
 		bodyLo, bodyHi := toHalf(math.Min(b.Open, b.Close)), toHalf(math.Max(b.Open, b.Close))
 		wickLo, wickHi := toHalf(b.Low), toHalf(b.High)
@@ -211,8 +281,16 @@ func Render(o Options) []string {
 	placeMarkers(grid, bars, o.Markers, offset, toRow)
 
 	// Lines are stored bottom-up in grid; output is top-down.
-	labels := placeLabels(o.Levels, bars[len(bars)-1].Close, plotRows, toRow, format)
+	var tags []tag
+	for n, line := range emas {
+		v := line[len(line)-1]
+		tags = append(tags, tag{v, fmt.Sprintf("◄ EMA%d %s", o.EMAs[n], format(v)), emaStyle(n)})
+	}
+	labels := placeLabels(o.Levels, bars[len(bars)-1].Close, plotRows, toRow, format, tags...)
 	out := make([]string, 0, o.Height)
+	if o.Legend {
+		out = append(out, legend(o, format, o.Width))
+	}
 	for r := plotRows - 1; r >= 0; r-- {
 		axis := strings.Repeat(" ", axisWidth)
 		if (plotRows-1-r)%2 == 0 {
@@ -273,7 +351,7 @@ type rowLabel struct {
 }
 
 // placeLabels gives each level its own row, nudging labels that would collide.
-func placeLabels(levels []Level, last float64, rows int, toRow func(float64) int, format func(float64) string) map[int]rowLabel {
+func placeLabels(levels []Level, last float64, rows int, toRow func(float64) int, format func(float64) string, tags ...tag) map[int]rowLabel {
 	type item struct {
 		row   int
 		label rowLabel
@@ -281,6 +359,9 @@ func placeLabels(levels []Level, last float64, rows int, toRow func(float64) int
 	items := []item{{toRow(last), rowLabel{"◄ " + format(last), stLast}}}
 	for _, l := range levels {
 		items = append(items, item{toRow(l.Price), rowLabel{labelText(l, format), levelStyle(l.Kind)}})
+	}
+	for _, t := range tags { // after the trade's levels, which matter more when rows run out
+		items = append(items, item{toRow(t.price), rowLabel{t.text, t.st}})
 	}
 	sort.SliceStable(items, func(i, j int) bool { return items[i].row > items[j].row })
 	out := map[int]rowLabel{}
@@ -394,4 +475,104 @@ func padLeft(s string, w int) string {
 		return strings.Repeat(" ", w-n) + s
 	}
 	return s
+}
+
+// tag is a right-hand label with no line of its own.
+type tag struct {
+	price float64
+	text  string
+	st    style
+}
+
+func emaStyle(n int) style {
+	if n == 0 {
+		return stEMA
+	}
+	return stEMA2
+}
+
+// legend names each line in its own colour, leaving out what doesn't fit.
+func legend(o Options, format func(float64) string, width int) string {
+	var sb strings.Builder
+	used := 0
+	add := func(st style, text string) {
+		if n := len([]rune(text)) + 2; used+n <= width {
+			sb.WriteString("  " + styles[st].Sprint(text))
+			used += n
+		}
+	}
+	for n, p := range o.EMAs {
+		add(emaStyle(n), fmt.Sprintf("•• EMA %d", p))
+	}
+	if o.Average > 0 {
+		add(stAverage, "┄┄ 50-day avg "+format(o.Average))
+	}
+	if o.Trendlines {
+		add(stTrend, "╱╲ trendlines")
+	}
+	if o.ByPosition {
+		add(stFlat, "█ no trade")
+		add(stUp, "█ long")
+		add(stDown, "█ short")
+	}
+	add(stUp, "▲ buy")
+	add(stTarget, "◆ win")
+	add(stStop, "✕ loss")
+	return sb.String()
+}
+
+// swingSpan is how many candles on each side a swing high or low must beat.
+const swingSpan = 5
+
+type trend struct {
+	from         int     // index of the earlier swing point
+	price, slope float64 // its price, and the change per candle
+}
+
+// trendline joins the last two swing highs (or lows). It returns false if there aren't two.
+func trendline(bars []strategy.Bar, high bool) (trend, bool) {
+	at := func(i int) float64 {
+		if high {
+			return bars[i].High
+		}
+		return -bars[i].Low
+	}
+	var found []int
+	for i := len(bars) - 1 - swingSpan; i >= swingSpan && len(found) < 2; i-- {
+		swing := true
+		for j := i - swingSpan; j <= i+swingSpan; j++ {
+			// a tie goes to the earlier candle, so a flat top counts once
+			if j != i && (at(j) > at(i) || j < i && at(j) == at(i)) {
+				swing = false
+				break
+			}
+		}
+		if swing {
+			found = append(found, i)
+		}
+	}
+	if len(found) < 2 {
+		return trend{}, false
+	}
+	b, a := found[0], found[1]
+	sign := 1.0
+	if !high {
+		sign = -1
+	}
+	return trend{from: a, price: sign * at(a), slope: sign * (at(b) - at(a)) / float64(b-a)}, true
+}
+
+// heldStyle colours the candle running from start to end by the trade held during it.
+func heldStyle(positions []Position, start, end time.Time) style {
+	st := stFlat
+	for _, p := range positions {
+		if !end.IsZero() && !p.From.Before(end) || !p.To.IsZero() && p.To.Before(start) {
+			continue
+		}
+		if !p.Short {
+			return stUp
+		}
+		st = stDown
+	}
+	return st
 }

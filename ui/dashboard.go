@@ -616,6 +616,9 @@ func ideaForChart(v monitor.View, symbol, tf string) *monitor.Idea {
 	return best
 }
 
+// regimeDays is the daily average drawn on charts: the one the breakout must be above.
+const regimeDays = 50
+
 func chartBlock(v monitor.View, st State, w, h int) []string {
 	symbol, tf := resolveChart(v, st)
 	if symbol == "" {
@@ -632,7 +635,8 @@ func chartBlock(v monitor.View, st State, w, h int) []string {
 		return append(lines, cDim.Sprint(" "+status))
 	}
 	opts := chart.Options{
-		Bars: data.Bars, Forming: data.Forming, Width: w, Height: h - 1, EMAPeriod: 21,
+		Bars: data.Bars, Forming: data.Forming, Width: w, Height: h - 1, EMAs: []int{21, 50}, Trendlines: true, Legend: true,
+		ByPosition: true, Positions: positionsFor(v.Ideas, symbol),
 		FormatPrice: Price, Markers: markersFor(v.Ideas, symbol, firstBarTime(data.Bars)),
 	}
 	switch {
@@ -653,6 +657,9 @@ func chartBlock(v monitor.View, st State, w, h int) []string {
 		if !i.Trailing() {
 			opts.Levels = append(opts.Levels, chart.Level{Price: i.Target, Label: "Target", Kind: chart.LevelTarget})
 		}
+	}
+	if average, _, ok := strategy.DailyAverage(data.Bars, regimeDays); ok {
+		opts.Average = average
 	}
 	body := chart.Render(opts)
 	if body == nil {
@@ -693,6 +700,22 @@ func markersFor(ideas []monitor.Idea, symbol string, since time.Time) []chart.Ma
 			}
 			out = append(out, chart.Marker{Time: i.ClosedAt.Add(-time.Nanosecond), Price: i.Exit, Kind: k})
 		}
+	}
+	return out
+}
+
+// positionsFor lists when trades were held on this symbol, on any timeframe.
+func positionsFor(ideas []monitor.Idea, symbol string) []chart.Position {
+	var out []chart.Position
+	for _, i := range ideas {
+		if i.Symbol != symbol || !i.WasFilled() {
+			continue
+		}
+		p := chart.Position{From: i.EntryBar(), Short: i.Side == "short"}
+		if i.Status == monitor.StatusClosed {
+			p.To = i.ClosedAt.Add(-time.Nanosecond)
+		}
+		out = append(out, p)
 	}
 	return out
 }

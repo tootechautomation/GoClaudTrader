@@ -145,9 +145,25 @@ func Regime(bars []Bar, n int) string {
 	if len(bars) == 0 {
 		return ""
 	}
+	average, latest, ok := DailyAverage(bars, n)
+	switch {
+	case !ok:
+		return ""
+	case latest > average:
+		return "long"
+	}
+	return "short"
+}
+
+// DailyAverage is the average of the last n finished UTC days' closes, with the newest of
+// them. It returns false if the candles don't go back far enough.
+func DailyAverage(bars []Bar, n int) (average, latest float64, ok bool) {
+	if len(bars) == 0 || n <= 0 {
+		return 0, 0, false
+	}
 	day := func(b Bar) int64 { return b.Time.Unix() / 86400 }
 	today := day(bars[len(bars)-1])
-	sum, count, latest := 0.0, 0, 0.0
+	sum, count := 0.0, 0
 	for i := len(bars) - 2; i >= 0 && count < n; i-- {
 		if d := day(bars[i]); d == today || d == day(bars[i+1]) {
 			continue // not a day's last candle
@@ -158,13 +174,10 @@ func Regime(bars []Bar, n int) string {
 		sum += bars[i].Close
 		count++
 	}
-	switch {
-	case count < n:
-		return ""
-	case latest > sum/float64(n):
-		return "long"
+	if count < n {
+		return 0, 0, false
 	}
-	return "short"
+	return sum / float64(n), latest, true
 }
 
 func max64(a, b float64) float64 {
