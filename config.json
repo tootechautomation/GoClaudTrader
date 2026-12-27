@@ -46,8 +46,10 @@
     "trailingSwing": {
       "enabled": true,
       "timeframes": [
-        "4h"
+        "4h",
+        "1h"
       ],
+      "entryHoursUTC": { "1h": [14, 21] },
       "pollSeconds": 60,
       "lookbackBars": 20,
       "limitOffsetATR": 0.1,
@@ -83,7 +85,8 @@
       "adaptRisk": true,
       "calmRiskPct": 1.0,
       "wildRiskPct": 0.375,
-      "maxOpenTrades": 3,
+      "maxOpenTrades": 6,
+      "capPerSlot": true,
       "maxDrawdownPct": 35,
       "maxLeverage": 1.0
     },
@@ -93,6 +96,16 @@
       "buy": { "BTC/USD": 70, "ETH/USD": 30 }
     }
   },
+  "newsEvents": [
+    { "name": "Fed rate decision", "time": "2027-01-27T14:00:00-05:00" },
+    { "name": "Fed rate decision", "time": "2027-03-17T14:00:00-04:00" },
+    { "name": "Fed rate decision", "time": "2027-04-28T14:00:00-04:00" },
+    { "name": "Fed rate decision", "time": "2027-06-09T14:00:00-04:00" },
+    { "name": "Fed rate decision", "time": "2027-07-28T14:00:00-04:00" },
+    { "name": "Fed rate decision", "time": "2027-09-15T14:00:00-04:00" },
+    { "name": "Fed rate decision", "time": "2027-10-27T14:00:00-04:00" },
+    { "name": "Fed rate decision", "time": "2027-11-17T14:00:00-05:00" }
+  ],
   "planAlerts": {
     "enabled": true,
     "equity": 10000,

@@ -103,7 +103,11 @@ func (i *Idea) setSize(a config.AccountConfig) {
 	if a.Equity <= 0 || i.RiskAmount() <= 0 || i.Entry <= 0 {
 		return
 	}
-	i.Size = math.Min(a.Equity*a.RiskPct/100/i.RiskAmount(), a.Equity*a.MaxLeverage/i.Entry)
+	largest := a.Equity * a.MaxLeverage
+	if a.CapPerSlot && a.MaxOpenTrades > 0 {
+		largest /= float64(a.MaxOpenTrades) // so a full set of trades never adds up to more than the limit
+	}
+	i.Size = math.Min(a.Equity*a.RiskPct/100/i.RiskAmount(), largest/i.Entry)
 	i.Notional = i.Size * i.Entry
 	i.RiskPct = a.RiskPct
 }

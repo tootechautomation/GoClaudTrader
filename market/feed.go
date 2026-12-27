@@ -222,7 +222,11 @@ func kalshiFeed(base, tf string, poll time.Duration, client *http.Client) (Feed,
 	if d < time.Hour {
 		unit = time.Minute
 	}
-	feed, err := NewKalshi(base, unit, poll, 600*int(d/unit), client)
+	history := 600 * int(d/unit)
+	if d == time.Hour {
+		history = 1400 // the 50-day average on 1h candles needs 1200
+	}
+	feed, err := NewKalshi(base, unit, poll, history, client)
 	if err != nil {
 		return nil, err
 	}

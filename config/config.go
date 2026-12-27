@@ -25,6 +25,7 @@ type Config struct {
 	LiveParams LiveParamsConfig `json:"liveParams"`
 	Paper      PaperConfig      `json:"paper"`
 	SOXL       SOXLConfig       `json:"soxlTrend"`
+	NewsEvents []NewsEvent      `json:"newsEvents"` // scheduled releases to warn about
 	Plan       PlanConfig       `json:"planAlerts"`
 }
 
@@ -133,6 +134,7 @@ type AccountConfig struct {
 	AdaptRisk      bool    `json:"adaptRisk"` // use the next two when Bitcoin is calming down or getting wilder
 	CalmRiskPct    float64 `json:"calmRiskPct"`
 	WildRiskPct    float64 `json:"wildRiskPct"`
+	CapPerSlot     bool    `json:"capPerSlot"`     // no position larger than maxLeverage x equity / maxOpenTrades
 	MaxOpenTrades  int     `json:"maxOpenTrades"`  // most trades open or waiting at once, over all coins
 	MaxDrawdownPct float64 `json:"maxDrawdownPct"` // stop opening trades after losing this much from the best balance
 	MaxLeverage    float64 `json:"maxLeverage"`    // largest position, as a multiple of equity
@@ -185,21 +187,28 @@ type FeeConfig struct {
 	SlippagePct float64 `json:"slippagePct"` // extra cost of stops and market orders
 }
 
+// NewsEvent is a scheduled release to warn about. Time is RFC 3339, e.g. 2027-01-27T14:00:00-05:00.
+type NewsEvent struct {
+	Name string `json:"name"`
+	Time string `json:"time"`
+}
+
 // TrailConfig controls the longer-hold swing strategy with a trailing stop.
 type TrailConfig struct {
-	Enabled        bool     `json:"enabled"`        // turn this strategy on or off
-	Timeframes     []string `json:"timeframes"`     // e.g. "1d"
-	PollSeconds    int      `json:"pollSeconds"`    // how often each chart is refreshed
-	LookbackBars   int      `json:"lookbackBars"`   // a breakout clears the high of this many candles
-	LimitOffsetATR float64  `json:"limitOffsetATR"` // limit this far below the breakout close
-	ValidBars      int      `json:"validBars"`      // candles a limit order stays open
-	TrailATR       float64  `json:"trailATR"`       // stop this far from the best close since entry
-	TrailLatest    bool     `json:"trailLatest"`    // measure the stop from the latest close, not the best one
-	ExitLowBars    int      `json:"exitLowBars"`    // stop follows the low of this many candles instead of trailATR; 0 = off
-	MarketEntry    bool     `json:"marketEntry"`    // enter at the breakout close instead of waiting for a dip
-	Shorts         bool     `json:"shorts"`         // also trade breakdowns
-	RegimeDays     int      `json:"regimeDays"`     // trade only on this side of the average of this many daily closes; 0 = off
-	MinEfficiency  float64  `json:"minEfficiency"`  // skip choppy markets: 0 to 1, how straight the recent move was; 0 = off
+	Enabled        bool              `json:"enabled"`        // turn this strategy on or off
+	Timeframes     []string          `json:"timeframes"`     // e.g. "1d"
+	PollSeconds    int               `json:"pollSeconds"`    // how often each chart is refreshed
+	LookbackBars   int               `json:"lookbackBars"`   // a breakout clears the high of this many candles
+	LimitOffsetATR float64           `json:"limitOffsetATR"` // limit this far below the breakout close
+	ValidBars      int               `json:"validBars"`      // candles a limit order stays open
+	TrailATR       float64           `json:"trailATR"`       // stop this far from the best close since entry
+	TrailLatest    bool              `json:"trailLatest"`    // measure the stop from the latest close, not the best one
+	EntryHoursUTC  map[string][2]int `json:"entryHoursUTC"`  // by timeframe: new entries only between these UTC hours
+	ExitLowBars    int               `json:"exitLowBars"`    // stop follows the low of this many candles instead of trailATR; 0 = off
+	MarketEntry    bool              `json:"marketEntry"`    // enter at the breakout close instead of waiting for a dip
+	Shorts         bool              `json:"shorts"`         // also trade breakdowns
+	RegimeDays     int               `json:"regimeDays"`     // trade only on this side of the average of this many daily closes; 0 = off
+	MinEfficiency  float64           `json:"minEfficiency"`  // skip choppy markets: 0 to 1, how straight the recent move was; 0 = off
 }
 
 // LimitConfig controls how entries are placed and when they count as filled.

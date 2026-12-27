@@ -3,6 +3,7 @@ package strategy
 import (
 	"fmt"
 	"math"
+	"time"
 )
 
 // TrailParams tunes the trailing-stop breakout strategy. See DefaultTrail.
@@ -16,6 +17,7 @@ type TrailParams struct {
 	TrailLatest       bool    // measure the stop from the latest close instead of the best one: looser when volatility falls
 
 	ExitLowBars   int     // if set, the stop follows the lowest low (short: highest high) of this many candles instead of TrailATR
+	EntryHours    [2]int  // new entries only on candles closing after [0]:00 and up to [1]:00 UTC; equal = any time
 	MarketEntry   bool    // enter at the breakout close; LimitOffsetATR and ValidBars are unused
 	Shorts        bool    // also trade breakdowns
 	RegimeDays    int     // trade only on this side of the average of this many daily closes; 0 = off
@@ -183,4 +185,17 @@ func ExitLevel(bars []Bar, n int, short bool) (float64, bool) {
 		return high, true
 	}
 	return low, true
+}
+
+// InEntryHours says whether a candle closing at this time may open a new trade.
+func (p TrailParams) InEntryHours(closed time.Time) bool {
+	from, to := p.EntryHours[0]*3600, p.EntryHours[1]*3600
+	if from == to {
+		return true
+	}
+	s := int(closed.Unix() % 86400)
+	if from < to {
+		return s > from && s <= to
+	}
+	return s > from || s <= to // a window running past midnight
 }

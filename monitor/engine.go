@@ -254,7 +254,7 @@ func (e *Engine) scanSwing() strategy.BreakoutScan {
 func (e *Engine) onTrailBar(b strategy.Bar, at time.Time, events []Event) []Event {
 	events = append(events, e.raiseTrail(b, at)...)
 	scan := e.scanTrail()
-	if scan.Signal == nil || e.open != nil || e.cooldown > 0 {
+	if scan.Signal == nil || e.open != nil || e.cooldown > 0 || !e.cfg.Trail.InEntryHours(at) {
 		return events
 	}
 	if e.blocked() {
@@ -289,6 +289,13 @@ func (e *Engine) scanTrail() strategy.TrailScan {
 			e.breakLow = 0
 		}
 		e.lastBlock = scan.Skipped
+		if p := *e.cfg.Trail; len(e.bars) > 0 && !p.InEntryHours(e.bars[len(e.bars)-1].Time.Add(2*e.cfg.Interval)) {
+			// The candle now forming closes outside the entry hours.
+			e.breakHigh, e.breakLow = 0, 0
+			if e.lastBlock == "" {
+				e.lastBlock = fmt.Sprintf("new entries %02d:00-%02d:00 UTC only", p.EntryHours[0], p.EntryHours[1])
+			}
+		}
 		if e.lastBlock == "" {
 			e.lastBlock = trailWaiting(scan, *e.cfg.Trail)
 		}
@@ -657,9 +664,18 @@ func (e *Engine) refreshEval() {
 	}
 }
 
+// keepBars is how many candles the engine holds: more where the daily average of the
+// trailing-stop strategy reaches further back than the usual amount.
+func (e *Engine) keepBars() int {
+	if p := e.cfg.Trail; p != nil && p.RegimeDays > 0 && e.cfg.Interval > 0 {
+		return max(maxBars, (p.RegimeDays+3)*int(24*time.Hour/e.cfg.Interval))
+	}
+	return maxBars
+}
+
 func (e *Engine) trim() {
-	if len(e.bars) > maxBars {
-		e.bars = e.bars[len(e.bars)-maxBars:]
+	if keep := e.keepBars(); len(e.bars) > keep {
+		e.bars = e.bars[len(e.bars)-keep:]
 	}
 }
 

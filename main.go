@@ -17,6 +17,7 @@ import (
 	"trendtraderv2025/m/v2/history"
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/monitor"
+	"trendtraderv2025/m/v2/news"
 	"trendtraderv2025/m/v2/notify"
 	"trendtraderv2025/m/v2/soxl"
 	"trendtraderv2025/m/v2/ui"
@@ -348,6 +349,24 @@ func runMonitor(args []string) error {
 		}
 		panels = append(panels, p.Lines)
 		go p.Run(ctx)
+	}
+	cal, err := news.New(cfg.NewsEvents, cfg.Monitor.JournalDir)
+	if err != nil {
+		return err
+	}
+	cal.Notify = func(text string) {
+		if alerts != nil {
+			alerts.Send(text)
+		}
+		if !ui.IsInteractive() {
+			fmt.Println(text)
+		} else if cfg.Monitor.AlertBell {
+			fmt.Print("\a")
+		}
+	}
+	panels = append(panels, cal.Lines)
+	if cfg.Monitor.Source != "test" {
+		go cal.Run(ctx)
 	}
 	mon.SetPanel(func() []string {
 		var out []string

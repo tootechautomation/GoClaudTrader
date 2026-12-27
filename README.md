@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.2** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.3** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -13,7 +13,7 @@ It cannot place orders: there is no broker connection, account or API key.
 |---|---|---|---|
 | Trend | 1m by default (`timeframe`) | Trend-channel signals | Stop, target, or the strategy reversing |
 | Swing | 1h and 4h by default (`swing.timeframes`) | A candle closes through a swing level on volume; a limit waits at the level for the retest | Stop or target only |
-| Trail | 4h by default (`trailingSwing.timeframes`) | A candle closes beyond its 20-candle high or low, in the direction of the 50-day average; a limit waits 0.1 ATR back from that close | Trailing stop only |
+| Trail | 4h, and 1h in New York hours (`trailingSwing.timeframes`, `entryHoursUTC`) | A candle closes beyond its 20-candle high or low, in the direction of the 50-day average; a limit waits 0.1 ATR back from that close | Trailing stop only |
 
 **Only Trail is on by default.** Tested on six coins from 2021 to December 2026 with perp fees and funding,
 Trend lost on 1m, 5m, 15m and 1h, and Swing did poorly after 2023. Turn them on with `trendEnabled` and `swing.enabled`.
@@ -68,6 +68,31 @@ finished day (UTC) it sends what to buy or sell to the alerts above. `go run . p
 exits, for a scheduler. It places no orders and doesn't know your real holdings: match the percentages, not the dollars.
 The record is `journal/plan_paper.json`. At `maxDrawdownPct` below its best it stops suggesting buys.
 
+## News days
+
+`newsEvents` in `config.json` lists scheduled releases. From a day before until two hours after each one, the dashboard
+shows a warning, and one alert is sent. It doesn't place or block trades, and says nothing about direction: in 2021-2026
+testing, Bitcoin's first hour moved about two to three times as much as usual on these days, with no dependable direction.
+The list holds the Federal Reserve's 2027 decision dates (tentative until the Fed confirms each). CPI dates are not
+included: add them from the Bureau of Labor Statistics schedule, for example
+`{ "name": "CPI", "time": "YYYY-MM-DDT08:30:00-05:00" }` (`-04:00` while daylight saving time is on).
+
+## The 1h New York trade
+
+The same breakout on 1h candles, opening trades only on candles that close after 14:00 and up to 21:00 UTC (weekends
+included). Exits run at any hour. Replayed through this engine on the app's six coins ($10,000, Kalshi fees, no funding,
+0.75% risk), 4h plus 1h with 6 open against 4h alone with 3:
+
+| Period | Profit, 4h only | Profit, both | Largest fall, 4h only | Largest fall, both |
+|---|---|---|---|---|
+| 2018-2020 | $8,900 | $11,000 | $470 | $860 |
+| 2021-2023 | $12,400 | $15,200 | $1,060 | $2,750 |
+| 2024-2025 | $5,000 | $6,400 | $740 | $1,710 |
+| 2026 | $2,200 | $1,700 | $720 | $690 |
+
+About three times the trades for somewhat more profit and, mostly, bigger drawdowns. Falls here are on closed trades only.
+To turn it off, remove `"1h"` from `trailingSwing.timeframes`.
+
 ## The trailing stop
 
 A Trail position has no target. Its stop starts 3 ATR from the entry, then follows the lowest low of the last
@@ -85,7 +110,8 @@ Set `account.equity` to your trading capital. These limits apply to every strate
 | Rule | Default | What it does |
 |---|---|---|
 | `riskPct` | 0.75 | Each trade is sized to lose this percent at its first stop |
-| `maxOpenTrades` | 3 | No new trade while this many are open or waiting. Coins tend to fall together |
+| `maxOpenTrades` | 3 (config.json: 6) | No new trade while this many are open or waiting. Coins tend to fall together |
+| `capPerSlot` | off (config.json: on) | No position larger than `maxLeverage` x equity / `maxOpenTrades`, so a full set never borrows |
 | `maxDrawdownPct` | 35 | After finished trades take the balance this far below its best, no new trades open until you resume |
 | `maxLeverage` | 1 | Largest position, as a multiple of capital |
 
@@ -335,6 +361,7 @@ app was closed are filled in from candle history when it still covers that time.
 | `trailingSwing.enabled` | Turn the trailing-stop strategy on or off |
 | `trailingSwing.timeframes` | Its candles: see Timeframes |
 | `trailingSwing.pollSeconds` | How often each of its charts refreshes |
+| `trailingSwing.entryHoursUTC` | By candle size, the UTC hours new trades may open in, e.g. `{"1h": [14, 21]}` |
 | `trailingSwing.lookbackBars` | A breakout clears the high of this many candles |
 | `trailingSwing.limitOffsetATR` | The limit sits this far below the breakout close |
 | `trailingSwing.validBars` | Candles its limit order stays open |

@@ -215,6 +215,7 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 		}
 		for _, sym := range mc.Symbols {
 			p := trail
+			p.EntryHours = mc.Trail.EntryHoursUTC[tf]
 			add(StrategyTrail, sym, tf, feed, EngineConfig{Trail: &p})
 		}
 	}

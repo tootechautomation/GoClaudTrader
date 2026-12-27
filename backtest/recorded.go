@@ -161,6 +161,7 @@ func replayRecorded(cfg *config.Config, mc config.MonitorConfig, strat, tf strin
 		ec.Swing, ec.CooldownBars = &p, mc.Swing.CooldownBars
 	case monitor.StrategyTrail:
 		p := monitor.TrailParamsFromConfig(mc.Trail)
+		p.EntryHours = mc.Trail.EntryHoursUTC[tf]
 		ec.Trail = &p
 	default:
 		ec.Params, ec.StopATRMult = monitor.ParamsFromConfig(cfg), cfg.Safety.ATRStopMult
