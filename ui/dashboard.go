@@ -63,9 +63,12 @@ func rule(w int, title string) string {
 	return cHead.Sprint(title) + " " + cDim.Sprint(strings.Repeat("─", max(0, w-visibleLen(title)-1)))
 }
 
+// Version is the app's version, from version.txt.
+var Version = "dev"
+
 func header(v monitor.View, w int, now time.Time) []string {
 	clock := cDim.Sprint(now.Format("Mon Jan 2  15:04:05 MST"))
-	title := cTitle.Sprint(" GoTrendTrader ") + cDim.Sprint("· Trade Monitor")
+	title := cTitle.Sprint(" GoTrendTrader ") + cDim.Sprint("v"+Version+" · Trade Monitor")
 	top := title + strings.Repeat(" ", max(1, w-visibleLen(title)-visibleLen(clock))) + clock
 
 	var badge string

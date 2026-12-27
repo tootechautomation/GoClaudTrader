@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"flag"
 	"fmt"
 	"log"
@@ -139,6 +140,7 @@ Usage:
   go run . plan              Long-term holdings: how much of each coin to hold now
   go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
   go run . test-alert        Send a test message to Telegram and email
+  go run . version           Show which version this is
   go run . data              Show recorded data and the space it uses
   go run . help              Show this message
 
@@ -158,7 +160,13 @@ History options:
   -last 20                   Only the newest N ideas
 `
 
+// version.txt is built into the app, so a running copy can be checked against the repo.
+//
+//go:embed version.txt
+var versionFile string
+
 func main() {
+	ui.Version = strings.TrimSpace(versionFile)
 	args := os.Args[1:]
 	cmd := "monitor"
 	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
@@ -205,6 +213,8 @@ func main() {
 		err = runReview(args)
 	case "sweep":
 		err = runSweep(args)
+	case "version":
+		fmt.Println("GoTrendTrader " + ui.Version)
 	case "test-alert":
 		err = runTestAlert()
 	case "plan-alert":

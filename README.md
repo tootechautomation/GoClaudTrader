@@ -1,5 +1,8 @@
 # GoTrendTrader: Trade Monitor
 
+**Version 2026.12.27.1** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+prints it. If they differ from the repo, pull and restart the app.
+
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
 with a stop loss, take profit and risk/reward, then follows each one to its exit.
 It cannot place orders: there is no broker connection, account or API key.

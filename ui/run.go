@@ -30,7 +30,7 @@ func TermWidth(fallback int) int {
 // RunPlain prints each entry and exit as it happens, for files and pipes.
 func RunPlain(ctx context.Context, mon *monitor.Monitor) {
 	v := mon.View()
-	fmt.Printf("GoTrendTrader monitor | source: %s | charts: %d | ideas only, no orders are placed\n", v.SourceName, len(v.Symbols))
+	fmt.Printf("GoTrendTrader v%s monitor | source: %s | charts: %d | ideas only, no orders are placed\n", Version, v.SourceName, len(v.Symbols))
 	if v.Simulated {
 		fmt.Println("TEST DATA: prices are simulated, not the real market.")
 	}
