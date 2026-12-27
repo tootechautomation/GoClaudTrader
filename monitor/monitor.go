@@ -50,6 +50,7 @@ type View struct {
 	Levels     map[string]strategy.DayLevels
 	Readings   map[string]map[string]strategy.Reading // by symbol, then timeframe
 	Chart      *ChartData                             // candles for a chart no strategy is already reading
+	Guides     func(symbol string) []strategy.Guide   // longer-term lines for the chart; may be nil
 }
 
 // ChartData is a timeframe loaded only for viewing on the chart.
@@ -100,6 +101,7 @@ type Monitor struct {
 	extraWarnings func() []string
 	alert         func(Event)
 	panel         func() []string
+	guides        func(string) []strategy.Guide
 	levels        map[string]strategy.DayLevels
 	readings      map[string]map[string]strategy.Reading // by symbol, then timeframe
 	account       Capital
@@ -117,6 +119,9 @@ func (m *Monitor) fetchBackground(ctx context.Context, feed market.Feed, symbol 
 	defer cancel()
 	return feed.Fetch(fetchCtx, symbol)
 }
+
+// SetGuides supplies longer-term trendlines for the chart. Call it before Run.
+func (m *Monitor) SetGuides(f func(symbol string) []strategy.Guide) { m.guides = f }
 
 // SetPanel adds lines to the live screen. Call it before Run.
 func (m *Monitor) SetPanel(f func() []string) { m.panel = f }
@@ -747,6 +752,7 @@ func (m *Monitor) View() View {
 		}
 		v.Readings[sym] = cp
 	}
+	v.Guides = m.guides
 	if m.panel != nil {
 		v.Panel = m.panel()
 	}

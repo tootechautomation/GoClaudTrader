@@ -22,7 +22,8 @@ type Config struct {
 // ScoreConfig controls the paper trading of model-scored setups.
 type ScoreConfig struct {
 	Enabled bool    `json:"enabled"`
-	CostPct float64 `json:"costPct"` // round-trip fees and slippage charged to each paper trade
+	Lines   bool    `json:"lineShorts"` // paper shorts on 8h support breaks, and longer-term lines on the chart
+	CostPct float64 `json:"costPct"`    // round-trip fees and slippage charged to each paper trade
 }
 
 // SOXLConfig controls the once-a-day SOXL paper strategy.

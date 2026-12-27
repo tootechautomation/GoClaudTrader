@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.8** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.9** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -28,6 +28,31 @@ OKX data also differs from the data it learnt on. Funding payments are not count
 
 **Before real money:** at least 90 days and 150 alerted trades, a total above zero after your
 real fees, and a largest fall you could live with.
+
+## Line shorts and longer-term lines (paper only)
+
+On BTC, ETH, SOL, DOGE, BNB and ZEC the app draws trendlines through the last two swing lows, or highs, of the 8-hour,
+daily and weekly candles (wicks, on a log scale, from OKX's public data). They show on the dashboard chart on every
+timeframe: **8h sup**, **D** and **W** lines, labelled at the right when they are on screen. A line keeps its name after
+price goes through it, so a "res" line under the price is old resistance.
+
+When an 8h candle closes more than 0.1 ATR below the 8h support line, it records a paper short and sends an alert with
+the daily and weekly levels. Stop 1.5 ATR above, target 3 times that, out after 10 days, one per coin at a time.
+
+    go run . paper             # these and the scored setups, with results
+    go run . paper took L3     # record that you took line short #L3
+
+**What testing showed** (hourly Binance prices, 0.2% a round trip, no funding), average per trade in multiples of the
+amount risked:
+
+| | 2018-20 | 2021-23 | 2024-25 | 2026 |
+|---|---|---|---|---|
+| 8h support breaks, short | +0.18 | +0.17 | +0.25 | +0.11 |
+| Shorting any 8h candle, same exits | -0.02 | -0.05 | -0.04 | +0.07 |
+
+About two signals a week. It was picked from about 80 line rules on this history and barely beat random shorts in 2026,
+so it is paper only. Using the lines to filter the app's buys did not help consistently. Turn it off with
+`paperScore.lineShorts` in `config.json`. The test is `research/score/lines.py`.
 
 ## Strategies
 

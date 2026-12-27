@@ -60,12 +60,13 @@ type Options struct {
 	Bars       []strategy.Bar // closed candles, oldest first
 	Forming    *strategy.Bar  // candle in progress, drawn last
 	Width      int
-	Height     int     // rows including the time axis
-	EMAs       []int   // exponential moving averages to draw, by period; up to two get their own colour
-	Average    float64 // the 50-day average of daily closes; 0 hides it
-	Trendlines bool    // lines through the last two swing highs and the last two swing lows
-	Legend     bool    // a colour key on its own row above the chart
-	Wide       bool    // three characters per candle, so they stay readable on a phone
+	Height     int              // rows including the time axis
+	EMAs       []int            // exponential moving averages to draw, by period; up to two get their own colour
+	Average    float64          // the 50-day average of daily closes; 0 hides it
+	Trendlines bool             // lines through the last two swing highs and the last two swing lows
+	Guides     []strategy.Guide // longer-term lines, labelled at the right
+	Legend     bool             // a colour key on its own row above the chart
+	Wide       bool             // three characters per candle, so they stay readable on a phone
 
 	// ByPosition leaves candles gray until a trade is held: green through a long, red through a short.
 	ByPosition  bool
@@ -86,6 +87,9 @@ const (
 	stEMA2
 	stAverage
 	stTrend
+	stGuide8h
+	stGuideD
+	stGuideW
 	stFlat
 	stEntry
 	stStop
@@ -102,6 +106,9 @@ var styles = map[style]*color.Color{
 	stEMA2:    color.New(color.FgHiMagenta),
 	stAverage: color.New(color.FgHiBlue),
 	stTrend:   color.New(color.FgCyan),
+	stGuide8h: color.New(color.FgYellow),
+	stGuideD:  color.New(color.FgMagenta),
+	stGuideW:  color.New(color.FgHiBlue, color.Bold),
 	stFlat:    color.New(color.FgWhite),
 	stEntry:   color.New(color.FgHiCyan),
 	stStop:    color.New(color.FgRed),
@@ -146,6 +153,11 @@ func Render(o Options) []string {
 	for _, p := range o.EMAs {
 		if n := len(fmt.Sprintf("◄ EMA%d %s", p, format(bars[len(bars)-1].Close))); n > labelWidth+2 {
 			labelWidth = n - 2 // "◄" is three bytes and one column
+		}
+	}
+	for _, g := range o.Guides {
+		if n := len([]rune(guideText(g, bars[len(bars)-1].Time, format))); n > labelWidth {
+			labelWidth = n
 		}
 	}
 	probe := 0
@@ -268,6 +280,15 @@ func Render(o Options) []string {
 			}
 		}
 	}
+	for _, g := range o.Guides {
+		ch := '┈'
+		if g.Span == "W" {
+			ch = '━'
+		}
+		for i, b := range bars {
+			put(i+offset, g.At(b.Time), ch, guideStyle(g.Span))
+		}
+	}
 	for i, b := range bars {
 		st := stUp
 		if b.Close < b.Open {
@@ -313,6 +334,11 @@ func Render(o Options) []string {
 	for n, line := range emas {
 		v := line[len(line)-1]
 		tags = append(tags, tag{v, fmt.Sprintf("◄ EMA%d %s", o.EMAs[n], format(v)), emaStyle(n)})
+	}
+	for _, g := range o.Guides { // only those on the chart get a label
+		if at := bars[len(bars)-1].Time; g.At(at) >= lo && g.At(at) <= hi {
+			tags = append(tags, tag{g.At(at), guideText(g, at, format), guideStyle(g.Span)})
+		}
 	}
 	labels := placeLabels(o.Levels, bars[len(bars)-1].Close, plotRows, toRow, format, tags...)
 	out := make([]string, 0, o.Height)
@@ -434,7 +460,7 @@ func widen(ch rune) []rune {
 	switch ch {
 	case '█':
 		return []rune{'▐', '█', '▌'}
-	case '╌', '┄', '─', ' ':
+	case '╌', '┄', '┈', '━', '─', ' ':
 		return []rune{ch, ch, ch}
 	}
 	return []rune{' ', ch, ' '}
@@ -554,6 +580,11 @@ func legend(o Options, format func(float64) string, width int) string {
 	if o.Trendlines {
 		add(stTrend, "╱╲ trendlines ↑ break")
 	}
+	if len(o.Guides) > 0 {
+		add(stGuide8h, "┈┈ 8h")
+		add(stGuideD, "┈┈ daily")
+		add(stGuideW, "━━ weekly line")
+	}
 	if o.ByPosition {
 		add(stFlat, "█ no trade")
 		add(stUp, "█ long")
@@ -578,4 +609,18 @@ func heldStyle(positions []Position, start, end time.Time) style {
 		st = stDown
 	}
 	return st
+}
+
+func guideStyle(span string) style {
+	switch span {
+	case "D":
+		return stGuideD
+	case "W":
+		return stGuideW
+	}
+	return stGuide8h
+}
+
+func guideText(g strategy.Guide, at time.Time, format func(float64) string) string {
+	return "◄ " + g.Name + " " + format(g.At(at))
 }

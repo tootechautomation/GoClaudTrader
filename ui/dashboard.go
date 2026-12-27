@@ -635,6 +635,9 @@ func chartBlock(v monitor.View, st State, w, h int) []string {
 		opts.Average = average
 	}
 	opts.Wide = wideCandles(st, w)
+	if v.Guides != nil {
+		opts.Guides = v.Guides(symbol)
+	}
 	body := chart.Render(opts)
 	if body == nil {
 		return append(lines, cDim.Sprint(" Waiting for candles…"))

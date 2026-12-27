@@ -38,7 +38,7 @@ Usage:
   go run . plan              Long-term holdings: how much of each coin to hold now
   go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
   go run . test-alert        Send a test message to Telegram and email
-  go run . paper             Paper trades from the scored setups (paper took 3 marks one)
+  go run . paper             Paper trades and their results (paper took 3, or L3, marks one)
   go run . version           Show which version this is
   go run . data              Show recorded data and the space it uses
   go run . help              Show this message
@@ -250,6 +250,25 @@ func runMonitor(args []string) error {
 		panels = append(panels, s.Lines)
 		go s.Run(ctx)
 	}
+	if cfg.Score.Lines && cfg.Monitor.Source != "test" {
+		s, err := edge.NewLines(edge.Options{CostPct: cfg.Score.CostPct, Path: edge.LinePath(cfg.Monitor.JournalDir), BaseURL: cfg.Monitor.OKXBaseURL})
+		if err != nil {
+			return err
+		}
+		s.Notify = func(text string) {
+			if alerts != nil {
+				alerts.Send(text)
+			}
+			if !ui.IsInteractive() {
+				fmt.Println(text)
+			} else if cfg.Monitor.AlertBell {
+				fmt.Print("\a")
+			}
+		}
+		panels = append(panels, s.Lines)
+		mon.SetGuides(s.Guides)
+		go s.Run(ctx)
+	}
 	cal, err := news.New(cfg.NewsEvents, cfg.Monitor.JournalDir)
 	if err != nil {
 		return err
@@ -286,19 +305,29 @@ func runMonitor(args []string) error {
 
 // runPaper shows the paper trades, or records one you took.
 func runPaper(args []string) error {
-	path := edge.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir)
+	dir := mustLoadConfig().Monitor.WithDefaults().JournalDir
+	path := edge.Path(dir)
 	if len(args) == 0 {
-		return edge.Report(os.Stdout, path, time.Now())
+		if err := edge.Report(os.Stdout, path, time.Now()); err != nil {
+			return err
+		}
+		fmt.Println()
+		return edge.ReportLines(os.Stdout, edge.LinePath(dir))
 	}
 	if len(args) == 2 && args[0] == "took" {
-		id, err := strconv.Atoi(strings.TrimPrefix(args[1], "#"))
+		num, short := strings.CutPrefix(strings.ToUpper(strings.TrimPrefix(args[1], "#")), "L")
+		id, err := strconv.Atoi(num)
 		if err != nil {
 			return fmt.Errorf("%q is not a trade number", args[1])
 		}
-		if err := edge.MarkTaken(path, id); err != nil {
+		mark := edge.MarkTaken
+		if short {
+			path, mark = edge.LinePath(dir), edge.MarkLineTaken
+		}
+		if err := mark(path, id); err != nil {
 			return err
 		}
-		fmt.Printf("Marked #%d as taken.\n", id)
+		fmt.Printf("Marked %s as taken.\n", args[1])
 		return nil
 	}
 	return fmt.Errorf("use: go run . paper, or go run . paper took 3")

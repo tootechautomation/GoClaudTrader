@@ -335,6 +335,18 @@ func (t *Tracker) Lines() []string {
 // running app rewriting its record.
 func takenPath(path string) string { return strings.TrimSuffix(path, ".json") + "_taken.txt" }
 
+// readTaken is the trade numbers marked as taken. A missing or unreadable file means none.
+func readTaken(path string) map[int]bool {
+	data, _ := os.ReadFile(takenPath(path))
+	taken := map[int]bool{}
+	for _, f := range strings.Fields(string(data)) {
+		if id, err := strconv.Atoi(f); err == nil {
+			taken[id] = true
+		}
+	}
+	return taken
+}
+
 // MarkTaken records that you took a trade.
 func MarkTaken(path string, id int) error {
 	trades, err := Load(path)
@@ -358,16 +370,7 @@ func Report(out io.Writer, path string, now time.Time) error {
 	if err != nil {
 		return err
 	}
-	data, err := os.ReadFile(takenPath(path))
-	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		return err
-	}
-	taken := map[int]bool{}
-	for _, f := range strings.Fields(string(data)) {
-		if id, err := strconv.Atoi(f); err == nil {
-			taken[id] = true
-		}
-	}
+	taken := readTaken(path)
 	if len(trades) == 0 {
 		fmt.Fprintln(out, "No paper trades yet.")
 		return nil
