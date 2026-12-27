@@ -201,6 +201,12 @@ func handleKey(k byte, st *State, mon *monitor.Monitor) bool {
 				}
 			}
 		}
+	case 'z', 'Z':
+		if wideCandles(*st, TermWidth(100)) {
+			st.Zoom = -1
+		} else {
+			st.Zoom = 1
+		}
 	case 'a', 'A':
 		st.ChartSymbol, st.ChartTF = "", ""
 	case '[', ']':

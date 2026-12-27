@@ -99,15 +99,6 @@ func TestLegendAndAverages(t *testing.T) {
 	}
 }
 
-func TestTrendlineJoinsSwingHighs(t *testing.T) {
-	bars := sample(40, true)
-	bars[10].High, bars[25].High = 110, 107
-	got, ok := trendline(bars, true)
-	if !ok || got.from != 10 || got.price != 110 || got.slope != -0.2 {
-		t.Errorf("trendline = %+v, %v; want a line from 110 at candle 10 falling 0.2 a candle", got, ok)
-	}
-}
-
 func TestCandlesColouredByPosition(t *testing.T) {
 	at := func(n int) time.Time { return time.Unix(int64(n)*60, 0) }
 	held := []Position{{From: at(2), To: at(4)}, {From: at(8), Short: true}}
@@ -118,6 +109,26 @@ func TestCandlesColouredByPosition(t *testing.T) {
 		}
 		if got := heldStyle(held, at(n), end); got != want {
 			t.Errorf("candle %d: style %d, want %d", n, got, want)
+		}
+	}
+}
+
+func TestWideCandles(t *testing.T) {
+	color.NoColor = true
+	bars := sample(100, false)
+	for i := range bars {
+		bars[i].Open = bars[i].Close - 0.4
+	}
+	lines := Render(Options{Bars: bars, Width: 70, Height: 14, EMAs: []int{21}, Wide: true})
+	if len(lines) != 14 {
+		t.Fatalf("got %d lines", len(lines))
+	}
+	if !strings.Contains(strings.Join(lines, "\n"), "▐█▌") {
+		t.Errorf("want bodies three characters wide:\n%s", strings.Join(lines, "\n"))
+	}
+	for _, l := range lines {
+		if n := utf8.RuneCountInString(ansi.ReplaceAllString(l, "")); n > 70 {
+			t.Errorf("line too wide (%d): %s", n, l)
 		}
 	}
 }

@@ -65,6 +65,7 @@ type Options struct {
 	Average    float64 // the 50-day average of daily closes; 0 hides it
 	Trendlines bool    // lines through the last two swing highs and the last two swing lows
 	Legend     bool    // a colour key on its own row above the chart
+	Wide       bool    // three characters per candle, so they stay readable on a phone
 
 	// ByPosition leaves candles gray until a trade is held: green through a long, red through a short.
 	ByPosition  bool
@@ -158,6 +159,11 @@ func Render(o Options) []string {
 	if plotCols < 10 {
 		return nil
 	}
+	// The plot is laid out one cell per candle, then each cell is drawn this many characters wide.
+	wide, spare := 1, 0
+	if o.Wide {
+		wide, spare, plotCols = 3, plotCols%3, plotCols/3
+	}
 
 	// EMAs are computed on all bars so the visible part is properly seeded.
 	var emas [][]float64
@@ -168,6 +174,20 @@ func Render(o Options) []string {
 		}
 		emas = append(emas, line)
 	}
+	// The lines and breaks use every closed candle, as the strategy does, not only those on screen.
+	closed := bars
+	if o.Forming != nil {
+		closed = bars[:len(bars)-1]
+	}
+	var breaks []int
+	if o.Trendlines {
+		for i := max(0, len(bars)-plotCols); i < len(closed); i++ {
+			if strategy.BrokeFallingLine(closed[:i+1], 0) {
+				breaks = append(breaks, i-max(0, len(bars)-plotCols))
+			}
+		}
+	}
+	hidden := max(0, len(bars)-plotCols) // candles left of the chart
 	if len(bars) > plotCols {
 		bars = bars[len(bars)-plotCols:]
 	}
@@ -230,20 +250,21 @@ func Render(o Options) []string {
 		}
 	}
 	if o.Trendlines {
-		for _, high := range []bool{true, false} {
-			t, ok := trendline(bars, high)
-			if !ok {
+		upper, hasUpper := strategy.SwingLine(closed, true)
+		lower, hasLower := strategy.SupportLine(closed)
+		for n, t := range []strategy.Trendline{upper, lower} {
+			if n == 0 && !hasUpper || n == 1 && !hasLower {
 				continue
 			}
 			ch := '─'
-			switch rise := t.slope / (hi - lo) * float64(plotRows); {
+			switch rise := t.Slope / (hi - lo) * float64(plotRows); {
 			case rise > 0.1:
 				ch = '╱'
 			case rise < -0.1:
 				ch = '╲'
 			}
-			for i := t.from; i < len(bars); i++ {
-				put(i+offset, t.price+t.slope*float64(i-t.from), ch, stTrend)
+			for i := max(t.From-hidden, 0); i < len(bars); i++ {
+				put(i+offset, t.At(i+hidden), ch, stTrend)
 			}
 		}
 	}
@@ -266,6 +287,8 @@ func Render(o Options) []string {
 			inLower, inUpper := lower >= bodyLo && lower <= bodyHi, upper >= bodyLo && upper <= bodyHi
 			var ch rune
 			switch {
+			case o.Wide && (inLower || inUpper):
+				ch = '█' // whole cells: half blocks leave ragged edges on small screens
 			case inLower && inUpper:
 				ch = '█'
 			case inUpper:
@@ -276,6 +299,11 @@ func Render(o Options) []string {
 				ch = '│'
 			}
 			grid[r][i+offset] = cell{ch, st}
+		}
+	}
+	for _, i := range breaks {
+		if r := toRow(bars[i].High) + 1; i >= 0 && r < plotRows {
+			grid[r][i+offset] = cell{'↑', stTrend}
 		}
 	}
 	placeMarkers(grid, bars, o.Markers, offset, toRow)
@@ -299,13 +327,13 @@ func Render(o Options) []string {
 		}
 		var sb strings.Builder
 		sb.WriteString(styles[stAxis].Sprint(axis + " ┤"))
-		sb.WriteString(renderRow(grid[r]))
+		sb.WriteString(strings.Repeat(" ", spare) + renderRow(grid[r], wide))
 		if l, ok := labels[r]; ok {
 			sb.WriteString(" " + styles[l.st].Sprint(l.text))
 		}
 		out = append(out, sb.String())
 	}
-	out = append(out, timeAxis(bars, axisWidth, offset, plotCols, o.TimeFormat))
+	out = append(out, timeAxis(bars, axisWidth+spare, offset, plotCols, wide, o.TimeFormat))
 	return out
 }
 
@@ -400,7 +428,19 @@ func levelStyle(k LevelKind) style {
 	return stEntry
 }
 
-func renderRow(row []cell) string {
+// widen draws one candle-wide cell at three characters: a body with a gap on each side, a
+// centred wick or symbol, or a continued line.
+func widen(ch rune) []rune {
+	switch ch {
+	case '█':
+		return []rune{'▐', '█', '▌'}
+	case '╌', '┄', '─', ' ':
+		return []rune{ch, ch, ch}
+	}
+	return []rune{' ', ch, ' '}
+}
+
+func renderRow(row []cell, wide int) string {
 	var sb strings.Builder
 	var run []rune
 	cur := stNone
@@ -420,26 +460,30 @@ func renderRow(row []cell) string {
 			flush()
 			cur = c.st
 		}
-		run = append(run, c.ch)
+		if wide == 3 {
+			run = append(run, widen(c.ch)...)
+		} else {
+			run = append(run, c.ch)
+		}
 	}
 	flush()
 	return sb.String()
 }
 
-func timeAxis(bars []strategy.Bar, axisWidth, offset, plotCols int, layout string) string {
+func timeAxis(bars []strategy.Bar, axisWidth, offset, plotCols, wide int, layout string) string {
 	if layout == "" {
 		layout = "15:04"
 	}
 	labelLen := len(layout)
 	step := labelLen + 6
-	line := []rune(strings.Repeat(" ", plotCols))
-	for c := plotCols - labelLen; c >= 0; c -= step {
-		i := c - offset
+	line := []rune(strings.Repeat(" ", plotCols*wide))
+	for c := plotCols*wide - labelLen; c >= 0; c -= step {
+		i := c/wide - offset // the candle under the label's first character
 		if i < 0 {
 			break
 		}
 		for k, ch := range bars[i].Time.Format(layout) {
-			if c+k < plotCols {
+			if c+k < len(line) {
 				line[c+k] = ch
 			}
 		}
@@ -508,7 +552,7 @@ func legend(o Options, format func(float64) string, width int) string {
 		add(stAverage, "┄┄ 50-day avg "+format(o.Average))
 	}
 	if o.Trendlines {
-		add(stTrend, "╱╲ trendlines")
+		add(stTrend, "╱╲ trendlines ↑ break")
 	}
 	if o.ByPosition {
 		add(stFlat, "█ no trade")
@@ -519,47 +563,6 @@ func legend(o Options, format func(float64) string, width int) string {
 	add(stTarget, "◆ win")
 	add(stStop, "✕ loss")
 	return sb.String()
-}
-
-// swingSpan is how many candles on each side a swing high or low must beat.
-const swingSpan = 5
-
-type trend struct {
-	from         int     // index of the earlier swing point
-	price, slope float64 // its price, and the change per candle
-}
-
-// trendline joins the last two swing highs (or lows). It returns false if there aren't two.
-func trendline(bars []strategy.Bar, high bool) (trend, bool) {
-	at := func(i int) float64 {
-		if high {
-			return bars[i].High
-		}
-		return -bars[i].Low
-	}
-	var found []int
-	for i := len(bars) - 1 - swingSpan; i >= swingSpan && len(found) < 2; i-- {
-		swing := true
-		for j := i - swingSpan; j <= i+swingSpan; j++ {
-			// a tie goes to the earlier candle, so a flat top counts once
-			if j != i && (at(j) > at(i) || j < i && at(j) == at(i)) {
-				swing = false
-				break
-			}
-		}
-		if swing {
-			found = append(found, i)
-		}
-	}
-	if len(found) < 2 {
-		return trend{}, false
-	}
-	b, a := found[0], found[1]
-	sign := 1.0
-	if !high {
-		sign = -1
-	}
-	return trend{from: a, price: sign * at(a), slope: sign * (at(b) - at(a)) / float64(b-a)}, true
 }
 
 // heldStyle colours the candle running from start to end by the trade held during it.

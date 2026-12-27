@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.4** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.5** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -92,6 +92,23 @@ included). Exits run at any hour. Replayed through this engine on the app's six 
 
 About three times the trades for somewhat more profit and, mostly, bigger drawdowns. Falls here are on closed trades only.
 To turn it off, remove `"1h"` from `trailingSwing.timeframes`.
+
+## The trendline breakout (`Line`)
+
+On 4h candles, a close more than 0.1 ATR above the falling line through the last two swing highs (5 candles each side)
+places the same kind of order as the breakout: same 50-day filter, sizing and exit. It is a separate trade, so a coin
+can be held by both. Bounces off the lower line were tested too and did worse, so they are not traded.
+
+Replayed on the app's six coins ($10,000, 0.2% a round trip, 6 open), adding it to the 4h and 1h New York breakouts:
+
+| Per day | 2018-20 | 2021-23 | 2024-25 | 2026 |
+|---|---|---|---|---|
+| Without | $9.70 | $12.30 | $9.50 | $5.80 |
+| With | $13.90 | $18.80 | $16.00 | $11.10 |
+
+The largest fall was larger in 2018-20 and 2024-25. About 60% of its trades overlap a 4h breakout on the same coin, so
+part of the gain is simply more money in that coin. It did little on ten other coins. It was chosen from many variants on
+this history, so expect less.
 
 ## The trailing stop
 
@@ -236,7 +253,7 @@ target and expiry, so you can place the same order.
     go run . data            # recorded data and the space it uses
     go run . help            # all options
 
-Keys: `1`-`9` or `[` `]` chart timeframe · `n` next symbol · `a` auto chart · `h` history (`↑`/`↓` to scroll) · `?` help · `q` quit
+Keys: `1`-`9` or `[` `]` chart timeframe · `n` next symbol · `z` wide candles · `a` auto chart · `h` history (`↑`/`↓` to scroll) · `?` help · `q` quit
 
 ## Timeframes
 
@@ -245,6 +262,10 @@ Keys: `1`-`9` or `[` `]` chart timeframe · `n` next symbol · `a` auto chart ·
 **On the chart**, keys `1` to `9` switch instantly. This is for viewing only: the strategies
 keep running on their own timeframes, so it can't affect an open order.
 
+**On a phone.** In a window under 100 characters wide, each candle is drawn three characters wide, so fewer fit but
+their bodies show. Press `z` to switch either way. Turning the phone sideways and using a smaller font helps too; the
+dashboard needs at least 60 characters.
+
 **Reading the chart.** The key on the top line names each colour.
 
 - Candles are gray until the app has a trade on the coin, then green through a long and red through a short,
@@ -252,7 +273,10 @@ keep running on their own timeframes, so it can't affect an open order.
 - `EMA 21` and `EMA 50` are labelled at the right edge. They are a guide only: no strategy trades on them.
 - The `50-day avg` line is the one the breakout does use: it buys only while the last day closed above it. When it
   is off the chart, its value still shows in the key. Charts without 50 days of candles leave it out.
-- The trendlines join the last two swing highs and the last two swing lows on screen. Also a guide only.
+- The upper trendline joins the last two swing highs, and the lower one the newest two swing lows that price has not
+  closed under since; if every such line is broken, no lower line is drawn. `↑` marks a candle that
+  closed above a falling upper line. The `Line` strategy buys that break (see below) only above the 50-day average, and
+  both look back 100 candles, however many are on screen. The lower line is a guide only.
 
 **For a strategy**, set `timeframe` (trend) and `swing.timeframes` in `config.json`, or run:
 
@@ -371,6 +395,7 @@ app was closed are filled in from candle history when it still covers that time.
 | `trailingSwing.timeframes` | Its candles: see Timeframes |
 | `trailingSwing.pollSeconds` | How often each of its charts refreshes |
 | `trailingSwing.entryHoursUTC` | By candle size, the UTC hours new trades may open in, e.g. `{"1h": [14, 21]}` |
+| `trailingSwing.trendlineTimeframes` | Candle sizes that also trade a break of the falling trendline (empty = off) |
 | `trailingSwing.lookbackBars` | A breakout clears the high of this many candles |
 | `trailingSwing.limitOffsetATR` | The limit sits this far below the breakout close |
 | `trailingSwing.validBars` | Candles its limit order stays open |

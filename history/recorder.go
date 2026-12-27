@@ -79,7 +79,7 @@ func (r *Recorder) Save(ctx context.Context) {
 		if ctx.Err() != nil {
 			return
 		}
-		fetchCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+		fetchCtx, cancel := context.WithTimeout(ctx, 90*time.Second) // includes waiting behind the charts
 		snap, err := s.feed.Fetch(fetchCtx, s.symbol)
 		cancel()
 		if err != nil {

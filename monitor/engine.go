@@ -305,11 +305,13 @@ func (e *Engine) scanTrail() strategy.TrailScan {
 
 // trailWaiting says what the strategy needs to see next.
 func trailWaiting(s strategy.TrailScan, p strategy.TrailParams) string {
-	long, short := true, p.Shorts
+	long, short := true, p.Shorts && !p.Trendline
 	if p.RegimeDays > 0 {
-		long, short = s.Regime == "long", p.Shorts && s.Regime == "short"
+		long, short = s.Regime == "long", short && s.Regime == "short"
 	}
 	switch {
+	case long && p.Trendline && s.High == 0:
+		return "waiting for a falling trendline"
 	case long && short:
 		return fmt.Sprintf("long above %.6g, short below %.6g", s.High, s.Low)
 	case long:

@@ -50,6 +50,7 @@
         "1h"
       ],
       "entryHoursUTC": { "1h": [14, 21] },
+      "trendlineTimeframes": ["4h"],
       "pollSeconds": 60,
       "lookbackBars": 20,
       "limitOffsetATR": 0.1,

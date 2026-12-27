@@ -21,7 +21,7 @@ func newPlanner(cfg *config.Config, feeds market.Set) *planner.Tracker {
 		if err != nil {
 			return nil, time.Time{}, err
 		}
-		ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+		ctx, cancel := context.WithTimeout(ctx, 90*time.Second) // includes waiting behind the charts
 		defer cancel()
 		snap, err := feed.Fetch(ctx, symbol)
 		if err != nil {

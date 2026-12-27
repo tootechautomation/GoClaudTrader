@@ -21,6 +21,7 @@ type State struct {
 	ChartSymbol string // "" follows the most recent trade idea automatically
 	ChartTF     string // "" follows the most recent trade idea automatically
 	Scroll      int    // history screen offset
+	Zoom        int    // chart candle width: 0 by window size, 1 wide, -1 narrow
 }
 
 // Screen selects the view.
@@ -87,6 +88,9 @@ func header(v monitor.View, w int, now time.Time) []string {
 	if tfs := strategyTimeframes(v, monitor.StrategyTrail); tfs != "" {
 		info += " + " + cTrail.Sprint("trail "+tfs)
 	}
+	if tfs := strategyTimeframes(v, monitor.StrategyLine); tfs != "" {
+		info += " + " + cTrail.Sprint("trendline "+tfs)
+	}
 	info += cDim.Sprint(" · ideas only, no orders placed")
 	return []string{top, " " + badge + info}
 }
@@ -152,7 +156,7 @@ func liveScreen(v monitor.View, st State, w, h int, now time.Time) []string {
 	watch := append(append(watchlist(v, w), swingPanel(v)...), levelsLine(v, st)...)
 	watch = append(watch, alignmentLine(v, st)...)
 	open := openIdeas(v, w, now)
-	footer := footerLine(" 1-9 timeframe · n next symbol · a auto · h history · ? help · q quit", w)
+	footer := footerLine(" 1-9 timeframe · n next symbol · z zoom · a auto · h history · ? help · q quit", w)
 	errs = append(errs, accountLine(v)...)
 	for _, l := range v.Panel {
 		errs = append(errs, truncate(l, w))
@@ -231,7 +235,7 @@ func accountLine(v monitor.View) []string {
 
 func statsLine(v monitor.View) string {
 	var parts []string
-	for _, name := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail} {
+	for _, name := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail, monitor.StrategyLine} {
 		if st := monitor.ComputeStats(monitor.OfStrategy(v.Ideas, name)); st.Trades > 0 {
 			parts = append(parts, fmt.Sprintf("%s %d · %s wins · %s", monitor.StrategyLabel(name), st.Trades,
 				signColor(st.WinRate()-50).Sprintf("%.0f%%", st.WinRate()), fmtR(st.TotalR)))
@@ -341,7 +345,7 @@ func breakoutStatus(s monitor.SymbolView) string {
 func swingPanel(v monitor.View) []string {
 	total, warming, loaded := 0, 0, false
 	for _, s := range v.Symbols {
-		if s.Strategy != monitor.StrategySwing && s.Strategy != monitor.StrategyTrail {
+		if s.Strategy != monitor.StrategySwing && s.Strategy != monitor.StrategyTrail && s.Strategy != monitor.StrategyLine {
 			continue
 		}
 		total++
@@ -616,6 +620,13 @@ func ideaForChart(v monitor.View, symbol, tf string) *monitor.Idea {
 	return best
 }
 
+// narrowWindow is the width below which candles are drawn wide, as on a phone.
+const narrowWindow = 100
+
+func wideCandles(st State, w int) bool {
+	return st.Zoom == 1 || st.Zoom == 0 && w < narrowWindow
+}
+
 // regimeDays is the daily average drawn on charts: the one the breakout must be above.
 const regimeDays = 50
 
@@ -661,6 +672,7 @@ func chartBlock(v monitor.View, st State, w, h int) []string {
 	if average, _, ok := strategy.DailyAverage(data.Bars, regimeDays); ok {
 		opts.Average = average
 	}
+	opts.Wide = wideCandles(st, w)
 	body := chart.Render(opts)
 	if body == nil {
 		return append(lines, cDim.Sprint(" Waiting for candles…"))

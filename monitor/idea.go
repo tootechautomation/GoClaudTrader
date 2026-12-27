@@ -32,6 +32,7 @@ const (
 	StrategyTrend = "trend"
 	StrategySwing = "swing"
 	StrategyTrail = "trail"
+	StrategyLine  = "line" // the trendline breakout, managed like Trail
 )
 
 // Idea is one potential trade: what to do, where to get out, and how it turned out.
@@ -127,6 +128,8 @@ func StrategyLabel(strategy string) string {
 		return "Swing"
 	case StrategyTrail:
 		return "Trail"
+	case StrategyLine:
+		return "Line"
 	}
 	return "Trend"
 }

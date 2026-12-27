@@ -66,7 +66,7 @@ func BacktestRecorded(cfg *config.Config) error {
 			continue
 		}
 		found = true
-		for _, strat := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail} {
+		for _, strat := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail, monitor.StrategyLine} {
 			var ideas []monitor.Idea
 			for _, seg := range segments {
 				ideas = append(ideas, replayRecorded(cfg, mc, strat, tf, size, seg)...)
@@ -159,9 +159,11 @@ func replayRecorded(cfg *config.Config, mc config.MonitorConfig, strat, tf strin
 	case monitor.StrategySwing:
 		p := monitor.SwingParamsFromConfig(mc.Swing)
 		ec.Swing, ec.CooldownBars = &p, mc.Swing.CooldownBars
-	case monitor.StrategyTrail:
+	case monitor.StrategyTrail, monitor.StrategyLine:
 		p := monitor.TrailParamsFromConfig(mc.Trail)
-		p.EntryHours = mc.Trail.EntryHoursUTC[tf]
+		if p.Trendline = strat == monitor.StrategyLine; !p.Trendline {
+			p.EntryHours = mc.Trail.EntryHoursUTC[tf]
+		}
 		ec.Trail = &p
 	default:
 		ec.Params, ec.StopATRMult = monitor.ParamsFromConfig(cfg), cfg.Safety.ATRStopMult

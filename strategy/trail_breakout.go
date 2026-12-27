@@ -18,6 +18,7 @@ type TrailParams struct {
 
 	ExitLowBars   int     // if set, the stop follows the lowest low (short: highest high) of this many candles instead of TrailATR
 	EntryHours    [2]int  // new entries only on candles closing after [0]:00 and up to [1]:00 UTC; equal = any time
+	Trendline     bool    // break the falling line through the last two swing highs instead of the range; long only
 	MarketEntry   bool    // enter at the breakout close; LimitOffsetATR and ValidBars are unused
 	Shorts        bool    // also trade breakdowns
 	RegimeDays    int     // trade only on this side of the average of this many daily closes; 0 = off
@@ -81,10 +82,23 @@ func ScanTrailBreakout(bars []Bar, p TrailParams) TrailScan {
 		scan.Regime = Regime(bars, p.RegimeDays)
 	}
 
+	if p.Trendline {
+		// The level to close above next candle; 0 while there is no falling line above price.
+		scan.High, scan.Low = 0, 0
+		if t, ok := FallingLine(bars); ok && bars[n-1].Close <= t.At(n-1)+buffer {
+			scan.High = t.At(n) + buffer
+		}
+	}
+
 	high, low := barRange(bars[n-1-p.LookbackBars : n-1])
 	last := bars[n-1]
 	side, d, reason := "", 1.0, ""
 	switch {
+	case p.Trendline:
+		if !BrokeFallingLine(bars, buffer) {
+			return scan
+		}
+		side, reason = "long", "broke the falling trendline"
 	case last.Close > high+buffer:
 		side, reason = "long", fmt.Sprintf("broke the %d-candle high", p.LookbackBars)
 	case p.Shorts && last.Close < low-buffer:

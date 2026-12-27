@@ -115,7 +115,7 @@ type Monitor struct {
 func (m *Monitor) fetchBackground(ctx context.Context, feed market.Feed, symbol string) (market.Snapshot, error) {
 	m.background.Lock()
 	defer m.background.Unlock()
-	fetchCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	fetchCtx, cancel := context.WithTimeout(ctx, queueAndRequest)
 	defer cancel()
 	return feed.Fetch(fetchCtx, symbol)
 }
@@ -135,6 +135,8 @@ const (
 	minRequestGap = time.Second
 	// maxBackoff caps the wait between retries when a feed is failing.
 	maxBackoff = time.Minute
+	// queueAndRequest allows for waiting behind every other chart's requests.
+	queueAndRequest = 90 * time.Second
 )
 
 // New wires a monitor up from config.
@@ -217,6 +219,17 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 			p := trail
 			p.EntryHours = mc.Trail.EntryHoursUTC[tf]
 			add(StrategyTrail, sym, tf, feed, EngineConfig{Trail: &p})
+		}
+	}
+	for _, tf := range mc.Trail.LineTimeframes {
+		feed := feeds.Line[tf]
+		if feed == nil {
+			continue
+		}
+		for _, sym := range mc.Symbols {
+			p := trail
+			p.Trendline = true
+			add(StrategyLine, sym, tf, feed, EngineConfig{Trail: &p})
 		}
 	}
 	return m
@@ -472,7 +485,7 @@ func (m *Monitor) pollLoop(ctx context.Context, st *stream, index int, every tim
 
 func (m *Monitor) pollStream(ctx context.Context, st *stream) bool {
 	// Time is allowed for queueing behind other requests as well as for the request.
-	fetchCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	fetchCtx, cancel := context.WithTimeout(ctx, queueAndRequest)
 	defer cancel()
 	snap, err := st.feed.Fetch(fetchCtx, st.symbol)
 	if err != nil {
@@ -571,7 +584,7 @@ func (m *Monitor) refreshChart(ctx context.Context, symbol, tf string) time.Dura
 		m.mu.Unlock()
 	}
 
-	fetchCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	fetchCtx, cancel := context.WithTimeout(ctx, queueAndRequest)
 	defer cancel()
 	m.mu.Lock()
 	// Only cancel a chart that's still selected: it may have changed a moment ago.

@@ -79,6 +79,7 @@ type Set struct {
 	Trend Feed
 	Swing map[string]Feed // by timeframe
 	Trail map[string]Feed // by timeframe
+	Line  map[string]Feed // trendline breakouts: their own, as a feed serves one reader
 	build func(tf string, poll time.Duration) (Feed, error)
 }
 
@@ -97,9 +98,11 @@ func New(m config.MonitorConfig) (Set, error) {
 	// Keep a connection open per symbol, so each poll skips the TCP and TLS setup.
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.MaxIdleConnsPerHost = 16
-	client := &http.Client{Timeout: 15 * time.Second, Transport: &limitedTransport{base: transport, gap: requestGap}}
+	// The time limit starts when a request is sent, not while it waits its turn: with many
+	// charts the queue alone can be longer than any one request should take.
+	client := &http.Client{Transport: &limitedTransport{base: transport, gap: requestGap, timeout: requestTimeout}}
 
-	set := Set{Swing: map[string]Feed{}, Trail: map[string]Feed{}}
+	set := Set{Swing: map[string]Feed{}, Trail: map[string]Feed{}, Line: map[string]Feed{}}
 	switch strings.ToLower(m.Source) {
 	case "test":
 		sim := NewSimulated(m.Symbols, time.Duration(m.TestBarSeconds)*time.Second, time.Now())
@@ -143,6 +146,11 @@ func New(m config.MonitorConfig) (Set, error) {
 	if m.Trail.Enabled {
 		for _, tf := range m.Trail.Timeframes {
 			if set.Trail[tf], err = set.build(tf, time.Duration(m.Trail.PollSeconds)*time.Second); err != nil {
+				return set, err
+			}
+		}
+		for _, tf := range m.Trail.LineTimeframes {
+			if set.Line[tf], err = set.build(tf, time.Duration(m.Trail.PollSeconds)*time.Second); err != nil {
 				return set, err
 			}
 		}
@@ -236,6 +244,9 @@ func kalshiFeed(base, tf string, poll time.Duration, client *http.Client) (Feed,
 	return NewCombined(feed, d), nil
 }
 
+// requestTimeout is how long one request may take once sent.
+const requestTimeout = 15 * time.Second
+
 // requestGap spaces out requests to a public API: about one per second overall.
 const requestGap = time.Second
 
@@ -244,8 +255,10 @@ const requestGap = time.Second
 type limitedTransport struct {
 	base http.RoundTripper
 	gap  time.Duration
-	mu   sync.Mutex
-	next time.Time
+
+	timeout time.Duration // per request, from when it is sent; 0 = no limit
+	mu      sync.Mutex
+	next    time.Time
 }
 
 func (l *limitedTransport) RoundTrip(req *http.Request) (*http.Response, error) {
@@ -264,7 +277,28 @@ func (l *limitedTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 		case <-time.After(wait):
 		}
 	}
-	return l.base.RoundTrip(req)
+	if l.timeout <= 0 {
+		return l.base.RoundTrip(req)
+	}
+	ctx, cancel := context.WithTimeout(req.Context(), l.timeout)
+	resp, err := l.base.RoundTrip(req.WithContext(ctx))
+	if err != nil {
+		cancel()
+		return nil, err
+	}
+	resp.Body = &cancelOnClose{ReadCloser: resp.Body, cancel: cancel}
+	return resp, nil
+}
+
+// cancelOnClose ends a request's time limit once its reply has been read.
+type cancelOnClose struct {
+	io.ReadCloser
+	cancel context.CancelFunc
+}
+
+func (c *cancelOnClose) Close() error {
+	defer c.cancel()
+	return c.ReadCloser.Close()
 }
 
 // candleCursor remembers, per symbol, the newest closed candle already delivered,
