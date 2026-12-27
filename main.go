@@ -15,6 +15,7 @@ import (
 
 	"trendtraderv2025/m/v2/backtest"
 	"trendtraderv2025/m/v2/config"
+	"trendtraderv2025/m/v2/edge"
 	"trendtraderv2025/m/v2/history"
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/monitor"
@@ -143,6 +144,7 @@ Usage:
   go run . plan              Long-term holdings: how much of each coin to hold now
   go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
   go run . test-alert        Send a test message to Telegram and email
+  go run . paper             Paper trades from the scored setups (paper took 3 marks one)
   go run . setups            W alerts and their results (setups took 3 marks one)
   go run . version           Show which version this is
   go run . data              Show recorded data and the space it uses
@@ -217,6 +219,8 @@ func main() {
 		err = runReview(args)
 	case "sweep":
 		err = runSweep(args)
+	case "paper":
+		err = runPaper(args)
 	case "setups":
 		err = runSetups(args)
 	case "version":
@@ -374,6 +378,24 @@ func runMonitor(args []string) error {
 		panels = append(panels, w.Lines)
 		go w.Run(ctx)
 	}
+	if cfg.Score.Enabled && cfg.Monitor.Source != "test" {
+		s, err := edge.New(edge.Options{CostPct: cfg.Score.CostPct, Path: edge.Path(cfg.Monitor.JournalDir), BaseURL: cfg.Monitor.OKXBaseURL})
+		if err != nil {
+			return err
+		}
+		s.Notify = func(text string) {
+			if alerts != nil {
+				alerts.Send(text)
+			}
+			if !ui.IsInteractive() {
+				fmt.Println(text)
+			} else if cfg.Monitor.AlertBell {
+				fmt.Print("\a")
+			}
+		}
+		panels = append(panels, s.Lines)
+		go s.Run(ctx)
+	}
 	cal, err := news.New(cfg.NewsEvents, cfg.Monitor.JournalDir)
 	if err != nil {
 		return err
@@ -406,6 +428,26 @@ func runMonitor(args []string) error {
 		ui.RunPlain(ctx, mon)
 	}
 	return nil
+}
+
+// runPaper shows the paper trades, or records one you took.
+func runPaper(args []string) error {
+	path := edge.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir)
+	if len(args) == 0 {
+		return edge.Report(os.Stdout, path, time.Now())
+	}
+	if len(args) == 2 && args[0] == "took" {
+		id, err := strconv.Atoi(strings.TrimPrefix(args[1], "#"))
+		if err != nil {
+			return fmt.Errorf("%q is not a trade number", args[1])
+		}
+		if err := edge.MarkTaken(path, id); err != nil {
+			return err
+		}
+		fmt.Printf("Marked #%d as taken.\n", id)
+		return nil
+	}
+	return fmt.Errorf("use: go run . paper, or go run . paper took 3")
 }
 
 // runSetups lists the W alerts and their results, or records one you took.

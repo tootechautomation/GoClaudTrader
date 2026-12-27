@@ -1,11 +1,33 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.6** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.7** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
 with a stop loss, take profit and risk/reward, then follows each one to its exit.
 It cannot place orders: there is no broker connection, account or API key.
+
+## Paper score (not proven, paper only)
+
+Every 5 minutes the app looks for setups on BTC, ETH, SOL, DOGE, BNB and ZEC: sharp
+heavy moves (forced buying or selling, exhausting or continuing), breakout retests, wicks,
+sweeps and changes of character. A model scores each one from the move, volume, taker
+buying (CVD), open interest, trend, Bitcoin, the wick and the time of day. The best are sent
+as paper trades with a 3:1 target, a one-day limit and your A+ checklist line by line.
+
+    go run . paper             # results, your picks against the rest, progress to real money
+    go run . paper took 3      # record that you took #3
+
+Data comes from OKX's public endpoints; no key is needed. Set `paperScore.costPct` in
+`config.json` to the round-trip cost you would really pay.
+
+**What testing showed.** The model was trained on Binance data for 2021-2022 and its alert
+level chosen on 2023. On later data, after 0.16% costs, alerts averaged about +0.12R in
+2024-2025 and -0.05R to -0.11R in 2026. **It has not shown a profit that holds up.** Live
+OKX data also differs from the data it learnt on. Funding payments are not counted.
+
+**Before real money:** at least 90 days and 150 alerted trades, a total above zero after your
+real fees, and a largest fall you could live with.
 
 ## W alerts (ETH)
 

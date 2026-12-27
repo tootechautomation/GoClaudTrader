@@ -28,6 +28,7 @@ type Config struct {
 	NewsEvents []NewsEvent      `json:"newsEvents"` // scheduled releases to warn about
 	Plan       PlanConfig       `json:"planAlerts"`
 	WM         WMConfig         `json:"wmAlerts"`
+	Score      ScoreConfig      `json:"paperScore"`
 }
 
 // WMConfig controls the alerts for W formations. They are messages only, not trades.
@@ -36,6 +37,12 @@ type WMConfig struct {
 	Symbol    string  `json:"symbol"`
 	MinVolume float64 `json:"minVolume"`         // volume at the second low against normal; 0 = any
 	Require4h bool    `json:"require4hBuilding"` // only while a 4h bottom is building
+}
+
+// ScoreConfig controls the paper trading of model-scored setups.
+type ScoreConfig struct {
+	Enabled bool    `json:"enabled"`
+	CostPct float64 `json:"costPct"` // round-trip fees and slippage charged to each paper trade
 }
 
 // SOXLConfig controls the once-a-day SOXL paper strategy.
