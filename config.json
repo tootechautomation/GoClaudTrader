@@ -53,6 +53,7 @@
       "limitOffsetATR": 0.1,
       "validBars": 5,
       "trailATR": 3.0,
+      "exitLowBars": 15,
       "marketEntry": false,
       "shorts": false,
       "regimeDays": 50,

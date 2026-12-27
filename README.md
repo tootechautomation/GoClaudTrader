@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.1** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.2** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -70,8 +70,8 @@ The record is `journal/plan_paper.json`. At `maxDrawdownPct` below its best it s
 
 ## The trailing stop
 
-A Trail position has no target. Its stop starts 3 ATR from the entry, follows 3 ATR behind each new
-close, and only ever tightens. When it moves, the dashboard shows **MOVE STOP** and an alert gives the
+A Trail position has no target. Its stop starts 3 ATR from the entry, then follows the lowest low of the last
+15 candles (`exitLowBars`; 0 goes back to 3 ATR behind each new close), and only ever tightens. When it moves, the dashboard shows **MOVE STOP** and an alert gives the
 new level, so you can move your own stop: at most once per 4h candle. R is measured from the original stop,
 and R:R shows as "open" because the reward isn't capped.
 
@@ -265,7 +265,7 @@ day's settings using that same day's prices, so its profits are not achievable.
 ## Is the trailing-stop strategy profitable?
 
 Replayed through this engine on six coins (BTC, ETH, SOL, XRP, DOGE, BNB; Binance prices, Kalshi fees, real
-funding, 0.75% risk per trade, 3 trades at most) with the default settings:
+funding, 0.75% risk per trade, 3 trades at most) with the 3 ATR trailing stop (before `exitLowBars`):
 
 | Period | Trades | Wins | Growth | Largest drawdown |
 |---|---|---|---|---|
@@ -274,6 +274,11 @@ funding, 0.75% risk per trade, 3 trades at most) with the default settings:
 | July 2025 to December 2026, not used to choose | 197 | 31% | x1.32 | 20% |
 
 35 of 71 months made money. Drawdown here is measured on closed trades; valuing open trades daily, it reached 27%.
+
+**The 15-candle-low exit (December 2026).** Replayed through this engine on the app's six coins (Binance prices,
+Kalshi fees, no funding, 0.75% risk on $10,000, no limit on open trades), 2018 to December 2026, profit was about 27%
+higher than with the 3 ATR stop: better in 2018-20, 2021-23 and 2026, slightly worse in 2024-25. Lengths of 10 to 20
+candles helped too. It was picked from about 20 variants on these same years, so expect less than that.
 
 `go run . backtest-trail` runs it on cached SOXL and compares it with holding. It is tuned for crypto, not SOXL.
 
@@ -335,6 +340,7 @@ app was closed are filled in from candle history when it still covers that time.
 | `trailingSwing.validBars` | Candles its limit order stays open |
 | `trailingSwing.trailATR` | The stop sits this many ATR away |
 | `trailingSwing.trailLatest` | Measure the stop from the latest close (true) or the best close (false) |
+| `trailingSwing.exitLowBars` | The stop follows the lowest low (short: highest high) of this many candles; replaces `trailATR` after entry (0 = off) |
 | `trailingSwing.marketEntry` | Enter at the breakout close (true) or wait for a dip with a limit (false) |
 | `trailingSwing.shorts` | Also trade breakdowns |
 | `trailingSwing.regimeDays` | Trade only on this side of the average of this many daily closes (0 = off) |

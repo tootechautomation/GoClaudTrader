@@ -15,6 +15,7 @@ type TrailParams struct {
 	TrailATR          float64 // stop sits this far from the best close since entry
 	TrailLatest       bool    // measure the stop from the latest close instead of the best one: looser when volatility falls
 
+	ExitLowBars   int     // if set, the stop follows the lowest low (short: highest high) of this many candles instead of TrailATR
 	MarketEntry   bool    // enter at the breakout close; LimitOffsetATR and ValidBars are unused
 	Shorts        bool    // also trade breakdowns
 	RegimeDays    int     // trade only on this side of the average of this many daily closes; 0 = off
@@ -169,4 +170,17 @@ func max64(a, b float64) float64 {
 		return a
 	}
 	return b
+}
+
+// ExitLevel is where a candle-low exit puts the stop: the lowest low of the last n candles
+// for a long, the highest high for a short. It returns false with fewer than n candles.
+func ExitLevel(bars []Bar, n int, short bool) (float64, bool) {
+	if n <= 0 || len(bars) < n {
+		return 0, false
+	}
+	high, low := barRange(bars[len(bars)-n:])
+	if short {
+		return high, true
+	}
+	return low, true
 }

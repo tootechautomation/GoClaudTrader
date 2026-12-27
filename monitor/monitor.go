@@ -287,6 +287,7 @@ func TrailParamsFromConfig(tc config.TrailConfig) strategy.TrailParams {
 	p.MarketEntry, p.Shorts = tc.MarketEntry, tc.Shorts
 	p.RegimeDays, p.MinEfficiency = tc.RegimeDays, tc.MinEfficiency
 	p.TrailLatest = tc.TrailLatest
+	p.ExitLowBars = tc.ExitLowBars
 	return p
 }
 

@@ -367,7 +367,11 @@ func (e *Engine) raiseTrail(b strategy.Bar, at time.Time) []Event {
 	if e.cfg.Trail.TrailLatest {
 		from = b.Close
 	}
-	if next := from - d*e.cfg.Trail.TrailATR*atr; atr > 0 && (next-i.Stop)*d > 0 {
+	next, ok := from-d*e.cfg.Trail.TrailATR*atr, atr > 0
+	if n := e.cfg.Trail.ExitLowBars; n > 0 {
+		next, ok = strategy.ExitLevel(e.bars, n, d < 0)
+	}
+	if ok && (next-i.Stop)*d > 0 {
 		i.Stop = next
 		i.StopMovedAt = at
 		return []Event{{Type: EventStop, Idea: *i}}

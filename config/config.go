@@ -195,6 +195,7 @@ type TrailConfig struct {
 	ValidBars      int      `json:"validBars"`      // candles a limit order stays open
 	TrailATR       float64  `json:"trailATR"`       // stop this far from the best close since entry
 	TrailLatest    bool     `json:"trailLatest"`    // measure the stop from the latest close, not the best one
+	ExitLowBars    int      `json:"exitLowBars"`    // stop follows the low of this many candles instead of trailATR; 0 = off
 	MarketEntry    bool     `json:"marketEntry"`    // enter at the breakout close instead of waiting for a dip
 	Shorts         bool     `json:"shorts"`         // also trade breakdowns
 	RegimeDays     int      `json:"regimeDays"`     // trade only on this side of the average of this many daily closes; 0 = off

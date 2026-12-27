@@ -34,3 +34,16 @@ func TestTrailNeedsEnoughCandles(t *testing.T) {
 		t.Errorf("%+v", s)
 	}
 }
+
+func TestExitLevel(t *testing.T) {
+	bars := []Bar{{High: 20, Low: 1}, {High: 12, Low: 8}, {High: 15, Low: 9}}
+	if low, ok := ExitLevel(bars, 2, false); !ok || low != 8 {
+		t.Errorf("long exit = %v, %v; want the lowest low of the last 2 candles, 8", low, ok)
+	}
+	if high, ok := ExitLevel(bars, 2, true); !ok || high != 15 {
+		t.Errorf("short exit = %v, %v; want the highest high of the last 2 candles, 15", high, ok)
+	}
+	if _, ok := ExitLevel(bars, 4, false); ok {
+		t.Error("want no level with too few candles")
+	}
+}
