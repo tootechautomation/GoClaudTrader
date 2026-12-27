@@ -42,7 +42,7 @@ type Idea struct {
 	Symbol     string    `json:"symbol"`
 	Side       string    `json:"side"` // "long" or "short"
 	Source     string    `json:"source"`
-	Strategy   string    `json:"strategy,omitempty"`  // StrategyTrend or StrategySwing
+	Strategy   string    `json:"strategy,omitempty"`  // a Strategy constant; old journals also hold trend and swing
 	Timeframe  string    `json:"timeframe,omitempty"` // candle size label, e.g. "4h"
 	Test       bool      `json:"test"`                // made from simulated prices
 	Status     string    `json:"status"`

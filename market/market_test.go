@@ -309,21 +309,21 @@ func TestLimiterSpacesRequestsAcrossFeeds(t *testing.T) {
 	}
 }
 
-func TestNewBuildsSwingFeedsOnlyWhenEnabled(t *testing.T) {
+func TestNewBuildsTrailFeedsOnlyWhenEnabled(t *testing.T) {
 	m := config.MonitorConfig{Source: "kraken"}.WithDefaults()
 	set, err := New(m)
-	if err != nil || set.Trend == nil || len(set.Swing) != 0 {
+	if err != nil || set.Price == nil || len(set.Trail) != 0 {
 		t.Fatalf("disabled: %v %+v", err, set)
 	}
-	m.Swing.Enabled = true
+	m.Trail.Enabled, m.Trail.Timeframes, m.Trail.LineTimeframes = true, []string{"1h", "4h"}, []string{"4h"}
 	set, err = New(m)
-	if err != nil || set.Swing["1h"] == nil || set.Swing["4h"] == nil {
+	if err != nil || set.Trail["1h"] == nil || set.Trail["4h"] == nil || set.Line["4h"] == nil {
 		t.Fatalf("enabled: %v %+v", err, set)
 	}
-	if set.Swing["1h"].Interval() != time.Hour || set.Swing["4h"].Interval() != 4*time.Hour {
-		t.Errorf("intervals: %v %v", set.Swing["1h"].Interval(), set.Swing["4h"].Interval())
+	if set.Trail["1h"].Interval() != time.Hour || set.Trail["4h"].Interval() != 4*time.Hour {
+		t.Errorf("intervals: %v %v", set.Trail["1h"].Interval(), set.Trail["4h"].Interval())
 	}
-	m.Swing.Timeframes = []string{"7m"}
+	m.Trail.Timeframes = []string{"7m"}
 	if _, err := New(m); err == nil {
 		t.Error("an unsupported timeframe should be an error")
 	}

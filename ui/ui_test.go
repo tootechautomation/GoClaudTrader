@@ -23,10 +23,10 @@ func sampleView() monitor.View {
 	closed := monitor.Idea{ID: 1, Symbol: "BTC/USD", Side: "short", Status: monitor.StatusClosed, OpenedAt: now.Add(-30 * time.Minute), SignalBar: now.Add(-31 * time.Minute), ClosedAt: now.Add(-20 * time.Minute), Entry: 65200, Stop: 65400, Target: 64900, RiskReward: 1.5, Exit: 64900, ExitKind: monitor.ExitTarget, ResultR: 1.5, ResultPct: 0.46}
 	void := monitor.Idea{ID: 2, Symbol: "ETH/USD", Side: "long", Status: monitor.StatusVoid, OpenedAt: now.Add(-25 * time.Minute), ClosedAt: now.Add(-15 * time.Minute), Entry: 3200, Stop: 3190, Target: 3220, RiskReward: 2, ExitKind: monitor.ExitVoid, ExitReason: "test session restarted"}
 	return monitor.View{
-		SourceName: "Kraken", Interval: time.Minute, CSVPath: "journal/kraken.csv",
+		SourceName: "Kraken", CSVPath: "journal/kraken.csv",
 		Ideas: []monitor.Idea{closed, void, open},
 		Symbols: []monitor.SymbolView{
-			{Symbol: "BTC/USD", Timeframe: "1m", Interval: time.Minute, Last: 65400, Bars: bars, Open: &open, RiskState: "NORMAL", LastUpdate: now, HasEval: true, Eval: strategy.Evaluation{Bias: "long", ATR: 40}},
+			{Symbol: "BTC/USD", Timeframe: "1m", Interval: time.Minute, Last: 65400, Bars: bars, Open: &open, LastUpdate: now, HasEval: true, Eval: strategy.Evaluation{Bias: "long", ATR: 40}},
 			{Symbol: "ETH/USD", Timeframe: "1m", Interval: time.Minute, Err: "HTTP 503", LastUpdate: now.Add(-time.Minute)},
 		},
 	}
@@ -176,12 +176,12 @@ func TestParseKeys(t *testing.T) {
 
 func pendingView() monitor.View {
 	v := sampleView()
-	order := monitor.Idea{ID: 9, Symbol: "ETH/USD", Side: "short", Strategy: monitor.StrategySwing, Timeframe: "4h", Status: monitor.StatusPending,
+	order := monitor.Idea{ID: 9, Symbol: "ETH/USD", Side: "short", Strategy: monitor.StrategyTrail, Timeframe: "4h", Status: monitor.StatusPending,
 		OpenedAt: now.Add(-time.Minute), SignalBar: now.Add(-time.Hour), ExpiresAt: now.Add(time.Hour),
 		Entry: 3200, Limit: 3200, Stop: 3250, Target: 3100, RiskReward: 2, ValidBars: 12, Reason: "broke below support"}
 	missed := monitor.Idea{ID: 4, Symbol: "BTC/USD", Side: "long", Status: monitor.StatusMissed, OpenedAt: now.Add(-9 * time.Minute), ClosedAt: now.Add(-6 * time.Minute),
 		Entry: 65000, Limit: 65000, Stop: 64800, Target: 65400, RiskReward: 2, ExitKind: monitor.ExitMissed, ExitReason: "expired: price never traded through the limit"}
-	v.Symbols = append(v.Symbols, monitor.SymbolView{Key: "swing|ETH/USD|4h", Symbol: "ETH/USD", Strategy: monitor.StrategySwing, Timeframe: "4h",
+	v.Symbols = append(v.Symbols, monitor.SymbolView{Key: "trail|ETH/USD|4h", Symbol: "ETH/USD", Strategy: monitor.StrategyTrail, Timeframe: "4h",
 		Interval: 4 * time.Hour, Last: 3210, Open: &order, LastUpdate: now})
 	v.Ideas = append(v.Ideas, missed, order)
 	return v
@@ -191,7 +191,7 @@ func TestPendingOrderShowsEverythingNeededToPlaceIt(t *testing.T) {
 	color.NoColor = true
 	for _, w := range []int{80, 130} {
 		text := strings.Join(Frame(pendingView(), State{}, w, 40, now), "\n")
-		for _, want := range []string{"LIMIT ORDERS WAITING (1)", "SELL LIMIT", "ETH/USD", "3,200.00", "3,250.00", "3,100.00", "1:2.00", "good for", "Swing 4h"} {
+		for _, want := range []string{"LIMIT ORDERS WAITING (1)", "SELL LIMIT", "ETH/USD", "3,200.00", "3,250.00", "3,100.00", "1:2.00", "good for", "Trail 4h"} {
 			if !strings.Contains(text, want) {
 				t.Errorf("width %d: missing %q in\n%s", w, want, text)
 			}
@@ -233,7 +233,7 @@ func TestOrderAndFillAlerts(t *testing.T) {
 	color.NoColor = true
 	i := pendingView().Ideas[len(pendingView().Ideas)-1]
 	card := EventCard(monitor.Event{Type: monitor.EventOpen, Idea: i})
-	for _, want := range []string{"NEW LIMIT ORDER", "SELL LIMIT", "3,200.00", "good until", "Stop", "Target", "Swing 4h"} {
+	for _, want := range []string{"NEW LIMIT ORDER", "SELL LIMIT", "3,200.00", "good until", "Stop", "Target", "Trail 4h"} {
 		if !strings.Contains(card, want) {
 			t.Errorf("order card missing %q:\n%s", want, card)
 		}

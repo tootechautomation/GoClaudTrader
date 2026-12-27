@@ -1,6 +1,9 @@
 package strategy
 
-import "testing"
+import (
+	"testing"
+	"time"
+)
 
 func TestTrailSignalsOnlyOnANewHighClose(t *testing.T) {
 	p := DefaultTrail()
@@ -46,4 +49,18 @@ func TestExitLevel(t *testing.T) {
 	if _, ok := ExitLevel(bars, 4, false); ok {
 		t.Error("want no level with too few candles")
 	}
+}
+
+// flatBars is a quiet market: ATR is about 1.
+func flatBars(n int, price float64) []Bar {
+	out := make([]Bar, n)
+	for i := range out {
+		out[i] = Bar{Time: time.Unix(int64(i)*3600, 0), Open: price, High: price + 0.5, Low: price - 0.5, Close: price, Volume: 100}
+	}
+	return out
+}
+
+func add(bars []Bar, o, h, l, c, v float64) []Bar {
+	t := bars[len(bars)-1].Time.Add(time.Hour)
+	return append(bars, Bar{Time: t, Open: o, High: h, Low: l, Close: c, Volume: v})
 }

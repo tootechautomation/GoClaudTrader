@@ -14,12 +14,12 @@ import (
 
 var t0 = time.Date(2026, 1, 5, 12, 0, 0, 0, time.UTC)
 
+// testEngine is a trailing-stop engine on 1m candles that fills at the signal close.
 func testEngine(test bool, resume *Idea) *Engine {
 	id := 100
+	p := strategy.DefaultTrail()
 	return NewEngine(EngineConfig{
-		Symbol: "BTC/USD", Source: "kraken", Test: test, Interval: time.Minute,
-		Params:      strategy.Params{Horizon: 5, RegLookback: 30, ATRPeriod: 14, PivotLeft: 3, PivotRight: 2, EMAFast: 10, EMASlow: 34, ClampATR: 2, BandTouchATR: 0.55, MidlineFlipConfidence: 0.6},
-		StopATRMult: 3.2, MinRR: 1.5, MaxRR: 4, CooldownBars: 3,
+		Symbol: "BTC/USD", Source: "kraken", Test: test, Interval: time.Minute, Strategy: StrategyTrail, Timeframe: "1m", Trail: &p,
 		NextID: func() int { id++; return id }, Now: func() time.Time { return t0.Add(24 * time.Hour) },
 	}, resume)
 }
@@ -29,11 +29,13 @@ func bar(min int, o, h, l, c float64) strategy.Bar {
 }
 
 func openLong() *Idea {
-	return &Idea{ID: 7, Symbol: "BTC/USD", Side: "long", Source: "kraken", Status: StatusOpen, OpenedAt: t0, SignalBar: t0, Entry: 100, Stop: 98, Target: 104, RiskReward: 2}
+	return &Idea{ID: 7, Symbol: "BTC/USD", Side: "long", Source: "kraken", Strategy: StrategyTrail, Timeframe: "1m",
+		Status: StatusOpen, OpenedAt: t0, SignalBar: t0, Entry: 100, Stop: 98, InitialStop: 98, Peak: 100}
 }
 
 func openShort() *Idea {
-	return &Idea{ID: 8, Symbol: "BTC/USD", Side: "short", Source: "kraken", Status: StatusOpen, OpenedAt: t0, SignalBar: t0, Entry: 100, Stop: 102, Target: 96, RiskReward: 2}
+	return &Idea{ID: 8, Symbol: "BTC/USD", Side: "short", Source: "kraken", Strategy: StrategyTrail, Timeframe: "1m",
+		Status: StatusOpen, OpenedAt: t0, SignalBar: t0, Entry: 100, Stop: 102, InitialStop: 102, Peak: 100}
 }
 
 func TestExits(t *testing.T) {
@@ -46,12 +48,8 @@ func TestExits(t *testing.T) {
 		wantR    float64
 	}{
 		{"long stop", openLong(), bar(1, 99, 100, 97.5, 99), ExitStop, 98, -1},
-		{"long target", openLong(), bar(1, 101, 104.5, 100, 104), ExitTarget, 104, 2},
-		{"long both hit assumes stop", openLong(), bar(1, 100, 105, 97, 101), ExitStop, 98, -1},
 		{"long gap below stop fills at open", openLong(), bar(1, 96, 97, 95, 96), ExitStop, 96, -2},
 		{"short stop", openShort(), bar(1, 101, 102.5, 100, 101), ExitStop, 102, -1},
-		{"short target", openShort(), bar(1, 99, 100, 95.5, 96), ExitTarget, 96, 2},
-		{"short both hit assumes stop", openShort(), bar(1, 100, 103, 95, 99), ExitStop, 102, -1},
 		{"short gap above stop fills at open", openShort(), bar(1, 104, 105, 103, 104), ExitStop, 104, -2},
 	}
 	for _, tt := range tests {
@@ -98,10 +96,10 @@ func TestSignalCandleCannotExitItsOwnIdea(t *testing.T) {
 func TestResumeSettlesExitsMissedWhileOffline(t *testing.T) {
 	e := testEngine(false, openLong())
 	evs := e.Update(market.Snapshot{Closed: []strategy.Bar{
-		bar(0, 100, 100, 100, 100), bar(1, 100, 101, 99, 100), bar(2, 100, 105, 100, 103),
+		bar(0, 100, 100, 100, 100), bar(1, 100, 101, 99, 100), bar(2, 100, 101, 97, 99),
 	}})
-	if len(evs) != 1 || evs[0].Idea.ExitKind != ExitTarget {
-		t.Fatalf("missed target should settle on restart: %+v", evs)
+	if len(evs) != 1 || evs[0].Idea.ExitKind != ExitStop {
+		t.Fatalf("missed stop should settle on restart: %+v", evs)
 	}
 	if evs[0].Idea.ClosedAt != t0.Add(3*time.Minute) {
 		t.Errorf("exit time should be when it happened, got %v", evs[0].Idea.ClosedAt)
@@ -172,22 +170,22 @@ func TestReplayInvariants(t *testing.T) {
 		for i := 70; i < len(bars); i++ {
 			for _, ev := range e.Update(market.Snapshot{Closed: bars[i : i+1]}) {
 				id := ev.Idea
-				if ev.Type == EventOpen {
+				switch ev.Type {
+				case EventOpen:
 					opens++
 					if len(open) != 0 {
 						t.Fatalf("a second idea opened while #%v was open", open)
 					}
 					open[id.ID] = id
-					risk, reward := math.Abs(id.Entry-id.Stop), math.Abs(id.Target-id.Entry)
-					ok := (id.Side == "long" && id.Stop < id.Entry && id.Entry < id.Target) ||
-						(id.Side == "short" && id.Target < id.Entry && id.Entry < id.Stop)
-					if !ok {
+					if id.Side != "long" || id.Stop >= id.Entry || id.Target != 0 || !id.Trailing() {
 						t.Fatalf("levels out of order: %+v", id)
 					}
-					if id.RiskReward < 1.5-1e-9 || id.RiskReward > 4+1e-9 || math.Abs(reward/risk-id.RiskReward) > 1e-6 {
-						t.Fatalf("bad R:R: %+v", id)
+				case EventStop:
+					if id.Stop <= open[id.ID].Stop {
+						t.Fatalf("the stop loosened: %+v", id)
 					}
-				} else {
+					open[id.ID] = id
+				case EventClose:
 					closes++
 					kinds[id.ExitKind]++
 					if _, was := open[id.ID]; !was {
@@ -240,7 +238,7 @@ func TestJournalRoundTripAndDamage(t *testing.T) {
 		t.Fatal(err)
 	}
 	b := a
-	b.close(t0.Add(time.Minute), 104, ExitTarget, "take profit hit")
+	b.close(t0.Add(time.Minute), 104, ExitStop, "trailing stop hit")
 	if err := j.Record(Event{Type: EventClose, Idea: b}); err != nil {
 		t.Fatal(err)
 	}
@@ -291,7 +289,7 @@ func TestJournalsAreSeparatePerSource(t *testing.T) {
 
 func TestStats(t *testing.T) {
 	win, loss, void, open := *openLong(), *openLong(), *openLong(), *openLong()
-	win.close(t0, 104, ExitTarget, "")
+	win.close(t0, 104, ExitStop, "")
 	loss.close(t0, 98, ExitStop, "")
 	void.void(t0, "x")
 	s := ComputeStats([]Idea{win, loss, void, open})

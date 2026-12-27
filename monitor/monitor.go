@@ -24,7 +24,6 @@ type SymbolView struct {
 	Forming    *strategy.Bar
 	Eval       strategy.Evaluation
 	HasEval    bool
-	RiskState  string
 	Open       *Idea
 	Notice     string    // e.g. a blocked signal
 	BreakHigh  float64   // a close above this opens a Trail trade; 0 = not looking for one
@@ -37,7 +36,6 @@ type SymbolView struct {
 type View struct {
 	SourceName string
 	Simulated  bool
-	Interval   time.Duration
 	Symbols    []SymbolView
 	Ideas      []Idea // every idea in the journal, oldest first
 	JournalErr string
@@ -130,8 +128,7 @@ func (m *Monitor) SetAlert(f func(Event)) { m.alert = f }
 func (m *Monitor) SetWarnings(f func() []string) { m.extraWarnings = f }
 
 const (
-	// minRequestGap keeps total requests to a public API at about one per second,
-	// however many symbols are watched.
+	// minRequestGap spreads out the first requests to a public API.
 	minRequestGap = time.Second
 	// maxBackoff caps the wait between retries when a feed is failing.
 	maxBackoff = time.Minute
@@ -143,7 +140,7 @@ const (
 func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 	mc := cfg.Monitor.WithDefaults()
 	m := &Monitor{
-		cfg: mc, feed: feeds.Trend, journal: journal,
+		cfg: mc, feed: feeds.Price, journal: journal,
 		errs:     map[string]string{},
 		updated:  map[string]time.Time{},
 		testGap:  time.Duration(mc.TestEntryEverySeconds) * time.Second,
@@ -158,24 +155,14 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 		readings:  map[string]map[string]strategy.Reading{},
 		watchWake: make(chan struct{}, 1),
 	}
-	params := ParamsFromConfig(cfg)
-	stopMult := cfg.Safety.ATRStopMult
-	if stopMult <= 0 {
-		stopMult = 3.2
-	}
 	resume := map[string]*Idea{}
-	trendTF := mc.Timeframe
 	for _, i := range journal.Ideas() {
 		if i.Status == StatusOpen || i.Status == StatusPending {
 			cp := i
-			tf := i.Timeframe
-			if tf == "" {
-				tf = trendTF
-			}
-			resume[streamKey(i.StrategyName(), i.Symbol, tf)] = &cp
+			resume[streamKey(i.StrategyName(), i.Symbol, i.Timeframe)] = &cp
 		}
 	}
-	rules := &LimitRules{OffsetATR: mc.Limit.OffsetATR, ValidBars: mc.Limit.ValidBars, FillBufferPct: mc.Limit.FillBufferPct}
+	rules := &LimitRules{FillBufferPct: mc.Limit.FillBufferPct}
 	add := func(strat, sym, tf string, feed market.Feed, ec EngineConfig) {
 		ec.Limit = rules
 		ec.Fees, ec.Account, ec.Blocked = mc.SourceFees(), mc.Account, m.blocked
@@ -188,26 +175,6 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 		ec.Symbol, ec.Source, ec.Test, ec.Interval = sym, mc.Source, feed.Simulated(), feed.Interval()
 		ec.Strategy, ec.Timeframe, ec.NextID = strat, tf, journal.NextID
 		m.streams = append(m.streams, &stream{key: key, symbol: sym, strategy: strat, timeframe: tf, feed: feed, engine: NewEngine(ec, resume[key])})
-	}
-	for _, sym := range mc.Symbols {
-		if !mc.TrendOn() {
-			break
-		}
-		add(StrategyTrend, sym, trendTF, feeds.Trend, EngineConfig{
-			Params: params, StopATRMult: stopMult, MinRR: mc.MinRiskReward, MaxRR: mc.MaxRiskReward,
-			CooldownBars: mc.CooldownBarsAfterStop,
-		})
-	}
-	swing := SwingParamsFromConfig(mc.Swing)
-	for _, tf := range mc.Swing.Timeframes {
-		feed := feeds.Swing[tf]
-		if feed == nil {
-			continue
-		}
-		for _, sym := range mc.Symbols {
-			p := swing
-			add(StrategySwing, sym, tf, feed, EngineConfig{Swing: &p, CooldownBars: mc.Swing.CooldownBars})
-		}
 	}
 	trail := TrailParamsFromConfig(mc.Trail)
 	for _, tf := range mc.Trail.Timeframes {
@@ -305,54 +272,6 @@ func TrailParamsFromConfig(tc config.TrailConfig) strategy.TrailParams {
 	return p
 }
 
-// SwingParamsFromConfig builds the swing strategy's settings from config.
-func SwingParamsFromConfig(sc config.SwingConfig) strategy.BreakoutRetestParams {
-	p := strategy.DefaultBreakoutRetest()
-	if sc.MinRiskReward > 0 {
-		p.MinRR = sc.MinRiskReward
-	}
-	if sc.MaxRiskReward >= p.MinRR {
-		p.MaxRR = sc.MaxRiskReward
-	}
-	if sc.RetestWindowBars > 0 {
-		p.RetestWindowBars = sc.RetestWindowBars
-	}
-	p.MinVolumeRatio = sc.MinVolumeRatio
-	if sc.LimitOffsetATR > 0 {
-		p.LimitOffsetATR = sc.LimitOffsetATR
-	}
-	if sc.StopBufferATR > 0 {
-		p.StopBufferATR = sc.StopBufferATR
-	}
-	return p
-}
-
-// ParamsFromConfig builds strategy parameters from liveParams, using the
-// optimizer's saved best values for anything unset.
-func ParamsFromConfig(cfg *config.Config) strategy.Params {
-	p := strategy.Params{
-		Horizon: 5, RegLookback: 30, ATRPeriod: 14, PivotLeft: 3, PivotRight: 2,
-		EMAFast: 10, EMASlow: 34, ClampATR: 2, BandTouchATR: 0.55, MidlineFlipConfidence: 0.6,
-	}
-	lp := cfg.LiveParams
-	if lp.EMAFast > 0 {
-		p.EMAFast = lp.EMAFast
-	}
-	if lp.EMASlow > 0 {
-		p.EMASlow = lp.EMASlow
-	}
-	if lp.ClampATR > 0 {
-		p.ClampATR = lp.ClampATR
-	}
-	if lp.BandTouchATR > 0 {
-		p.BandTouchATR = lp.BandTouchATR
-	}
-	if lp.MidlineConfidence > 0 {
-		p.MidlineFlipConfidence = lp.MidlineConfidence
-	}
-	return p
-}
-
 // Events delivers entries and exits as they happen. The channel closes when Run ends.
 func (m *Monitor) Events() <-chan Event { return m.events }
 
@@ -376,18 +295,9 @@ func (m *Monitor) Run(ctx context.Context) {
 		go m.runLevels(ctx)
 		go m.runReadings(ctx)
 	}
-	trendStreams := 0
-	for _, st := range m.streams {
-		if st.strategy == StrategyTrend {
-			trendStreams++
-		}
-	}
 	var wg sync.WaitGroup
 	for n, st := range m.streams {
 		every := st.feed.PollEvery()
-		if st.strategy == StrategyTrend {
-			every = PollInterval(st.feed, trendStreams)
-		}
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
@@ -416,18 +326,6 @@ func (m *Monitor) Run(ctx context.Context) {
 		}()
 	}
 	wg.Wait()
-}
-
-// PollInterval is how often each trend symbol is polled: the feed's setting, slowed if
-// needed to stay near one request per second across all symbols on a public API.
-func PollInterval(feed market.Feed, symbols int) time.Duration {
-	every := feed.PollEvery()
-	if !feed.Simulated() {
-		if floor := time.Duration(symbols) * minRequestGap; every < floor {
-			every = floor
-		}
-	}
-	return every
 }
 
 // nextDelay returns the wait before the next poll. Failures back off exponentially
@@ -831,7 +729,7 @@ func (m *Monitor) View() View {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	v := View{
-		SourceName: m.feed.Name(), Simulated: m.feed.Simulated(), Interval: m.feed.Interval(),
+		SourceName: m.feed.Name(), Simulated: m.feed.Simulated(),
 		Ideas: m.journal.Ideas(), JournalErr: m.journalErr, Warnings: m.journal.Warnings, CSVPath: m.journal.CSVPath(),
 	}
 	v.Account, v.OpenTrades, v.Limits = m.capital(false), m.openTrades(), m.cfg.Account
@@ -867,7 +765,7 @@ func (m *Monitor) View() View {
 		sv := SymbolView{
 			Key: st.key, Symbol: st.symbol, Strategy: st.strategy, Timeframe: st.timeframe, Interval: st.feed.Interval(),
 			Last: e.last, Bars: append([]strategy.Bar(nil), e.bars...), Forming: e.forming,
-			Eval: e.eval, HasEval: e.hasEval, RiskState: e.riskSnap.State.String(), Notice: e.lastBlock, BreakHigh: e.breakHigh, BreakLow: e.breakLow,
+			Eval: e.eval, HasEval: e.hasEval, Notice: e.lastBlock, BreakHigh: e.breakHigh, BreakLow: e.breakLow,
 			Err: m.errs[st.key], LastUpdate: m.updated[st.key],
 		}
 		if e.open != nil {

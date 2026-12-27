@@ -1,15 +1,15 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.27.7** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.27.8** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
-with a stop loss, take profit and risk/reward, then follows each one to its exit.
+with a stop loss that trails the price, then follows each one to its exit.
 It cannot place orders: there is no broker connection, account or API key.
 
 ## Paper score (not proven, paper only)
 
-Every 5 minutes the app looks for setups on BTC, ETH, SOL, DOGE, BNB and ZEC: sharp
+A couple of seconds after each 5-minute candle closes, the app looks for setups on BTC, ETH, SOL, DOGE, BNB and ZEC: sharp
 heavy moves (forced buying or selling, exhausting or continuing), breakout retests, wicks,
 sweeps and changes of character. A model scores each one from the move, volume, taker
 buying (CVD), open interest, trend, Bitcoin, the wick and the time of day. The best are sent
@@ -29,35 +29,16 @@ OKX data also differs from the data it learnt on. Funding payments are not count
 **Before real money:** at least 90 days and 150 alerted trades, a total above zero after your
 real fees, and a largest fall you could live with.
 
-## W alerts (ETH)
-
-A message when a W (double bottom) forms on the 15-minute ETH chart, volume at the second
-low is at least 1.5 times normal and a 4-hour bottom is building. Follow-ups say when it
-closes above the neckline, carries up to a 1-hour or 4-hour W, or breaks its base.
-These are prompts to look, not trades: nothing is ordered and the trade journal is untouched.
-
-    go run . setups            # results, comparing the ones you took with the ones you skipped
-    go run . setups took 3     # record that you took #3
-
-Set it up under `wmAlerts` in `config.json`. Each alert shows momentum readings (RSI higher
-at the second low, close above the 9 EMA, size of the fall into the base) but does not
-filter on them.
-
-**What testing showed** (ETH, 2018 to 2026): taking such setups mechanically did not earn
-a reliable profit, and lost with fixed percentage targets. About half of all 15-minute W's
-ran 0.75% before breaking their base, and a quarter ran 3%. The point of the alerts is to
-find out whether your own selection does better.
-
 ## Strategies
 
 | Strategy | Candles | Idea | How it ends |
 |---|---|---|---|
-| Trend | 1m by default (`timeframe`) | Trend-channel signals | Stop, target, or the strategy reversing |
-| Swing | 1h and 4h by default (`swing.timeframes`) | A candle closes through a swing level on volume; a limit waits at the level for the retest | Stop or target only |
-| Trail | 4h, and 1h in New York hours (`trailingSwing.timeframes`, `entryHoursUTC`) | A candle closes beyond its 20-candle high or low, in the direction of the 50-day average; a limit waits 0.1 ATR back from that close | Trailing stop only |
+| Trail | 4h, and 1h in New York hours (`trailingSwing.timeframes`, `entryHoursUTC`) | A candle closes beyond its 20-candle high, in the direction of the 50-day average; a limit waits 0.1 ATR back from that close | Trailing stop only |
+| Line | 4h (`trailingSwing.trendlineTimeframes`) | A candle closes above a falling trendline, with the same filter and order | Trailing stop only |
 
-**Only Trail is on by default.** Tested on six coins from 2021 to December 2026 with perp fees and funding,
-Trend lost on 1m, 5m, 15m and 1h, and Swing did poorly after 2023. Turn them on with `trendEnabled` and `swing.enabled`.
+Two earlier strategies were removed after testing: a 1-minute trend-channel strategy, which lost on 1m, 5m, 15m and 1h
+(six coins, 2021 to December 2026, with perp fees and funding), and a swing retest strategy, which did poorly after 2023.
+Ideas they posted stay in the journal and in `history`.
 
 Also tested, and not built because they lost after fees: fading liquidation spikes (using open interest),
 failed breaks of yesterday's high or low, opening-range breakouts and their fakeouts, and supply/demand zones;
@@ -78,8 +59,8 @@ The test results in this file were measured entering at the close instead (`mark
 
 ## Alerts
 
-The app can message you when a limit order is posted, filled, cancelled or expired, when a stop moves, when a stop or
-target is hit, and on SOXL orders. Put the variables in a `.env` file next to `config.json`, one `NAME=value` per line without
+The app can message you when a limit order is posted, filled, cancelled or expired, when a stop moves, when a stop is
+hit, and on SOXL orders. Put the variables in a `.env` file next to `config.json`, one `NAME=value` per line without
 `export`, or set them in the shell. Git ignores `.env`. Don't put them in `config.json`.
 
 **Telegram:** message `@BotFather`, send `/newbot` and copy the token. Send your new bot any message, then open
@@ -267,26 +248,21 @@ a break of yesterday's range has failed. They're for reference only.
 
 ## Limit orders: following along yourself
 
-Every entry is posted as a limit order **before** it can fill, with its price, stop,
-target and expiry, so you can place the same order.
+Every entry is posted as a limit order **before** it can fill, with its price, stop
+and expiry, so you can place the same order.
 
 - **Filling:** later candles must trade *through* the limit by `fillBufferPct`. Touching it
   isn't enough, because other orders may be ahead in the queue. A gap fills at the better open.
-- **Not filled:** an order that expires, is cancelled by an opposite signal, or sees price
-  reach the target first is logged as "Not filled" and isn't counted as a trade.
-- **Conservative rules:** in the candle of the fill, only the stop is checked. That
-  candle's high or low may have come before the fill, so it can't prove the target was reached.
+- **Not filled:** an order that expires is logged as "Not filled" and isn't counted as a trade.
+- **Conservative rules:** the candle of the fill can stop the trade out.
 - **Still not the same as real fills:** queue position and partial fills can't be known from
-  candles. The trend strategy's reversal exit is assumed to happen at the candle's close.
+  candles.
 
 ## Run it
 
     go run .                 # live dashboard
     go run . history         # past trade ideas and their results
-    go run . backtest        # backtest the trend strategy on cached data
-    go run . backtest-swing  # backtest the swing strategy on cached data
-    go run . backtest-trail  # backtest the trailing-stop strategy on cached data
-    go run . backtest-recorded  # backtest every strategy on recorded live data, after fees
+    go run . backtest-recorded  # backtest the breakout strategies on recorded data, after fees
     go run . review          # compare results so far with testing
     go run . sweep           # profit to move into long-term spot
     go run . test-alert      # check Telegram and email alerts
@@ -319,9 +295,7 @@ dashboard needs at least 60 characters.
   closed above a falling upper line. The `Line` strategy buys that break (see below) only above the 50-day average, and
   both look back 100 candles, however many are on screen. The lower line is a guide only.
 
-**For a strategy**, set `timeframe` (trend) and `swing.timeframes` in `config.json`, or run:
-
-    go run . -timeframe 5m -swing 4h,1d
+**For the strategies**, set `trailingSwing.timeframes` and `trendlineTimeframes` in `config.json`.
 
 | Timeframe | Kraken | WEEX, OKX, Kalshi | Test data |
 |---|---|---|---|
@@ -331,7 +305,7 @@ dashboard needs at least 60 characters.
 
 Kraken returns up to 720 candles, so 8h and 12h charts start with about 360 and 240.
 Test data is sped up so long timeframes still move: only 5s runs at its true speed. Scheduled
-test orders cover both strategies, because real breakouts are rare.
+test orders are posted, because real breakouts are rare.
 
 Send output to a file or pipe (`go run . > ideas.log`) to get plain-text alerts
 instead of the dashboard.
@@ -349,18 +323,7 @@ Set `source` in `config.json`, or run:
 Check that you're allowed to trade on a venue where you live before opening an account there. SOXL and other
 US-listed ETFs are not available from these feeds.
 
-## How the levels are set
-
-| Level | Trend | Swing |
-|---|---|---|
-| Limit | `limitOrders.offsetATR` better than the signal close | `swing.limitOffsetATR` on the breakout side of the level |
-| Stop loss | Limit ∓ an ATR multiple (`safety.atrStopMult`, adjusted for volatility) | `swing.stopBufferATR` beyond the level |
-| Take profit | The far side of the trend channel, within `minRiskReward`..`maxRiskReward` | The next swing level; skipped if that leaves less than `swing.minRiskReward`; otherwise capped at `swing.maxRiskReward` |
-| Expiry | `limitOrders.validBars` candles | `swing.retestWindowBars` candles |
-
-If one candle touches both stop and target, the stop is assumed to have come first.
-All results are hypothetical. `backtest` is the exception on costs: it takes none off, and it picks each
-day's settings using that same day's prices, so its profits are not achievable.
+All results are hypothetical.
 
 ## Is the trailing-stop strategy profitable?
 
@@ -379,17 +342,6 @@ funding, 0.75% risk per trade, 3 trades at most) with the 3 ATR trailing stop (b
 Kalshi fees, no funding, 0.75% risk on $10,000, no limit on open trades), 2018 to December 2026, profit was about 27%
 higher than with the 3 ATR stop: better in 2018-20, 2021-23 and 2026, slightly worse in 2024-25. Lengths of 10 to 20
 candles helped too. It was picked from about 20 variants on these same years, so expect less than that.
-
-`go run . backtest-trail` runs it on cached SOXL and compares it with holding. It is tuned for crypto, not SOXL.
-
-## Is the swing strategy profitable?
-
-Not on the data available so far. `go run . backtest-swing` replays about 10 years of cached
-SOXL candles through the same engine the monitor uses, and both timeframes lose overall. No
-setting tried held up across both early and recent years. Treat it as something to evaluate
-with real crypto data, not as a proven edge.
-
-To try it on daily candles: `go run . -swing 1d`. The backtest reads `swing.timeframes` too.
 
 ## Recording market data
 
@@ -420,18 +372,9 @@ app was closed are filled in from candle history when it still covers that time.
 | Setting | Meaning |
 |---|---|
 | `source` | `weex`, `okx`, `kalshi`, `kraken` or `test` |
-| `trendEnabled` | Turn the fast trend strategy on or off |
 | `symbols` | Pairs to watch |
-| `timeframe` | Trend strategy candles: see Timeframes |
-| `pollSeconds` | How often to refresh each trend symbol; all requests share a limit of about one per second |
-| `minRiskReward`, `maxRiskReward` | Limits on the take-profit distance |
-| `cooldownBarsAfterStop` | Candles to wait for a new idea after a stop |
 | `alertBell` | Ring the terminal bell on orders, fills and exits |
-| `limitOrders.*` | Limit offset, how long orders last, and how far price must trade through to fill |
-| `swing.enabled` | Turn the swing strategy on or off |
-| `swing.timeframes` | Swing strategy candles: see Timeframes |
-| `swing.pollSeconds` | How often each swing chart refreshes |
-| `swing.*` | Other swing settings: see "How the levels are set" |
+| `limitOrders.fillBufferPct` | How far price must trade through a limit to count as filled |
 | `trailingSwing.enabled` | Turn the trailing-stop strategy on or off |
 | `trailingSwing.timeframes` | Its candles: see Timeframes |
 | `trailingSwing.pollSeconds` | How often each of its charts refreshes |

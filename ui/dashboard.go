@@ -79,29 +79,14 @@ func header(v monitor.View, w int, now time.Time) []string {
 		badge = cLive.Sprint(" LIVE ") + " " + v.SourceName + " public market data"
 	}
 	info := cDim.Sprint("  ")
-	if tfs := strategyTimeframes(v, monitor.StrategyTrend); tfs != "" || len(v.Symbols) == 0 {
-		info += cDim.Sprintf(" trend %s", trendTimeframe(v))
-	}
-	if tfs := strategyTimeframes(v, monitor.StrategySwing); tfs != "" {
-		info += " + " + cSwing.Sprint("swing "+tfs)
-	}
 	if tfs := strategyTimeframes(v, monitor.StrategyTrail); tfs != "" {
-		info += " + " + cTrail.Sprint("trail "+tfs)
+		info += cDim.Sprint(" ") + cTrail.Sprint("trail "+tfs)
 	}
 	if tfs := strategyTimeframes(v, monitor.StrategyLine); tfs != "" {
 		info += " + " + cTrail.Sprint("trendline "+tfs)
 	}
 	info += cDim.Sprint(" · ideas only, no orders placed")
 	return []string{top, " " + badge + info}
-}
-
-func trendTimeframe(v monitor.View) string {
-	for _, s := range v.Symbols {
-		if s.Strategy == monitor.StrategyTrend && s.Timeframe != "" {
-			return s.Timeframe
-		}
-	}
-	return intervalLabel(v.Interval)
 }
 
 func strategyTimeframes(v monitor.View, strategy string) string {
@@ -114,16 +99,6 @@ func strategyTimeframes(v monitor.View, strategy string) string {
 		}
 	}
 	return strings.Join(tfs, ", ")
-}
-
-func intervalLabel(d time.Duration) string {
-	if d < time.Minute {
-		return fmt.Sprintf("%ds", int(d.Seconds()))
-	}
-	if d < time.Hour {
-		return fmt.Sprintf("%dm", int(d.Minutes()))
-	}
-	return fmt.Sprintf("%dh", int(d.Hours()))
 }
 
 func problems(v monitor.View, now time.Time) []string {
@@ -248,15 +223,11 @@ func statsLine(v monitor.View) string {
 }
 
 func watchlist(v monitor.View, w int) []string {
-	// With the fast strategy off, the breakout strategy's charts are the watchlist.
-	list, trend, state := monitor.StrategyTrend, "TREND", "RISK"
-	if strategyTimeframes(v, list) == "" && strategyTimeframes(v, monitor.StrategyTrail) != "" {
-		list, trend, state = monitor.StrategyTrail, "50-DAY", "MARKET"
-	}
+	// The breakout strategy's charts are the watchlist, one row per symbol.
 	seen := map[string]bool{}
-	lines := []string{cDim.Sprintf(" %-10s %13s %8s %7s  %-20s  %-7s %-8s %s", "SYMBOL", "LAST", "CHANGE", "ATR", "LAST 20 CANDLES", trend, state, "STATUS")}
+	lines := []string{cDim.Sprintf(" %-10s %13s %8s %7s  %-20s  %-7s %-8s %s", "SYMBOL", "LAST", "CHANGE", "ATR", "LAST 20 CANDLES", "50-DAY", "MARKET", "STATUS")}
 	for _, s := range v.Symbols {
-		if (s.Strategy == list || s.Strategy == "") && !(list == monitor.StrategyTrail && seen[s.Symbol]) {
+		if (s.Strategy == monitor.StrategyTrail || s.Strategy == "") && !seen[s.Symbol] {
 			seen[s.Symbol] = true
 			lines = append(lines, watchRow(s))
 		}
@@ -345,7 +316,7 @@ func breakoutStatus(s monitor.SymbolView) string {
 func swingPanel(v monitor.View) []string {
 	total, warming, loaded := 0, 0, false
 	for _, s := range v.Symbols {
-		if s.Strategy != monitor.StrategySwing && s.Strategy != monitor.StrategyTrail && s.Strategy != monitor.StrategyLine {
+		if s.Strategy != monitor.StrategyTrail && s.Strategy != monitor.StrategyLine {
 			continue
 		}
 		total++
@@ -397,18 +368,9 @@ func watchRow(s monitor.SymbolView) string {
 			trend = cDim.Sprint("flat")
 		}
 	}
-	riskTxt := cGood.Sprint("normal")
-	switch s.RiskState {
-	case "CAUTION":
-		riskTxt = cWarn.Sprint("caution")
-	case "SELLOFF":
-		riskTxt = cBad.Sprint("selloff")
-	}
-	if s.Strategy == monitor.StrategyTrail {
-		riskTxt = cGood.Sprint("moving")
-		if s.Eval.Choppy {
-			riskTxt = cDim.Sprint("choppy")
-		}
+	riskTxt := cGood.Sprint("moving")
+	if s.Eval.Choppy {
+		riskTxt = cDim.Sprint("choppy")
 	}
 	if len(s.Bars) == 0 {
 		riskTxt = cDim.Sprint("—")
@@ -762,25 +724,19 @@ func helpScreen(v monitor.View, w, h int, now time.Time) []string {
 	lines = append(lines,
 		" This app only reports trade ideas. It cannot place orders and uses no account or API key.",
 		"",
-		cTitle.Sprint(" Limit order")+"  every entry starts here: posted first, with its price, stop, target and expiry, so",
+		cTitle.Sprint(" Limit order")+"  every entry starts here: posted first, with its price, stop and expiry, so",
 		"              you can place the same order. It fills only if price trades through the limit",
 		cDim.Sprint(" Not filled")+"   the order expired or was cancelled. It is logged but not counted as a trade",
-		cStop.Sprint(" Stop loss")+"    exit here if wrong: entry ± an ATR multiple, wider when volatile",
-		cTarget.Sprint(" Take profit")+"  exit here if right: the far side of the trend channel",
-		cTitle.Sprint(" R:R")+"          reward vs risk. 1:2.00 means the target is twice as far as the stop",
+		cStop.Sprint(" Stop loss")+"    exit here if wrong. It only ever moves in your favour; MOVE STOP says when",
 		cTitle.Sprint(" R")+"            result in units of risk. +1R made what the stop risked; -1R is a full stop",
 		"",
 		cHead.Sprint(" Strategies"),
-		" Trend        short-term channel signals; can end early when the strategy reverses",
-		cSwing.Sprint(" Swing 1h/4h")+"  a candle closes through a swing level on volume. A limit order then waits at the",
-		"              level to catch the retest. Only the stop or target ends the position",
-		cTrail.Sprint(" Trail 1d")+"     a candle closes above its 20-candle high. A limit order waits just below. There is no",
-		"              target: the stop follows the highest close, and MOVE STOP says when to move yours",
+		cTrail.Sprint(" Trail 4h/1h")+"  a candle closes above its 20-candle high. A limit order waits just below. There is no",
+		"              target: the stop follows the lowest low of the last 15 candles",
+		cTrail.Sprint(" Line 4h")+"      the same, for a close above a falling trendline",
 		"",
 		cHead.Sprint(" How an idea ends"),
-		cGood.Sprint(" Take profit")+"  price reached the target",
-		cBad.Sprint(" Stop loss")+"    price reached the stop (if one candle hit both, the stop is assumed first)",
-		cWarn.Sprint(" Reversal")+"     the strategy flipped direction before either level was reached",
+		cBad.Sprint(" Stop loss")+"    price reached the stop",
 		cDim.Sprint(" Void")+"         the outcome can't be known (e.g. the monitor was offline); not scored",
 		"",
 		cHead.Sprint(" Chart")+cDim.Sprint("  keys 1-9 or [ ] change the timeframe, for viewing only; strategies keep their own"),

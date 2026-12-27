@@ -9,12 +9,6 @@
       "BNB/USD",
       "ZEC/USD"
     ],
-    "trendEnabled": false,
-    "timeframe": "1m",
-    "pollSeconds": 5,
-    "minRiskReward": 1.5,
-    "maxRiskReward": 4.0,
-    "cooldownBarsAfterStop": 3,
     "journalDir": "journal",
     "alertBell": true,
     "testBarSeconds": 5,
@@ -24,24 +18,7 @@
     "okxBaseUrl": "https://www.okx.com",
     "kalshiBaseUrl": "https://external-api.kalshi.com/trade-api/v2",
     "limitOrders": {
-      "offsetATR": 0.1,
-      "validBars": 3,
       "fillBufferPct": 0.02
-    },
-    "swing": {
-      "enabled": false,
-      "timeframes": [
-        "1h",
-        "4h"
-      ],
-      "pollSeconds": 30,
-      "minRiskReward": 2.0,
-      "maxRiskReward": 5.0,
-      "retestWindowBars": 12,
-      "minVolumeRatio": 1.2,
-      "limitOffsetATR": 0.1,
-      "stopBufferATR": 1.0,
-      "cooldownBars": 2
     },
     "trailingSwing": {
       "enabled": true,
@@ -111,12 +88,6 @@
     "enabled": true,
     "costPct": 0.16
   },
-  "wmAlerts": {
-    "enabled": true,
-    "symbol": "ETH/USD",
-    "minVolume": 1.5,
-    "require4hBuilding": true
-  },
   "planAlerts": {
     "enabled": true,
     "equity": 10000,
@@ -132,46 +103,5 @@
     "targetVolPct": 40,
     "bandPct": 10,
     "costPct": 0.05
-  },
-  "liveParams": {
-    "emaFast": 10,
-    "emaSlow": 34,
-    "clampATR": 2.0,
-    "bandTouchATR": 0.55,
-    "midlineConfidence": 0.6
-  },
-  "tradeSymbol": "SOXL",
-  "tradeShares": 1300.0,
-  "period": "1",
-  "profitTarget": 1000.0,
-  "backtestMonths": [
-    11
-  ],
-  "replayDebug": false,
-  "replayYear": 2025,
-  "paper": {
-    "enabled": false,
-    "startingCash": 35000.0,
-    "commissionPerShare": 0.005,
-    "slippageBps": 2
-  },
-  "safety": {
-    "enabled": false,
-    "lossLimit": -250.0,
-    "trailingStopPct": 0.5,
-    "riskPerTrade": 250.0,
-    "enableAtrStop": true,
-    "enableTrail": true,
-    "enableEquityTrail": false,
-    "enableDailyLoss": false,
-    "atrStopMult": 3.2,
-    "stopCloseOnly": true,
-    "reentryCooldownBars": 2,
-    "trailStartR": 1.8,
-    "trailGivebackR": 0.75,
-    "scaleOutAtAdverseR": 1.0,
-    "maxDailyLoss": -250.0,
-    "equityTrail": 400.0,
-    "consecutiveStopCloses": 2
   }
 }

@@ -130,23 +130,3 @@ func TestRoundTripPct(t *testing.T) {
 		}
 	}
 }
-
-func TestTrendCanBeTurnedOff(t *testing.T) {
-	off := false
-	cfg := &config.Config{}
-	cfg.Monitor = config.MonitorConfig{Source: "test", Symbols: []string{"BTC/USD"}, TrendEnabled: &off}.WithDefaults()
-	cfg.Monitor.Trail.Enabled = true
-	feeds, err := market.New(cfg.Monitor)
-	if err != nil {
-		t.Fatal(err)
-	}
-	j, err := OpenJournal(t.TempDir(), "test")
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, s := range New(cfg, feeds, j).View().Symbols {
-		if s.Strategy != StrategyTrail {
-			t.Errorf("unexpected %s stream", s.Strategy)
-		}
-	}
-}

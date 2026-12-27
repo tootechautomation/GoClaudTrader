@@ -120,14 +120,14 @@ func (t *Tracker) Run(ctx context.Context) {
 		select {
 		case <-ctx.Done():
 			return
-		case <-time.After(30 * time.Second):
+		case <-time.After(5 * time.Second): // no requests until the next candle closes
 		}
 	}
 }
 
 func (t *Tracker) check(ctx context.Context, coin string) error {
 	// Nothing new can have closed yet: don't ask.
-	if last := t.done[coin]; last != 0 && time.Now().Unix() < last+barSec+5 {
+	if last := t.done[coin]; last != 0 && time.Now().Unix() < last+barSec+2 {
 		return nil
 	}
 	bars, err := t.api.update(ctx, coin, t.bars[coin], keepBars)

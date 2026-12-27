@@ -12,31 +12,11 @@ import (
    =============================== */
 
 type Config struct {
-	Period         string  `json:"period"`
-	BacktestMonths []int   `json:"backtestMonths"`
-	ReplayYear     int     `json:"replayYear"`
-	ReplayDebug    bool    `json:"replayDebug"`
-	ProfitTarget   float64 `json:"profitTarget"`
-	TradeShares    float64 `json:"tradeShares"`
-	TradeSymbol    string  `json:"tradeSymbol"`
-
-	Monitor    MonitorConfig    `json:"monitor"`
-	Safety     SafetyConfig     `json:"safety"`
-	LiveParams LiveParamsConfig `json:"liveParams"`
-	Paper      PaperConfig      `json:"paper"`
-	SOXL       SOXLConfig       `json:"soxlTrend"`
-	NewsEvents []NewsEvent      `json:"newsEvents"` // scheduled releases to warn about
-	Plan       PlanConfig       `json:"planAlerts"`
-	WM         WMConfig         `json:"wmAlerts"`
-	Score      ScoreConfig      `json:"paperScore"`
-}
-
-// WMConfig controls the alerts for W formations. They are messages only, not trades.
-type WMConfig struct {
-	Enabled   bool    `json:"enabled"`
-	Symbol    string  `json:"symbol"`
-	MinVolume float64 `json:"minVolume"`         // volume at the second low against normal; 0 = any
-	Require4h bool    `json:"require4hBuilding"` // only while a 4h bottom is building
+	Monitor    MonitorConfig `json:"monitor"`
+	SOXL       SOXLConfig    `json:"soxlTrend"`
+	NewsEvents []NewsEvent   `json:"newsEvents"` // scheduled releases to warn about
+	Plan       PlanConfig    `json:"planAlerts"`
+	Score      ScoreConfig   `json:"paperScore"`
 }
 
 // ScoreConfig controls the paper trading of model-scored setups.
@@ -110,11 +90,6 @@ func (c PlanConfig) WithDefaults() PlanConfig {
 type MonitorConfig struct {
 	Source                string   `json:"source"`                // "weex", "okx", "kalshi", "kraken" or "test"
 	Symbols               []string `json:"symbols"`               // e.g. "BTC/USD"
-	Timeframe             string   `json:"timeframe"`             // trend strategy candles: 5s, 1m, 5m, 15m, 1h, 4h, 8h, 12h or 1d
-	PollSeconds           int      `json:"pollSeconds"`           // how often kraken/weex are polled
-	MinRiskReward         float64  `json:"minRiskReward"`         // lowest reward:risk a target may have
-	MaxRiskReward         float64  `json:"maxRiskReward"`         // highest reward:risk a target may have
-	CooldownBarsAfterStop int      `json:"cooldownBarsAfterStop"` // bars to wait for a new idea after a stop
 	JournalDir            string   `json:"journalDir"`            // where past ideas are stored
 	AlertBell             bool     `json:"alertBell"`             // ring the terminal bell on entries and exits
 	TestBarSeconds        int      `json:"testBarSeconds"`        // test source: real seconds per candle
@@ -123,10 +98,8 @@ type MonitorConfig struct {
 	WeexBaseURL           string   `json:"weexBaseUrl"`
 	OKXBaseURL            string   `json:"okxBaseUrl"`
 	KalshiBaseURL         string   `json:"kalshiBaseUrl"`
-	TrendEnabled          *bool    `json:"trendEnabled"` // the fast trend strategy; on if left out
 
 	Limit LimitConfig `json:"limitOrders"`
-	Swing SwingConfig `json:"swing"`
 	Trail TrailConfig `json:"trailingSwing"`
 
 	Recorder RecorderConfig `json:"recorder"`
@@ -183,9 +156,6 @@ func (m MonitorConfig) SourceFees() FeeConfig {
 	return defaultFees[m.Source]
 }
 
-// TrendOn reports whether the fast trend strategy runs.
-func (m MonitorConfig) TrendOn() bool { return m.TrendEnabled == nil || *m.TrendEnabled }
-
 // RecorderConfig controls saving real candles to disk for later backtests.
 type RecorderConfig struct {
 	Enabled       bool     `json:"enabled"`
@@ -228,25 +198,9 @@ type TrailConfig struct {
 	MinEfficiency  float64           `json:"minEfficiency"`       // skip choppy markets: 0 to 1, how straight the recent move was; 0 = off
 }
 
-// LimitConfig controls how entries are placed and when they count as filled.
+// LimitConfig says when a limit order counts as filled.
 type LimitConfig struct {
-	OffsetATR     float64 `json:"offsetATR"`     // trend: limit this far better than the signal close, in ATR
-	ValidBars     int     `json:"validBars"`     // trend: candles an order stays open
 	FillBufferPct float64 `json:"fillBufferPct"` // price must trade this percent through a limit to count as filled
-}
-
-// SwingConfig controls the breakout-and-retest swing strategy.
-type SwingConfig struct {
-	Enabled          bool     `json:"enabled"`
-	Timeframes       []string `json:"timeframes"`       // e.g. "1h" and "4h"
-	PollSeconds      int      `json:"pollSeconds"`      // how often each swing chart is refreshed
-	MinRiskReward    float64  `json:"minRiskReward"`    // skip if the next level leaves less than this
-	MaxRiskReward    float64  `json:"maxRiskReward"`    // the furthest a target may be
-	RetestWindowBars int      `json:"retestWindowBars"` // candles a limit order waits for the retest
-	MinVolumeRatio   float64  `json:"minVolumeRatio"`   // breakout volume vs average; 0 turns the check off
-	LimitOffsetATR   float64  `json:"limitOffsetATR"`   // limit this far on the breakout side of the level
-	StopBufferATR    float64  `json:"stopBufferATR"`    // stop this far on the far side of the level
-	CooldownBars     int      `json:"cooldownBars"`     // candles to wait for a new idea after a stop
 }
 
 // WithDefaults fills in any setting left out of config.json.
@@ -256,24 +210,6 @@ func (m MonitorConfig) WithDefaults() MonitorConfig {
 	}
 	if len(m.Symbols) == 0 {
 		m.Symbols = []string{"BTC/USD", "ETH/USD", "SOL/USD"}
-	}
-	if m.Timeframe == "" {
-		m.Timeframe = "1m"
-	}
-	if m.PollSeconds <= 0 {
-		m.PollSeconds = 5
-	}
-	if m.MinRiskReward <= 0 {
-		m.MinRiskReward = 1.5
-	}
-	if m.MaxRiskReward < m.MinRiskReward {
-		m.MaxRiskReward = 4
-		if m.MaxRiskReward < m.MinRiskReward {
-			m.MaxRiskReward = m.MinRiskReward
-		}
-	}
-	if m.CooldownBarsAfterStop < 0 {
-		m.CooldownBarsAfterStop = 0
 	}
 	if m.JournalDir == "" {
 		m.JournalDir = "journal"
@@ -338,82 +274,10 @@ func (m MonitorConfig) WithDefaults() MonitorConfig {
 	if m.Trail.PollSeconds <= 0 {
 		m.Trail.PollSeconds = 60
 	}
-	if m.Limit.OffsetATR <= 0 {
-		m.Limit.OffsetATR = 0.1
-	}
-	if m.Limit.ValidBars <= 0 {
-		m.Limit.ValidBars = 3
-	}
 	if m.Limit.FillBufferPct <= 0 {
 		m.Limit.FillBufferPct = 0.02
 	}
-	if len(m.Swing.Timeframes) == 0 {
-		m.Swing.Timeframes = []string{"1h", "4h"}
-	}
-	if m.Swing.PollSeconds <= 0 {
-		m.Swing.PollSeconds = 30
-	}
-	if m.Swing.MinRiskReward <= 0 {
-		m.Swing.MinRiskReward = 2
-	}
-	if m.Swing.MaxRiskReward < m.Swing.MinRiskReward {
-		m.Swing.MaxRiskReward = max(5, m.Swing.MinRiskReward)
-	}
-	if m.Swing.RetestWindowBars <= 0 {
-		m.Swing.RetestWindowBars = 12
-	}
-	if m.Swing.CooldownBars < 0 {
-		m.Swing.CooldownBars = 0
-	}
 	return m
-}
-
-type SafetyConfig struct {
-	Enabled               bool    `json:"enabled"`
-	LossLimit             float64 `json:"lossLimit"`
-	ATRStopMult           float64 `json:"atrStopMult"`
-	TrailingStopPct       float64 `json:"trailingStopPct"`
-	EquityTrail           float64 `json:"equityTrail"`
-	MaxDailyLoss          float64 `json:"maxDailyLoss"`
-	RiskPerTrade          float64 `json:"riskPerTrade"`
-	StopCloseOnly         bool    `json:"stopCloseOnly"`
-	TrailStartR           float64 `json:"trailStartR"`
-	TrailGivebackR        float64 `json:"trailGivebackR"`
-	ScaleOutAtAdverseR    float64 `json:"scaleOutAtAdverseR"`
-	ReentryCoolDownBars   int     `json:"reentryCooldownBars"`
-	EnableATRStop         bool    `json:"enableAtrStop"`
-	EnableTrail           bool    `json:"enableTrail"`
-	EnableEquityTrail     bool    `json:"enableEquityTrail"`
-	EnableDailyLoss       bool    `json:"enableDailyLoss"`
-	ConsecutiveStopCloses int     `json:"consecutiveStopCloses"`
-}
-
-// Strategy parameters used by the live monitor
-type LiveParamsConfig struct {
-	EMAFast           int     `json:"emaFast"`
-	EMASlow           int     `json:"emaSlow"`
-	ClampATR          float64 `json:"clampATR"`
-	BandTouchATR      float64 `json:"bandTouchATR"`
-	MidlineConfidence float64 `json:"midlineConfidence"`
-}
-
-// Starting cash and costs used by the backtester
-type PaperConfig struct {
-	Enabled            bool    `json:"enabled"`
-	StartingCash       float64 `json:"startingCash"`
-	CommissionPerShare float64 `json:"commissionPerShare"`
-	SlippageBps        int     `json:"slippageBps"`
-}
-
-type CachedBar struct {
-	Date     string  `json:"Date"`
-	Open     float64 `json:"Open"`
-	High     float64 `json:"High"`
-	Low      float64 `json:"Low"`
-	Close    float64 `json:"Close"`
-	Volume   float64 `json:"Volume"`
-	Wap      float64 `json:"Wap"`
-	BarCount int64   `json:"BarCount"`
 }
 
 /* ===============================
@@ -443,26 +307,4 @@ func LoadConfig() (*Config, error) {
 		config = &c
 	})
 	return config, err
-}
-
-// GetConfig returns the already-loaded configuration.
-// If not yet loaded, it loads automatically.
-func GetConfig() *Config {
-	if config == nil {
-		_, err := LoadConfig()
-		if err != nil {
-			fmt.Println("⚠️ Config load failed:", err)
-		}
-		if config == nil {
-			config = &Config{}
-		}
-	}
-	return config
-}
-
-// ReloadConfig forces a fresh reload from disk (use sparingly)
-func ReloadConfig() (*Config, error) {
-	config = nil
-	loadOnce = sync.Once{}
-	return LoadConfig()
 }

@@ -15,7 +15,7 @@ import (
 // fewTrades is the count below which a result is flagged as too small to judge.
 const fewTrades = 100
 
-const recordedWarmup = 110 // settles the indicators of every strategy
+const recordedWarmup = 110 // settles the indicators
 
 // BacktestRecorded replays the candles saved by the recorder through the live engine, for
 // each strategy on each timeframe, with exchange fees taken off.
@@ -66,10 +66,10 @@ func BacktestRecorded(cfg *config.Config) error {
 			continue
 		}
 		found = true
-		for _, strat := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail, monitor.StrategyLine} {
+		for _, strat := range []string{monitor.StrategyTrail, monitor.StrategyLine} {
 			var ideas []monitor.Idea
 			for _, seg := range segments {
-				ideas = append(ideas, replayRecorded(cfg, mc, strat, tf, size, seg)...)
+				ideas = append(ideas, replayRecorded(mc, strat, tf, size, seg)...)
 			}
 			printRecordedRow(strat, tf, ideas, fees)
 		}
@@ -148,29 +148,16 @@ func CombineWhole(bars []strategy.Bar, d, size time.Duration) []strategy.Bar {
 	return out
 }
 
-func replayRecorded(cfg *config.Config, mc config.MonitorConfig, strat, tf string, size time.Duration, bars []strategy.Bar) []monitor.Idea {
+func replayRecorded(mc config.MonitorConfig, strat, tf string, size time.Duration, bars []strategy.Bar) []monitor.Idea {
 	id := 0
-	ec := monitor.EngineConfig{
-		Symbol: "backtest", Source: "backtest", Interval: size, Strategy: strat, Timeframe: tf,
-		NextID: func() int { id++; return id },
-		Limit:  &monitor.LimitRules{OffsetATR: mc.Limit.OffsetATR, ValidBars: mc.Limit.ValidBars, FillBufferPct: mc.Limit.FillBufferPct},
+	p := monitor.TrailParamsFromConfig(mc.Trail)
+	if p.Trendline = strat == monitor.StrategyLine; !p.Trendline {
+		p.EntryHours = mc.Trail.EntryHoursUTC[tf]
 	}
-	switch strat {
-	case monitor.StrategySwing:
-		p := monitor.SwingParamsFromConfig(mc.Swing)
-		ec.Swing, ec.CooldownBars = &p, mc.Swing.CooldownBars
-	case monitor.StrategyTrail, monitor.StrategyLine:
-		p := monitor.TrailParamsFromConfig(mc.Trail)
-		if p.Trendline = strat == monitor.StrategyLine; !p.Trendline {
-			p.EntryHours = mc.Trail.EntryHoursUTC[tf]
-		}
-		ec.Trail = &p
-	default:
-		ec.Params, ec.StopATRMult = monitor.ParamsFromConfig(cfg), cfg.Safety.ATRStopMult
-		if ec.StopATRMult <= 0 {
-			ec.StopATRMult = 3.2
-		}
-		ec.MinRR, ec.MaxRR, ec.CooldownBars = mc.MinRiskReward, mc.MaxRiskReward, mc.CooldownBarsAfterStop
+	ec := monitor.EngineConfig{
+		Symbol: "backtest", Source: "backtest", Interval: size, Strategy: strat, Timeframe: tf, Trail: &p,
+		NextID: func() int { id++; return id },
+		Limit:  &monitor.LimitRules{FillBufferPct: mc.Limit.FillBufferPct},
 	}
 	engine := monitor.NewEngine(ec, nil)
 	engine.Update(market.Snapshot{Closed: bars[:recordedWarmup]})
@@ -184,3 +171,5 @@ func replayRecorded(cfg *config.Config, mc config.MonitorConfig, strat, tf strin
 	}
 	return ideas
 }
+
+func pct(n, of int) float64 { return float64(n) / float64(of) * 100 }

@@ -76,8 +76,7 @@ func checkTimeframe(tf string) (time.Duration, error) {
 
 // Set holds the feeds the monitor reads, and can build more on demand for the chart.
 type Set struct {
-	Trend Feed
-	Swing map[string]Feed // by timeframe
+	Price Feed            // 1m candles: the latest price, and the source's name
 	Trail map[string]Feed // by timeframe
 	Line  map[string]Feed // trendline breakouts: their own, as a feed serves one reader
 	build func(tf string, poll time.Duration) (Feed, error)
@@ -102,7 +101,7 @@ func New(m config.MonitorConfig) (Set, error) {
 	// charts the queue alone can be longer than any one request should take.
 	client := &http.Client{Transport: &limitedTransport{base: transport, gap: requestGap, timeout: requestTimeout}}
 
-	set := Set{Swing: map[string]Feed{}, Trail: map[string]Feed{}, Line: map[string]Feed{}}
+	set := Set{Trail: map[string]Feed{}, Line: map[string]Feed{}}
 	switch strings.ToLower(m.Source) {
 	case "test":
 		sim := NewSimulated(m.Symbols, time.Duration(m.TestBarSeconds)*time.Second, time.Now())
@@ -133,15 +132,8 @@ func New(m config.MonitorConfig) (Set, error) {
 	}
 
 	var err error
-	if set.Trend, err = set.build(m.Timeframe, time.Duration(m.PollSeconds)*time.Second); err != nil {
+	if set.Price, err = set.build("1m", 5*time.Second); err != nil {
 		return set, err
-	}
-	if m.Swing.Enabled {
-		for _, tf := range m.Swing.Timeframes {
-			if set.Swing[tf], err = set.build(tf, time.Duration(m.Swing.PollSeconds)*time.Second); err != nil {
-				return set, err
-			}
-		}
 	}
 	if m.Trail.Enabled {
 		for _, tf := range m.Trail.Timeframes {

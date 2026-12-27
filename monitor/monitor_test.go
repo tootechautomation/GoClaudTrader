@@ -39,7 +39,8 @@ func newTestMonitor(t *testing.T, feed market.Feed, symbols ...string) *Monitor 
 	}
 	cfg := &config.Config{}
 	cfg.Monitor = config.MonitorConfig{Source: "kraken", Symbols: symbols}.WithDefaults()
-	return New(cfg, market.Set{Trend: feed}, j)
+	trail := map[string]market.Feed{"1d": feed}
+	return New(cfg, market.Set{Price: feed, Trail: trail}, j)
 }
 
 func TestHungSymbolDoesNotDelayOthers(t *testing.T) {
@@ -78,12 +79,6 @@ func TestEventsChannelClosesCleanlyAfterRun(t *testing.T) {
 	m.Run(ctx)
 	if _, ok := <-m.Events(); ok {
 		t.Error("events should be closed when Run returns")
-	}
-}
-
-func TestPollIntervalStaysWithinPublicAPILimits(t *testing.T) {
-	if got := PollInterval(&fakeFeed{}, 5); got != 5*time.Second {
-		t.Errorf("5 symbols should poll every 5s at most, got %v", got)
 	}
 }
 

@@ -121,6 +121,7 @@ func TestRiskFollowsTheMarket(t *testing.T) {
 	cfg.Monitor = config.MonitorConfig{Source: "test", Symbols: []string{"BTC/USD"}, JournalDir: t.TempDir()}
 	cfg.Monitor.Account = config.AccountConfig{Equity: 1000, RiskPct: 0.75, AdaptRisk: true, CalmRiskPct: 1, WildRiskPct: 0.375}
 	cfg.Monitor = cfg.Monitor.WithDefaults()
+	cfg.Monitor.Trail.Enabled = true
 	feeds, err := market.New(cfg.Monitor)
 	if err != nil {
 		t.Fatal(err)

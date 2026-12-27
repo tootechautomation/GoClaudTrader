@@ -148,7 +148,7 @@ func runSweep(args []string) error {
 	for _, sym := range symbols {
 		usd := c.Excess() * mc.Savings.Buy[sym] / total
 		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-		snap, err := feeds.Trend.Fetch(ctx, sym)
+		snap, err := feeds.Price.Fetch(ctx, sym)
 		cancel()
 		if err != nil {
 			fmt.Printf("  $%.2f of %s (no price: %v)\n", usd, sym, err)

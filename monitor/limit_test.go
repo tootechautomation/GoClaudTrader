@@ -15,20 +15,20 @@ import (
 	"trendtraderv2025/m/v2/strategy"
 )
 
-// A long limit at 100, stop 98, target 104: 0.1% must trade through to fill.
+// A long limit at 100 with its stop at 98: 0.1% must trade through to fill.
 func pendingLong() *Idea {
-	return &Idea{ID: 7, Symbol: "BTC/USD", Side: "long", Source: "kraken", Status: StatusPending, OpenedAt: t0, SignalBar: t0,
-		Entry: 100, Limit: 100, Stop: 98, Target: 104, RiskReward: 2, ValidBars: 3, ExpiresAt: t0.Add(3 * time.Minute)}
+	return &Idea{ID: 7, Symbol: "BTC/USD", Side: "long", Source: "kraken", Strategy: StrategyTrail, Timeframe: "1m", Status: StatusPending, OpenedAt: t0, SignalBar: t0,
+		Entry: 100, Limit: 100, Stop: 98, InitialStop: 98, ValidBars: 3, ExpiresAt: t0.Add(3 * time.Minute)}
 }
 
 func pendingShort() *Idea {
-	return &Idea{ID: 8, Symbol: "BTC/USD", Side: "short", Source: "kraken", Status: StatusPending, OpenedAt: t0, SignalBar: t0,
-		Entry: 100, Limit: 100, Stop: 102, Target: 96, RiskReward: 2, ValidBars: 3, ExpiresAt: t0.Add(3 * time.Minute)}
+	return &Idea{ID: 8, Symbol: "BTC/USD", Side: "short", Source: "kraken", Strategy: StrategyTrail, Timeframe: "1m", Status: StatusPending, OpenedAt: t0, SignalBar: t0,
+		Entry: 100, Limit: 100, Stop: 102, InitialStop: 102, ValidBars: 3, ExpiresAt: t0.Add(3 * time.Minute)}
 }
 
 func limitEngine(idea *Idea) *Engine {
 	e := testEngine(false, idea)
-	e.cfg.Limit = &LimitRules{OffsetATR: 0.1, ValidBars: 3, FillBufferPct: 0.1}
+	e.cfg.Limit = &LimitRules{FillBufferPct: 0.1}
 	e.Update(market.Snapshot{Closed: []strategy.Bar{bar(0, 101, 102, 100, 101)}})
 	return e
 }
@@ -132,66 +132,25 @@ func TestFormingCandleFillsButDoesNotCountTowardExpiry(t *testing.T) {
 	}
 }
 
-func TestOrderCancelledIfTargetReachedFirst(t *testing.T) {
+func TestFillCandleCanStop(t *testing.T) {
 	e := limitEngine(pendingLong())
-	evs := e.Update(market.Snapshot{Closed: []strategy.Bar{bar(1, 101, 104.5, 100.5, 104)}})
-	if got := kinds(evs); !same(got, "close:missed") {
+	evs := e.Update(market.Snapshot{Closed: []strategy.Bar{bar(1, 101, 101, 97, 97.5)}})
+	if got := kinds(evs); !same(got, "fill:open", "close:closed") {
 		t.Fatalf("events = %v", got)
 	}
-}
-
-func TestFillCandleCanStopButCannotReachTarget(t *testing.T) {
-	t.Run("target in the fill candle is not credited", func(t *testing.T) {
-		e := limitEngine(pendingLong())
-		evs := e.Update(market.Snapshot{Closed: []strategy.Bar{bar(1, 101, 105, 99.5, 103)}})
-		if got := kinds(evs); !same(got, "fill:open") {
-			t.Fatalf("events = %v", got)
-		}
-		evs = e.Update(market.Snapshot{Closed: []strategy.Bar{bar(2, 103, 105, 102, 104)}})
-		if got := kinds(evs); !same(got, "close:closed") || evs[0].Idea.ExitKind != ExitTarget {
-			t.Fatalf("the next candle should reach the target: %v", got)
-		}
-	})
-	t.Run("stop in the fill candle counts", func(t *testing.T) {
-		e := limitEngine(pendingLong())
-		evs := e.Update(market.Snapshot{Closed: []strategy.Bar{bar(1, 101, 101, 97, 97.5)}})
-		if got := kinds(evs); !same(got, "fill:open", "close:closed") {
-			t.Fatalf("events = %v", got)
-		}
-		if r := evs[1].Idea.ResultR; math.Abs(r+1) > 1e-9 {
-			t.Errorf("R = %v, want -1", r)
-		}
-	})
-}
-
-func TestTargetMustBeTradedThrough(t *testing.T) {
-	e := limitEngine(pendingLong())
-	e.Update(market.Snapshot{Closed: []strategy.Bar{bar(1, 101, 102, 99.5, 101)}})
-	if evs := e.Update(market.Snapshot{Closed: []strategy.Bar{bar(2, 102, 104.05, 101, 103)}}); len(evs) != 0 {
-		t.Fatalf("touching the target is not a fill: %v", kinds(evs))
-	}
-	evs := e.Update(market.Snapshot{Closed: []strategy.Bar{bar(3, 103, 104.2, 102, 104)}})
-	if got := kinds(evs); !same(got, "close:closed") {
-		t.Fatalf("events = %v", got)
-	}
-}
-
-func TestGapFillUpdatesRiskReward(t *testing.T) {
-	e := limitEngine(pendingLong())
-	evs := e.Update(market.Snapshot{Closed: []strategy.Bar{bar(1, 99, 100, 98.5, 99.5)}})
-	if got := evs[0].Idea.RiskReward; math.Abs(got-5) > 1e-9 { // (104-99)/(99-98)
-		t.Errorf("R:R = %v, want 5", got)
+	if r := evs[1].Idea.ResultR; math.Abs(r+1) > 1e-9 {
+		t.Errorf("R = %v, want -1", r)
 	}
 }
 
 func TestPendingOrderSurvivesRestart(t *testing.T) {
-	// Offline while the order filled and hit its target: both get filled in.
+	// Offline while the order filled and was stopped out: both get filled in.
 	e := testEngine(false, pendingLong())
 	e.cfg.Limit = &LimitRules{FillBufferPct: 0.1}
 	evs := e.Update(market.Snapshot{Closed: []strategy.Bar{
-		bar(0, 101, 102, 100, 101), bar(1, 101, 102, 99.5, 101), bar(2, 102, 105, 101, 104),
+		bar(0, 101, 102, 100, 101), bar(1, 101, 102, 99.5, 101), bar(2, 101, 102, 97, 98),
 	}})
-	if got := kinds(evs); !same(got, "fill:open", "close:closed") || evs[1].Idea.ExitKind != ExitTarget {
+	if got := kinds(evs); !same(got, "fill:open", "close:closed") || evs[1].Idea.ExitKind != ExitStop {
 		t.Fatalf("events = %v", got)
 	}
 }
@@ -200,7 +159,7 @@ func TestPendingOrderSurvivesRestart(t *testing.T) {
 func TestLimitReplayOnRealCandles(t *testing.T) {
 	bars := loadSOXL(t)
 	e := testEngine(false, nil)
-	e.cfg.Limit = &LimitRules{OffsetATR: 0.1, ValidBars: 3, FillBufferPct: 0.02}
+	e.cfg.Limit = &LimitRules{FillBufferPct: 0.02}
 	e.Update(market.Snapshot{Closed: bars[:70]})
 	byTime := map[time.Time]strategy.Bar{}
 	for _, b := range bars {
@@ -216,7 +175,7 @@ func TestLimitReplayOnRealCandles(t *testing.T) {
 				if d.Status != StatusPending {
 					t.Fatalf("entries must start as limit orders: %+v", d)
 				}
-				if (d.Side == "long" && d.Limit >= bars[i].Close) || (d.Side == "short" && d.Limit <= bars[i].Close) {
+				if d.Limit >= bars[i].Close {
 					t.Fatalf("limit should be better than the signal close %v: %+v", bars[i].Close, d)
 				}
 			case ev.Type == EventFill:
@@ -239,50 +198,6 @@ func TestLimitReplayOnRealCandles(t *testing.T) {
 	t.Logf("replay: %d orders, %d filled, %d not filled", posted, filled, missed)
 }
 
-func TestSwingEnginePostsOrderAndNeverReverses(t *testing.T) {
-	p := strategy.DefaultBreakoutRetest()
-	p.PivotLeft, p.PivotRight = 2, 2
-	bars := make([]strategy.Bar, 40)
-	for i := range bars {
-		bars[i] = bar(i*60, 100, 100.5, 99.5, 100)
-		bars[i].Volume = 100
-	}
-	for i, h := range map[int]float64{25: 104, 26: 107, 27: 110, 28: 107, 29: 104} {
-		bars[i].High, bars[i].Close, bars[i].Open = h, h-1, h-2
-	}
-	for i := 30; i < 40; i++ {
-		bars[i].Open, bars[i].High, bars[i].Low, bars[i].Close = 105, 106, 104, 105
-	}
-	e := testEngine(false, nil)
-	e.cfg.Interval = time.Hour
-	e.cfg.Swing, e.cfg.Strategy, e.cfg.Timeframe = &p, StrategySwing, "1h"
-	e.cfg.Limit = &LimitRules{FillBufferPct: 0.02}
-	e.Update(market.Snapshot{Closed: bars})
-
-	next := func(m int, o, h, l, c, v float64) []Event {
-		b := bar(m*60, o, h, l, c)
-		b.Volume = v
-		return e.Update(market.Snapshot{Closed: []strategy.Bar{b}})
-	}
-	evs := next(40, 106, 114, 105.5, 113, 500)
-	if got := kinds(evs); !same(got, "open:pending") {
-		t.Fatalf("the breakout close should post an order: %v", got)
-	}
-	order := evs[0].Idea
-	if order.Strategy != StrategySwing || order.Timeframe != "1h" || order.Setup() != "Swing 1h" || order.Limit <= 110 {
-		t.Errorf("order = %+v", order)
-	}
-	if got := kinds(next(41, 113, 114, 111, 112, 100)); len(got) != 0 {
-		t.Fatalf("above the limit: %v", got)
-	}
-	if got := kinds(next(42, 112, 113, order.Limit-0.5, 112.5, 100)); !same(got, "fill:open") {
-		t.Fatalf("the retest should fill it: %v", got)
-	}
-	if e.position() != "long" {
-		t.Errorf("position = %s", e.position())
-	}
-}
-
 func TestOldJournalEntriesStillLoad(t *testing.T) {
 	// The format written before strategies and limit orders existed.
 	dir := t.TempDir()
@@ -299,13 +214,26 @@ func TestOldJournalEntriesStillLoad(t *testing.T) {
 	if i.StrategyName() != StrategyTrend || !i.WasFilled() || i.EntryBar() != i.SignalBar || ComputeStats(j.Ideas()).TotalR != 2 {
 		t.Errorf("%+v", i)
 	}
+	// Ideas of the removed strategies keep their names.
+	swing := strings.Replace(old, `"id":1,`, `"id":2,"strategy":"swing","timeframe":"4h",`, 1)
+	if err := os.WriteFile(logPath, []byte(old+swing), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if j, err = OpenJournal(dir, "test"); err != nil {
+		t.Fatal(err)
+	}
+	if ideas := j.Ideas(); len(ideas) != 2 || ideas[1].Setup() != "Swing 4h" {
+		t.Errorf("%+v", ideas)
+	}
 }
 
 func TestMonitorRunsEveryStrategyAndTimeframe(t *testing.T) {
 	j, _ := OpenJournal(t.TempDir(), "test")
 	cfg := &config.Config{}
 	cfg.Monitor = config.MonitorConfig{Source: "test", Symbols: []string{"BTC/USD", "ETH/USD"}}.WithDefaults()
-	cfg.Monitor.Swing.Enabled = true
+	cfg.Monitor.Trail.Enabled = true
+	cfg.Monitor.Trail.Timeframes = []string{"1h", "4h"}
+	cfg.Monitor.Trail.LineTimeframes = []string{"4h"}
 	feeds, err := market.New(cfg.Monitor)
 	if err != nil {
 		t.Fatal(err)
@@ -316,7 +244,7 @@ func TestMonitorRunsEveryStrategyAndTimeframe(t *testing.T) {
 	m.Run(ctx)
 	v := m.View()
 	if len(v.Symbols) != 6 {
-		t.Fatalf("want 2 trend + 4 swing charts, got %d", len(v.Symbols))
+		t.Fatalf("want 4 trail + 2 trendline charts, got %d", len(v.Symbols))
 	}
 	keys := map[string]bool{}
 	for _, s := range v.Symbols {
@@ -334,6 +262,8 @@ func TestChartLoadsAnyTimeframeWithoutAStrategy(t *testing.T) {
 	j, _ := OpenJournal(t.TempDir(), "test")
 	cfg := &config.Config{}
 	cfg.Monitor = config.MonitorConfig{Source: "test", Symbols: []string{"BTC/USD"}}.WithDefaults()
+	cfg.Monitor.Trail.Enabled = true
+	cfg.Monitor.Trail.Timeframes = []string{"1h"}
 	feeds, err := market.New(cfg.Monitor)
 	if err != nil {
 		t.Fatal(err)
@@ -362,13 +292,13 @@ func TestChartLoadsAnyTimeframeWithoutAStrategy(t *testing.T) {
 		}
 	}
 	// A timeframe a strategy already reads needs nothing extra.
-	m.Watch("BTC/USD", "1m")
+	m.Watch("BTC/USD", "1h")
 	if c := m.View().Chart; c != nil {
 		t.Errorf("should reuse the strategy's candles: %+v", c.Timeframe)
 	}
 	// Nothing the chart does may create a trade idea or touch a strategy.
 	for _, s := range m.View().Symbols {
-		if s.Timeframe != "1m" {
+		if s.Timeframe != "1h" {
 			t.Errorf("viewing a chart changed a strategy's timeframe: %s", s.Timeframe)
 		}
 	}
@@ -380,19 +310,19 @@ func TestChartLoadsAnyTimeframeWithoutAStrategy(t *testing.T) {
 	}
 }
 
-// swingScript feeds a breakout, then a retest, one candle per poll. Its first poll ends
+// script feeds a breakout, then a retest, one candle per poll. Its first poll ends
 // just before the breakout, because history never creates orders.
-type swingScript struct {
+type script struct {
 	mu   sync.Mutex
 	bars []strategy.Bar
 	step int
 }
 
-func (s *swingScript) Name() string             { return "Script" }
-func (s *swingScript) Simulated() bool          { return false }
-func (s *swingScript) Interval() time.Duration  { return time.Hour }
-func (s *swingScript) PollEvery() time.Duration { return 5 * time.Millisecond }
-func (s *swingScript) Fetch(context.Context, string) (market.Snapshot, error) {
+func (s *script) Name() string             { return "Script" }
+func (s *script) Simulated() bool          { return false }
+func (s *script) Interval() time.Duration  { return time.Hour }
+func (s *script) PollEvery() time.Duration { return 5 * time.Millisecond }
+func (s *script) Fetch(context.Context, string) (market.Snapshot, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.step < len(s.bars) {
@@ -411,40 +341,24 @@ func (idleFeed) Fetch(context.Context, string) (market.Snapshot, error) {
 	return market.Snapshot{}, nil
 }
 
-// A breakout travels the whole way: feed, swing engine, journal, CSV and screen data.
-func TestSwingOrderThroughTheWholeMonitor(t *testing.T) {
+// A breakout travels the whole way: feed, engine, journal, CSV and screen data.
+func TestTrailOrderThroughTheWholeMonitor(t *testing.T) {
 	bars := make([]strategy.Bar, 0, 60)
 	for i := range 40 {
-		b := bar(i*60, 100, 100.5, 99.5, 100)
-		b.Volume = 100
-		bars = append(bars, b)
+		bars = append(bars, bar(i*60, 100, 101, 99, 100))
 	}
-	// Resistance at 110, formed well before the breakout.
-	for i, h := range map[int]float64{22: 104, 23: 106, 24: 108, 25: 110, 26: 108, 27: 106, 28: 104, 29: 103, 30: 102} {
-		bars[i].High, bars[i].Close, bars[i].Open = h, h-1, h-2
-	}
-	for i := 31; i < 40; i++ {
-		bars[i].Open, bars[i].High, bars[i].Low, bars[i].Close = 105, 106, 104, 105
-	}
-	extra := func(m int, o, h, l, c, v float64) {
-		b := bar(m*60, o, h, l, c)
-		b.Volume = v
-		bars = append(bars, b)
-	}
-	extra(40, 106, 114, 105.5, 113, 500) // breakout on volume
-	extra(41, 113, 114, 111, 112, 100)   // above the limit
-	extra(42, 112, 113, 109.5, 112, 100) // retest fills it
-	extra(43, 112, 113, 111, 112, 100)
-	extra(44, 112, 130, 111, 129, 100) // target
+	bars = append(bars,
+		bar(40*60, 100, 108, 100, 107), // breakout
+		bar(41*60, 107, 107, 101, 106), // the pullback fills it
+		bar(42*60, 106, 106, 80, 85),   // stopped out
+	)
 
 	dir := t.TempDir()
 	j, _ := OpenJournal(dir, "kraken")
 	cfg := &config.Config{}
 	cfg.Monitor = config.MonitorConfig{Source: "kraken", Symbols: []string{"BTC/USD"}}.WithDefaults()
-	cfg.Monitor.Swing.Enabled = true
-	cfg.Monitor.Swing.Timeframes = []string{"1h"}
-	cfg.Monitor.Swing.MinVolumeRatio = 1.2
-	m := New(cfg, market.Set{Trend: idleFeed{}, Swing: map[string]market.Feed{"1h": &swingScript{bars: bars, step: 39}}}, j)
+	cfg.Monitor.Trail.Timeframes = []string{"1h"}
+	m := New(cfg, market.Set{Price: idleFeed{}, Trail: map[string]market.Feed{"1h": &script{bars: bars, step: 39}}}, j)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	done := make(chan struct{})
@@ -470,35 +384,12 @@ loop:
 		t.Fatalf("events = %v", seen)
 	}
 	ideas := m.View().Ideas
-	if len(ideas) != 1 || ideas[0].Setup() != "Swing 1h" || ideas[0].ExitKind != ExitTarget || ideas[0].ResultR <= 0 {
+	if len(ideas) != 1 || ideas[0].Setup() != "Trail 1h" || ideas[0].ExitKind != ExitStop {
 		t.Fatalf("ideas = %+v", ideas)
 	}
 	csv, err := os.ReadFile(filepath.Join(dir, "kraken.csv"))
-	if err != nil || !strings.Contains(string(csv), "swing") {
+	if err != nil || !strings.Contains(string(csv), "trail") {
 		t.Errorf("csv: %v %s", err, csv)
-	}
-}
-
-func TestScheduledTestOrdersCoverSwing(t *testing.T) {
-	bars := loadSOXL(t)
-	p := strategy.DefaultBreakoutRetest()
-	e := testEngine(true, nil)
-	e.cfg.Swing, e.cfg.Strategy, e.cfg.Timeframe = &p, StrategySwing, "1h"
-	e.cfg.Limit = &LimitRules{FillBufferPct: 0.02}
-	e.Update(market.Snapshot{Closed: bars})
-	ev, ok := e.Inject()
-	if !ok || ev.Idea.Status != StatusPending || !ev.Idea.Test {
-		t.Fatalf("%+v %v", ev, ok)
-	}
-	i := ev.Idea
-	if !((i.Side == "long" && i.Stop < i.Limit && i.Limit < i.Target) || (i.Side == "short" && i.Target < i.Limit && i.Limit < i.Stop)) {
-		t.Errorf("levels out of order: %+v", i)
-	}
-	live := testEngine(false, nil)
-	live.cfg.Swing = &p
-	live.Update(market.Snapshot{Closed: bars})
-	if _, ok := live.Inject(); ok {
-		t.Error("test orders must never appear on a live feed")
 	}
 }
 
@@ -507,7 +398,6 @@ func trailEngine(resume *Idea) *Engine {
 	e := testEngine(false, resume)
 	e.cfg.Trail, e.cfg.Strategy, e.cfg.Timeframe = &p, StrategyTrail, "1d"
 	e.cfg.Interval = 24 * time.Hour
-	e.cfg.CooldownBars = 0
 	e.cfg.Limit = &LimitRules{FillBufferPct: 0.02}
 	return e
 }
