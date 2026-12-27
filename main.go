@@ -284,7 +284,7 @@ func runMonitor(args []string) error {
 	var warnings []func() []string
 	if alerts != nil {
 		defer alerts.Close(20 * time.Second)
-		mon.SetAlert(func(ev monitor.Event) { alerts.Send(ui.AlertText(ev)) })
+		mon.SetAlert(func(ev monitor.Event) { alerts.Send(ui.AlertText(ev, journal.Ideas()...)) })
 		warnings = append(warnings, alerts.Warnings)
 	}
 	mon.SetWarnings(func() []string {

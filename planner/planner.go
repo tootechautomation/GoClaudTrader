@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"trendtraderv2025/m/v2/config"
+	"trendtraderv2025/m/v2/notify"
 	"trendtraderv2025/m/v2/strategy"
 )
 
@@ -206,39 +207,34 @@ func Rebalance(s *State, weight map[string]float64, cfg config.PlanConfig) (orde
 	return orders, stopped
 }
 
+// message is written for a phone: one fact to a line, the orders first.
 func message(s State, orders []Order, stopped bool, cfg config.PlanConfig) string {
-	// The first line is what a phone notification shows, so it carries the orders.
-	var short, long []string
+	var lines []string
+	if stopped {
+		lines = append(lines, fmt.Sprintf("🛑 LOSS LIMIT %.0f%%: no buys", cfg.MaxDrawdownPct))
+	}
+	switch len(orders) {
+	case 0:
+		lines = append(lines, "⚪ PLAN: no trades today")
+	case 1:
+		lines = append(lines, "🔵 PLAN: 1 order")
+	default:
+		lines = append(lines, fmt.Sprintf("🔵 PLAN: %d orders", len(orders)))
+	}
 	for _, o := range orders {
-		side := "SELL"
+		side, mark := "SELL", "🔴"
 		if o.Buy {
-			side = "BUY"
+			side, mark = "BUY", "🟢"
 		}
-		short = append(short, fmt.Sprintf("%s %s $%.0f", side, strings.TrimSuffix(o.Symbol, "/USD"), o.Amount))
-		long = append(long, fmt.Sprintf("%s %s $%.0f near %.6g (hold %.1f%% of the account)", side, o.Symbol, o.Amount, o.Price, o.Target*100))
+		lines = append(lines, fmt.Sprintf("%s %s %s $%.0f @ %s", mark, side, strings.TrimSuffix(o.Symbol, "/USD"), o.Amount, notify.ShortPrice(o.Price)))
 	}
-	var b strings.Builder
-	switch {
-	case stopped:
-		b.WriteString("🛑 LOSS LIMIT · ")
-	case len(orders) > 0:
-		b.WriteString("🔔 ")
-	}
-	if len(orders) == 0 {
-		b.WriteString("PLAN: no trades today\n")
-	} else {
-		fmt.Fprintf(&b, "PLAN: %s\n\n%s\n", strings.Join(short, ", "), strings.Join(long, "\n"))
-	}
-	fmt.Fprintf(&b, "Spot plan (paper), daily close %s UTC\n", s.LastDay)
 	invested := 0.0
 	if e := s.Equity(); e > 0 {
 		invested = (e - s.Cash) / e * 100
 	}
-	fmt.Fprintf(&b, "Paper account $%.0f: %.0f%% in coins, %.0f%% cash", s.Equity(), invested, 100-invested)
-	if stopped {
-		fmt.Fprintf(&b, "\nLOSS LIMIT: %.0f%% or more below the peak. No more buys. Stop and review.", cfg.MaxDrawdownPct)
-	}
-	return b.String()
+	lines = append(lines, fmt.Sprintf("💵 Paper $%.0f, %.0f%% in coins", s.Equity(), invested))
+	lines = append(lines, fmt.Sprintf("📖 Close of %s UTC", s.LastDay))
+	return strings.Join(lines, "\n")
 }
 
 // Run checks until ctx is cancelled.

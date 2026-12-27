@@ -83,9 +83,9 @@ func ScanTrailBreakout(bars []Bar, p TrailParams) TrailScan {
 	side, d, reason := "", 1.0, ""
 	switch {
 	case last.Close > high+buffer:
-		side, reason = "long", fmt.Sprintf("closed above the %d-candle high", p.LookbackBars)
+		side, reason = "long", fmt.Sprintf("broke the %d-candle high", p.LookbackBars)
 	case p.Shorts && last.Close < low-buffer:
-		side, d, reason = "short", -1.0, fmt.Sprintf("closed below the %d-candle low", p.LookbackBars)
+		side, d, reason = "short", -1.0, fmt.Sprintf("broke the %d-candle low", p.LookbackBars)
 	default:
 		return scan
 	}

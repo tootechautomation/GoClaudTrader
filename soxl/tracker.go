@@ -165,7 +165,11 @@ func (t *Tracker) check(ctx context.Context, act bool) time.Duration {
 }
 
 func orderText(e Entry) string {
-	return fmt.Sprintf("SOXL paper order: %s %.0f shares near %.2f, to hold %.0f%% of the account", strings.ToUpper(e.Action), e.Traded, e.Price, e.Target*100)
+	mark := "🔴"
+	if strings.EqualFold(e.Action, "buy") {
+		mark = "🟢"
+	}
+	return fmt.Sprintf("%s %s SOXL %.0f @ %.2f\n🎯 Hold %.0f%% of account\n📖 Paper order", mark, strings.ToUpper(e.Action), e.Traded, e.Price, e.Target*100)
 }
 
 // Lines describes the strategy for the dashboard.

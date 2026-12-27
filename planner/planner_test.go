@@ -44,7 +44,7 @@ func TestBuysUptrendOncePerDay(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if len(*sent) != 1 || !strings.Contains((*sent)[0], "BUY BTC/USD") || strings.Contains((*sent)[0], "ETH/USD") {
+	if len(*sent) != 1 || !strings.Contains((*sent)[0], "BUY BTC $") || strings.Contains((*sent)[0], "ETH/USD") {
 		t.Fatalf("sent %q", *sent)
 	}
 	s, _ := tr.Load()

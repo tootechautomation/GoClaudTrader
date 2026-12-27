@@ -51,6 +51,10 @@ target is hit, and on SOXL orders. Put the variables in a `.env` file next to `c
     export SMTP_PASS=...
     export ALERT_EMAIL_TO=you@gmail.com
 
+Each message is one fact to a line, with prices shortened (65k) and times in New York time. When a trade closes it also shows
+the win rate and total so far, and whether the last 10 trades did better or worse than the 10 before. With a win rate near one
+in three, 10 trades swing a lot by chance.
+
 Then run `go run . test-alert`. SMS and Signal aren't built in. Alerts are only sent while the app is running, and
 prices are checked about once a minute, so an alert can trail your own order's fill. Place your stop at the exchange.
 
