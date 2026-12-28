@@ -1,0 +1,52 @@
+[
+ {
+  "id": 1,
+  "coin": "ETH",
+  "kind": 7,
+  "side": -1,
+  "time": 1798379100,
+  "entry": 1577.34,
+  "stop": 1595.0493118634179,
+  "target": 1524.212064409746,
+  "score": -0.012866077463986353,
+  "checklist": 80,
+  "met": [
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798380900,
+  "closed": 1798380900,
+  "r": -1.1425094334248689
+ },
+ {
+  "id": 2,
+  "coin": "DOGE",
+  "kind": 7,
+  "side": -1,
+  "time": 1798379100,
+  "entry": 0.0482,
+  "stop": 0.04881266430996848,
+  "target": 0.04636200707009456,
+  "score": 0.026802426666919676,
+  "checklist": 60,
+  "met": [
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798382700,
+  "closed": 1798382700,
+  "r": -1.1258764363211684
+ }
+]
