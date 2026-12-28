@@ -48,5 +48,53 @@
   "seen": 1798382700,
   "closed": 1798382700,
   "r": -1.1258764363211684
+ },
+ {
+  "id": 3,
+  "coin": "ETH",
+  "kind": 1,
+  "side": -1,
+  "time": 1798443900,
+  "entry": 1522.98,
+  "stop": 1538.83,
+  "target": 1475.4300000000003,
+  "score": 0.1797221349346586,
+  "checklist": 70,
+  "met": [
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": true,
+  "seen": 1798446300,
+  "r": 0
+ },
+ {
+  "id": 4,
+  "coin": "BNB",
+  "kind": 1,
+  "side": -1,
+  "time": 1798443900,
+  "entry": 451.72,
+  "stop": 455.1,
+  "target": 441.58000000000004,
+  "score": 0.06579894369747352,
+  "checklist": 70,
+  "met": [
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798446300,
+  "r": 0
  }
 ]

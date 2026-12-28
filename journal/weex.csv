@@ -1,0 +1,6 @@
+id,symbol,side,status,opened_at,entry,stop_loss,take_profit,risk_reward,closed_at,exit,exit_type,result_r,result_pct,entry_reason,exit_reason,source,strategy,timeframe,limit,filled_at,initial_stop,cost_pct,size,notional,risk_pct,market
+1,BTC/USD,short,pending,2026-12-28T04:00:00Z,49180.1,49923.37142857143,,,,,,,,"trend down, limit at the 5 average",,weex,pullback,4h,49180.1,,49923.37142857143,0.000,0.033889,1666.67,0.375,wild
+2,SOL/USD,short,pending,2026-12-28T04:00:00Z,59.862,60.77914285714286,,,,,,,,"trend down, limit at the 5 average",,weex,pullback,4h,59.862,,60.77914285714286,0.000,27.8418,1666.67,0.375,wild
+3,DOGE/USD,short,pending,2026-12-28T04:00:00Z,0.048072,0.04887485714285714,,,,,,,,"trend down, limit at the 5 average",,weex,pullback,4h,0.048072,,0.04887485714285714,0.000,34670.2,1666.67,0.375,wild
+4,BNB/USD,short,pending,2026-12-28T04:00:00Z,464.354,470.1925714285714,,,,,,,,"trend down, limit at the 5 average",,weex,pullback,4h,464.354,,470.1925714285714,0.000,3.58922,1666.67,0.375,wild
+5,SOXL/USD,short,pending,2026-12-28T08:00:00Z,37.514,38.15542857142857,,,,,,,,"trend down, limit at the 5 average",,weex,pullback,4h,37.514,,38.15542857142857,0.000,44.4279,1666.67,0.375,wild
