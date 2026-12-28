@@ -196,6 +196,7 @@ func liveScreen(v monitor.View, st State, w, h int, now time.Time) []string {
 			top.lines = append(top.lines, l)
 		}
 	}
+	top.lines = append(top.lines, unrealizedLines(v, inner)...)
 	var briefs []string
 	for _, s := range v.Panel {
 		if s.Page == monitor.PageMain {
@@ -392,6 +393,23 @@ func accountLine(v monitor.View) []string {
 		lines = append(lines, cBad.Sprint(" ! STOPPED: the drawdown cut-off was reached. No new trades. See: go run . review"))
 	}
 	return lines
+}
+
+// unrealizedLines shows what closing every running position now would make of the
+// balance, before and after costs.
+func unrealizedLines(v monitor.View, w int) []string {
+	u := v.Unrealized()
+	if v.Account.Start <= 0 || u.Positions == 0 {
+		return nil
+	}
+	part := func(label string, pnl float64) string {
+		return cDim.Sprint(label+" ") + signColor(pnl).Sprintf("%+.2f$", pnl) + cDim.Sprint(" → capital ") + fmt.Sprintf("$%.2f", v.Account.Balance+pnl)
+	}
+	items := []string{part(cHead.Sprint("OPEN P&L"), u.Gross), part("after fees", u.Net)}
+	if u.Unpriced > 0 {
+		items = append(items, cWarn.Sprintf("%d not priced yet", u.Unpriced))
+	}
+	return flow(items, cDim.Sprint(" · "), w)
 }
 
 func statsLine(v monitor.View) string {

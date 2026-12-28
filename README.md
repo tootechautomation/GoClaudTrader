@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.12** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.13** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -450,6 +450,10 @@ keep running on their own timeframes, so it can't affect an open order.
 | `s` | signals: news and judge, warnings, market read |
 | `b` | books: fast, strength, SOXL, plan, paper scores |
 | `h` | history |
+
+Under the paper account, **OPEN P&L** (2026.12.28.13) shows what closing every filled position at the last price would
+make, and the capital that would leave: first before costs, then after entry and exit fees and slippage. Funding is not
+counted, and waiting limit orders are left out.
 
 The main page keeps a one-line summary of the other two. Scroll a long page with `j`/`k` or the arrows. Scheduled
 news releases and feed problems stay on the main page.

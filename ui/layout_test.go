@@ -74,6 +74,26 @@ func TestBottomEdgeNamesThePageKeys(t *testing.T) {
 	}
 }
 
+func TestOpenProfitAndCapitalShow(t *testing.T) {
+	color.NoColor = true
+	v := panelView()
+	v.Account.Start, v.Account.Balance = 10000, 9970
+	for _, s := range v.Symbols {
+		if s.Open != nil {
+			s.Open.Notional = 1000
+		}
+	}
+	u := v.Unrealized()
+	for _, w := range []int{44, 160} {
+		got := strings.Join(Frame(v, State{}, w, 40, now), "\n")
+		for _, want := range []string{"OPEN P&L", "after fees", fmt.Sprintf("$%.2f", 9970+u.Gross), fmt.Sprintf("$%.2f", 9970+u.Net)} {
+			if !strings.Contains(got, want) {
+				t.Errorf("width %d: missing %q in\n%s", w, want, got)
+			}
+		}
+	}
+}
+
 func TestPanelsAreSortedIntoPages(t *testing.T) {
 	color.NoColor = true
 	text := func(st State, w, h int) string { return strings.Join(Frame(panelView(), st, w, h, now), "\n") }

@@ -45,6 +45,7 @@ type View struct {
 	Panel      []Section // the side features' output, sorted into dashboard pages
 	CSVPath    string
 	Account    Capital
+	Fees       config.FeeConfig // what a trade costs on this source
 	OpenTrades int
 	Market     string  // "calm", "normal", "wild" or "" if unknown
 	RiskPct    float64 // for the next trade
@@ -840,6 +841,7 @@ func (m *Monitor) View() View {
 	}
 	v.Account, v.OpenTrades, v.Limits = m.capital(false), m.openTrades(), m.cfg.Account
 	v.Market = m.market()
+	v.Fees = m.cfg.SourceFees()
 	v.RiskPct = m.cfg.Account.RiskFor(v.Market)
 	v.Levels = make(map[string]strategy.DayLevels, len(m.levels))
 	for k, l := range m.levels {
