@@ -149,7 +149,7 @@ func setupLabel(i monitor.Idea) string {
 	switch i.StrategyName() {
 	case monitor.StrategySwing:
 		return cSwing.Sprint(i.Setup())
-	case monitor.StrategyTrail, monitor.StrategyLine:
+	case monitor.StrategyTrail, monitor.StrategyLine, monitor.StrategyPullback:
 		return cTrail.Sprint(i.Setup())
 	}
 	return cDim.Sprint(i.Setup())

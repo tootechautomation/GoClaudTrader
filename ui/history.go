@@ -81,7 +81,7 @@ func statsBlock(ideas []monitor.Idea) []string {
 // strategyStatLines gives one line per strategy, when there is more than one to compare.
 func strategyStatLines(ideas []monitor.Idea) []string {
 	var lines []string
-	for _, name := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail, monitor.StrategyLine} {
+	for _, name := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail, monitor.StrategyLine, monitor.StrategyPullback} {
 		if stats := monitor.ComputeStats(monitor.OfStrategy(ideas, name)); stats.Trades > 0 {
 			lines = append(lines, strategyStatLine(monitor.StrategyLabel(name), stats))
 		}

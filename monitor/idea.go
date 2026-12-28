@@ -33,6 +33,8 @@ const (
 	StrategySwing = "swing"
 	StrategyTrail = "trail"
 	StrategyLine  = "line" // the trendline breakout, managed like Trail
+	// StrategyPullback waits with a limit at a moving average, moved at every candle.
+	StrategyPullback = "pullback"
 )
 
 // Idea is one potential trade: what to do, where to get out, and how it turned out.
@@ -130,6 +132,8 @@ func StrategyLabel(strategy string) string {
 		return "Trail"
 	case StrategyLine:
 		return "Line"
+	case StrategyPullback:
+		return "Pullback"
 	}
 	return "Trend"
 }
@@ -239,6 +243,7 @@ const (
 	EventFill  EventType = "fill"  // limit order filled
 	EventStop  EventType = "stop"  // trailing stop moved: the user should move theirs
 	EventClose EventType = "close" // position exited, order not filled, or idea voided
+	EventMove  EventType = "move"  // a waiting limit order moved with its average; saved, not announced
 )
 
 // Event is a change to a trade idea.

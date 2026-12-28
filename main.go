@@ -175,6 +175,11 @@ func runMonitor(args []string) error {
 		return err
 	}
 	var warnings []func() []string
+	if alerts == nil {
+		warnings = append(warnings, func() []string {
+			return []string{"Telegram and email alerts are off: no settings found in .env (check with: go run . test-alert)"}
+		})
+	}
 	if alerts != nil {
 		defer alerts.Close(20 * time.Second)
 		mon.SetAlert(func(ev monitor.Event) { alerts.Send(ui.AlertText(ev, journal.Ideas()...)) })

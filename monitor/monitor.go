@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"sync"
 	"time"
 
@@ -144,6 +145,8 @@ const (
 // New wires a monitor up from config.
 func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 	mc := cfg.Monitor.WithDefaults()
+	coins := mc.Symbols // the breakout rules were tested on these
+	mc.Symbols = append(slices.Clone(mc.Symbols), mc.PerpSymbols...)
 	m := &Monitor{
 		cfg: mc, feed: feeds.Price, journal: journal,
 		errs:     map[string]string{},
@@ -187,7 +190,7 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 		if feed == nil {
 			continue
 		}
-		for _, sym := range mc.Symbols {
+		for _, sym := range coins {
 			p := trail
 			p.EntryHours = mc.Trail.EntryHoursUTC[tf]
 			add(StrategyTrail, sym, tf, feed, EngineConfig{Trail: &p})
@@ -198,13 +201,31 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 		if feed == nil {
 			continue
 		}
-		for _, sym := range mc.Symbols {
+		for _, sym := range coins {
 			p := trail
 			p.Trendline = true
 			add(StrategyLine, sym, tf, feed, EngineConfig{Trail: &p})
 		}
 	}
+	if pc := mc.Pullback; pc.Enabled {
+		if feed, err := feeds.Build(pc.Timeframe, time.Duration(mc.Trail.PollSeconds)*time.Second); err != nil {
+			m.journalErr = "pullback: " + err.Error()
+		} else {
+			for _, sym := range mc.Symbols {
+				p := PullbackParams(pc)
+				add(StrategyPullback, sym, pc.Timeframe, feed, EngineConfig{Trail: &p})
+			}
+		}
+	}
 	return m
+}
+
+// PullbackParams builds the pullback strategy's settings from config.
+func PullbackParams(c config.PullbackConfig) strategy.TrailParams {
+	p := strategy.DefaultTrail()
+	p.PullbackAverage, p.StopATR, p.TrendAverage = c.Average, c.StopATR, c.TrendAverage
+	p.TrailATR, p.Shorts = c.TrailATR, c.Shorts
+	return p
 }
 
 // capital works out the account from the journal and the files the sweep and review commands
@@ -571,6 +592,10 @@ func (m *Monitor) publish(ev Event) {
 		m.lastIdea = time.Now()
 	}
 	m.mu.Unlock()
+	if ev.Type == EventMove { // the chart shows the new level; no message every candle
+		m.notify()
+		return
+	}
 	if m.alert != nil {
 		m.alert(ev)
 	}

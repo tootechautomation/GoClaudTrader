@@ -52,6 +52,9 @@ type Engine struct {
 	breakHigh float64 // a close beyond these would open a trade; 0 = that side is off
 	breakLow  float64
 	waited    int // closed candles a pending order has waited
+	// joined is the candle already under way when an order was posted at start-up. What it
+	// did before then can't fill the order.
+	joined time.Time
 }
 
 // NewEngine creates an engine. If resume is non-nil, that idea is picked up again
@@ -79,6 +82,7 @@ func (e *Engine) Update(snap market.Snapshot) []Event {
 	if !e.warmed {
 		events = append(events, e.loadHistory(snap.Closed)...)
 		e.warmed = true
+		events = append(events, e.joinPullback()...)
 	} else {
 		for _, b := range snap.Closed {
 			if len(e.bars) > 0 && !b.Time.After(e.bars[len(e.bars)-1].Time) {
@@ -147,6 +151,13 @@ func (e *Engine) onClosedBar(b strategy.Bar) []Event {
 func (e *Engine) onTrailBar(b strategy.Bar, at time.Time, events []Event) []Event {
 	events = append(events, e.raiseTrail(b, at)...)
 	scan := e.scanTrail()
+	if e.cfg.Trail.PullbackAverage > 0 && e.open != nil && e.open.Status == StatusPending {
+		if ev, kept := e.moveOrder(scan, b, at); kept {
+			return append(events, ev)
+		} else {
+			events = append(events, ev)
+		}
+	}
 	if scan.Signal == nil || e.open != nil || !e.cfg.Trail.InEntryHours(at) {
 		return events
 	}
@@ -163,8 +174,55 @@ func (e *Engine) onTrailBar(b strategy.Bar, at time.Time, events []Event) []Even
 	} else {
 		e.postOrder(&idea, scan.Signal.Limit, at)
 	}
+	if e.cfg.Trail.PullbackAverage > 0 && idea.Status == StatusPending {
+		idea.ExpiresAt = at.Add(e.cfg.Interval) // when it is next worked out
+	}
 	e.open = &idea
 	return append(events, Event{Type: EventOpen, Idea: idea})
+}
+
+// moveOrder brings a waiting pullback order up to date. If the setup has gone or changed
+// sides, or the account no longer allows it, the order is cancelled and kept is false.
+func (e *Engine) moveOrder(scan strategy.TrailScan, b strategy.Bar, at time.Time) (ev Event, kept bool) {
+	s := scan.Signal
+	if s == nil || s.Side != e.open.Side {
+		return e.missOpen(at, "cancelled: the setup ended"), false
+	}
+	i := e.open
+	e.open = nil // so the order doesn't count against itself
+	blocked := e.blocked()
+	e.open = i
+	if blocked {
+		return e.missOpen(at, "cancelled: "+e.lastBlock), false
+	}
+	i.Entry, i.Limit, i.Stop, i.InitialStop = s.Limit, s.Limit, s.Stop, s.Stop
+	i.SignalBar, i.Reason, i.ExpiresAt = b.Time, s.Reason, at.Add(e.cfg.Interval)
+	e.size(i)
+	e.waited = 0
+	return Event{Type: EventMove, Idea: *i}, true
+}
+
+// joinPullback posts or updates the order at start-up, so it is on the chart at once rather
+// than after the next candle closes. Breakouts don't do this: an old one can't be acted on,
+// while a pullback order is still waiting at its level.
+func (e *Engine) joinPullback() []Event {
+	if e.cfg.Trail == nil || e.cfg.Trail.PullbackAverage <= 0 || e.forming == nil || len(e.bars) == 0 {
+		return nil
+	}
+	if e.open != nil && e.open.Status != StatusPending {
+		return nil
+	}
+	scan := e.scanTrail()
+	// Already at or through the level: it may have traded there while the app was off.
+	if s := scan.Signal; s != nil && (s.Side == "long" && e.forming.Close <= s.Limit || s.Side == "short" && e.forming.Close >= s.Limit) {
+		return nil
+	}
+	b := e.bars[len(e.bars)-1]
+	if b.Time.Add(e.cfg.Interval).Before(e.forming.Time) {
+		return nil // the history stops short of the present
+	}
+	e.joined = e.forming.Time
+	return e.onTrailBar(b, b.Time.Add(e.cfg.Interval), nil)
 }
 
 func (e *Engine) scanTrail() strategy.TrailScan {
@@ -289,6 +347,9 @@ func (e *Engine) postOrder(idea *Idea, limit float64, at time.Time) {
 		return
 	}
 	valid := e.cfg.Trail.ValidBars
+	if e.cfg.Trail.PullbackAverage > 0 {
+		valid = 2 // it is moved at the next close, before this can expire it
+	}
 	idea.Status = StatusPending
 	idea.Entry, idea.Limit, idea.ValidBars = limit, limit, valid
 	idea.ExpiresAt = at.Add(time.Duration(valid) * e.cfg.Interval)
@@ -308,6 +369,17 @@ func (e *Engine) missOpen(at time.Time, reason string) Event {
 func (e *Engine) followOrder(b strategy.Bar, at time.Time, closed bool) []Event {
 	if e.open == nil || !b.Time.After(e.open.SignalBar) {
 		return nil
+	}
+	// In the candle under way at start-up, only the price now counts, both to fill and to
+	// stop out; once it has closed there is no telling what traded after the order went in.
+	if b.Time.Equal(e.joined) {
+		if closed {
+			return nil
+		}
+		b.High, b.Low, b.Open = b.Close, b.Close, b.Close
+		if e.open.Status == StatusPending {
+			b.Open = e.open.Limit // a resting order fills at its limit, not better
+		}
 	}
 	var events []Event
 	if e.open.Status == StatusPending {

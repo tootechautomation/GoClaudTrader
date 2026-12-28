@@ -76,11 +76,59 @@ func (w *Weex) Fetch(ctx context.Context, symbol string) (Snapshot, error) {
 	if err != nil {
 		return Snapshot{}, err
 	}
+	if !incremental && w.interval == time.Hour {
+		if bars, err = w.older(ctx, symbol, bars, weexHourHistory); err != nil {
+			return Snapshot{}, err
+		}
+	}
 	snap, err := buildSnapshot(bars, w.interval, w.now(), incremental)
 	if err == nil {
 		w.cursor.advance(symbol, snap)
 	}
 	return snap, err
+}
+
+// The 50-day average on 1h candles needs 1200, more than one request returns.
+const weexHourHistory, weexPage = 1400, 100
+
+// older adds earlier candles, a page at a time, until there are want of them or no more.
+func (w *Weex) older(ctx context.Context, symbol string, bars []strategy.Bar, want int) ([]strategy.Bar, error) {
+	for len(bars) > 0 && len(bars) < want {
+		first := bars[0].Time
+		for _, b := range bars {
+			if b.Time.Before(first) {
+				first = b.Time
+			}
+		}
+		end := first.Add(-time.Millisecond)
+		q := url.Values{"symbol": {weexSymbol(symbol)}, "interval": {w.period}, "limit": {strconv.Itoa(weexPage)},
+			"startTime": {strconv.FormatInt(end.Add(-weexPage*w.interval).UnixMilli(), 10)}, "endTime": {strconv.FormatInt(end.UnixMilli(), 10)}}
+		resp, err := get(ctx, w.client, w.base+"/capi/v3/market/historyKlines?"+q.Encode())
+		if err != nil {
+			return nil, err
+		}
+		var raw json.RawMessage
+		err = json.NewDecoder(resp.Body).Decode(&raw)
+		drainClose(resp.Body)
+		if err != nil {
+			return nil, fmt.Errorf("bad response: %w", err)
+		}
+		page, err := parseWeexBody(raw)
+		if err != nil {
+			return nil, err
+		}
+		added := 0
+		for _, b := range page {
+			if b.Time.Before(first) {
+				bars = append(bars, b)
+				added++
+			}
+		}
+		if added == 0 {
+			break
+		}
+	}
+	return bars, nil
 }
 
 func parseWeexBody(raw json.RawMessage) ([]strategy.Bar, error) {

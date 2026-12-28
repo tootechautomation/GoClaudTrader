@@ -1,6 +1,6 @@
 {
   "monitor": {
-    "source": "kalshi",
+    "source": "weex",
     "symbols": [
       "BTC/USD",
       "ETH/USD",
@@ -9,6 +9,16 @@
       "BNB/USD",
       "ZEC/USD"
     ],
+    "perpSymbols": ["SOXL/USD"],
+    "pullback": {
+      "enabled": true,
+      "timeframe": "4h",
+      "average": 5,
+      "stopATR": 1,
+      "trailATR": 3,
+      "trendAverage": 50,
+      "shorts": true
+    },
     "journalDir": "journal",
     "alertBell": true,
     "testBarSeconds": 5,

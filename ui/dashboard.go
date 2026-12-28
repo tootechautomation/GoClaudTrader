@@ -85,7 +85,10 @@ func header(v monitor.View, w int, now time.Time) []string {
 	if tfs := strategyTimeframes(v, monitor.StrategyLine); tfs != "" {
 		info += " + " + cTrail.Sprint("trendline "+tfs)
 	}
-	info += cDim.Sprint(" · ideas only, no orders placed")
+	if tfs := strategyTimeframes(v, monitor.StrategyPullback); tfs != "" {
+		info += " + " + cTrail.Sprint("pullback "+tfs)
+	}
+	info += cDim.Sprint(" · paper only: no orders are sent to an exchange")
 	return []string{top, " " + badge + info}
 }
 
@@ -210,7 +213,7 @@ func accountLine(v monitor.View) []string {
 
 func statsLine(v monitor.View) string {
 	var parts []string
-	for _, name := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail, monitor.StrategyLine} {
+	for _, name := range []string{monitor.StrategyTrend, monitor.StrategySwing, monitor.StrategyTrail, monitor.StrategyLine, monitor.StrategyPullback} {
 		if st := monitor.ComputeStats(monitor.OfStrategy(v.Ideas, name)); st.Trades > 0 {
 			parts = append(parts, fmt.Sprintf("%s %d · %s wins · %s", monitor.StrategyLabel(name), st.Trades,
 				signColor(st.WinRate()-50).Sprintf("%.0f%%", st.WinRate()), fmtR(st.TotalR)))
@@ -227,7 +230,7 @@ func watchlist(v monitor.View, w int) []string {
 	seen := map[string]bool{}
 	lines := []string{cDim.Sprintf(" %-10s %13s %8s %7s  %-20s  %-7s %-8s %s", "SYMBOL", "LAST", "CHANGE", "ATR", "LAST 20 CANDLES", "50-DAY", "MARKET", "STATUS")}
 	for _, s := range v.Symbols {
-		if (s.Strategy == monitor.StrategyTrail || s.Strategy == "") && !seen[s.Symbol] {
+		if (s.Strategy == monitor.StrategyTrail || s.Strategy == monitor.StrategyPullback || s.Strategy == "") && !seen[s.Symbol] {
 			seen[s.Symbol] = true
 			lines = append(lines, watchRow(s))
 		}
@@ -316,7 +319,7 @@ func breakoutStatus(s monitor.SymbolView) string {
 func swingPanel(v monitor.View) []string {
 	total, warming, loaded := 0, 0, false
 	for _, s := range v.Symbols {
-		if s.Strategy != monitor.StrategyTrail && s.Strategy != monitor.StrategyLine {
+		if s.Strategy != monitor.StrategyTrail && s.Strategy != monitor.StrategyLine && s.Strategy != monitor.StrategyPullback {
 			continue
 		}
 		total++
@@ -358,7 +361,8 @@ func watchRow(s monitor.SymbolView) string {
 		}
 	}
 	trend := cDim.Sprint("—")
-	if s.HasEval {
+	// A pullback chart reads a shorter trend, which doesn't belong under "50-DAY".
+	if s.HasEval && s.Strategy != monitor.StrategyPullback {
 		switch s.Eval.Bias {
 		case "long":
 			trend = cGood.Sprint("▲ up")

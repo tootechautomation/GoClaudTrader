@@ -16,6 +16,10 @@ type TrailParams struct {
 	TrailATR          float64 // stop sits this far from the best close since entry
 	TrailLatest       bool    // measure the stop from the latest close instead of the best one: looser when volatility falls
 
+	PullbackAverage int     // if set, not a breakout: wait with a limit at this moving average, with the bigger trend
+	StopATR         float64 // pullback: stop this far beyond the limit
+	TrendAverage    int     // pullback: the bigger trend is price against this many candles four times as long
+
 	ExitLowBars   int     // if set, the stop follows the lowest low (short: highest high) of this many candles instead of TrailATR
 	EntryHours    [2]int  // new entries only on candles closing after [0]:00 and up to [1]:00 UTC; equal = any time
 	Trendline     bool    // break the falling line through the last two swing highs instead of the range; long only
@@ -64,6 +68,9 @@ type TrailScan struct {
 // candles before it. The filters exist to avoid false breaks: a close is needed rather than
 // a wick, in the direction of the longer trend, and not in a choppy market.
 func ScanTrailBreakout(bars []Bar, p TrailParams) TrailScan {
+	if p.PullbackAverage > 0 {
+		return scanPullback(bars, p)
+	}
 	var scan TrailScan
 	n := len(bars)
 	if n < p.WarmupBars() {

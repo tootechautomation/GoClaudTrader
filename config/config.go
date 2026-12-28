@@ -100,6 +100,9 @@ type MonitorConfig struct {
 	OKXBaseURL            string   `json:"okxBaseUrl"`
 	KalshiBaseURL         string   `json:"kalshiBaseUrl"`
 
+	PerpSymbols []string       `json:"perpSymbols"` // extra contracts, such as "SOXL/USD", for the pullback orders only
+	Pullback    PullbackConfig `json:"pullback"`
+
 	Limit LimitConfig `json:"limitOrders"`
 	Trail TrailConfig `json:"trailingSwing"`
 
@@ -199,6 +202,17 @@ type TrailConfig struct {
 	MinEfficiency  float64           `json:"minEfficiency"`       // skip choppy markets: 0 to 1, how straight the recent move was; 0 = off
 }
 
+// PullbackConfig controls the resting limit orders at a moving average.
+type PullbackConfig struct {
+	Enabled      bool    `json:"enabled"`
+	Timeframe    string  `json:"timeframe"`
+	Average      int     `json:"average"`      // the limit sits at the average of this many closes
+	StopATR      float64 `json:"stopATR"`      // first stop, this far beyond the limit
+	TrailATR     float64 `json:"trailATR"`     // then it trails this far behind the best close
+	TrendAverage int     `json:"trendAverage"` // trade with price's side of this average, on candles four times as long
+	Shorts       bool    `json:"shorts"`
+}
+
 // LimitConfig says when a limit order counts as filled.
 type LimitConfig struct {
 	FillBufferPct float64 `json:"fillBufferPct"` // price must trade this percent through a limit to count as filled
@@ -274,6 +288,21 @@ func (m MonitorConfig) WithDefaults() MonitorConfig {
 	}
 	if m.Trail.PollSeconds <= 0 {
 		m.Trail.PollSeconds = 60
+	}
+	if m.Pullback.Timeframe == "" {
+		m.Pullback.Timeframe = "4h"
+	}
+	if m.Pullback.Average <= 0 {
+		m.Pullback.Average = 5
+	}
+	if m.Pullback.StopATR <= 0 {
+		m.Pullback.StopATR = 1
+	}
+	if m.Pullback.TrailATR <= 0 {
+		m.Pullback.TrailATR = 3
+	}
+	if m.Pullback.TrendAverage <= 0 {
+		m.Pullback.TrendAverage = 50
 	}
 	if m.Limit.FillBufferPct <= 0 {
 		m.Limit.FillBufferPct = 0.02
