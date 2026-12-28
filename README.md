@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.11** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.12** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders

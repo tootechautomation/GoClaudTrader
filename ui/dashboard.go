@@ -281,11 +281,23 @@ func liveScreen(v monitor.View, st State, w, h int, now time.Time) []string {
 	if len(bottom.lines) > 0 {
 		boxes = append(boxes, bottom)
 	}
-	keys := "1-9 timeframe · n next symbol · z zoom · a auto · ? help · q quit"
-	if narrow {
-		keys = "n symbol · 1-9 tf · ? help · q quit"
-	}
+	keys := keyHints(w,
+		"m main · s signals · b books · h history · n next symbol · 1-9 timeframe · z zoom · a auto · ? help · q quit",
+		"m main · s signals · b books · h hist · n next · 1-9 tf · ? help · q quit",
+		"m main · s sig · b books · h hist · n sym",
+		"m/s/b pages · h hist · n sym · q quit")
 	return frame(title, clock, boxes, keys, w, h)
+}
+
+// keyHints picks the fullest line of key labels that fits the bottom edge, or else
+// the last one.
+func keyHints(w int, choices ...string) string {
+	for _, c := range choices {
+		if visibleLen(c) <= w-6 {
+			return c
+		}
+	}
+	return choices[len(choices)-1]
 }
 
 // sectionBoxes lays out one page's sections, merging neighbours that share a title.
@@ -329,7 +341,11 @@ func sectionScreen(v monitor.View, st State, page monitor.Page, w, h int, now ti
 			body = body[1:]
 		}
 	}
-	return frame(title, clock, append([]box{top}, body...), "j/k or arrows scroll · m main · q quit", w, h)
+	keys := keyHints(w,
+		"j/k or arrows scroll · m main · s signals · b books · h history · q quit",
+		"j/k scroll · m main · s sig · b books",
+		"j/k · m/s/b pages · h hist · q quit")
+	return frame(title, clock, append([]box{top}, body...), keys, w, h)
 }
 
 // maxSectionScroll is how far a page can scroll before its end is on screen.

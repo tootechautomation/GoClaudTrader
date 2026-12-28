@@ -57,6 +57,23 @@ func TestNarrowAccountLineIsWhole(t *testing.T) {
 	}
 }
 
+// The bottom edge names the page keys at any width, without cutting one off.
+func TestBottomEdgeNamesThePageKeys(t *testing.T) {
+	color.NoColor = true
+	for _, screen := range []Screen{ScreenLive, ScreenSignals, ScreenBooks} {
+		for _, w := range []int{44, 56, 90, 100, 160} {
+			lines := Frame(panelView(), State{Screen: screen}, w, 40, now)
+			last := lines[len(lines)-1]
+			short := strings.Contains(last, "m/s/b pages")
+			for _, want := range []string{"m main", "s sig", "b books"} {
+				if !short && !strings.Contains(last, want) {
+					t.Errorf("screen %d width %d: missing %q in %q", screen, w, want, last)
+				}
+			}
+		}
+	}
+}
+
 func TestPanelsAreSortedIntoPages(t *testing.T) {
 	color.NoColor = true
 	text := func(st State, w, h int) string { return strings.Join(Frame(panelView(), st, w, h, now), "\n") }
