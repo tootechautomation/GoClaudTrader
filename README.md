@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.7** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.8** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -59,6 +59,18 @@ about break-even. Many variations and filters were tried and none held up. SOXL 
 this as a live record to watch, not a source of profit.
 
 War headlines (missile, airstrike, invasion) now count as bad news for every symbol, and the BBC world feed is read for them.
+
+## Strength book (`strength`, paper, apart from the account)
+
+Buys the 4 coins that rose most over the last 14 days and sells short the 4 that rose least, out of 16. $10,000 across
+both sides (about $5,000 long and $5,000 short), no stops. The book is cut into seven slices and one is chosen afresh each
+day at midnight UTC, so each is held a week. It sends one Telegram message a day, when its holdings change, shows them on
+the dashboard, and `go run . strength` prints them. Set `strength.enabled` to false to turn it off.
+
+**What testing showed** (16 coins, fees and funding included, no leverage, average of all seven rebalance days): about
++16% a year in 2021-23 and +12% in 2024-26, with falls of 26% and 37%. Rebalancing on a single weekday gave anything from
+-3% to +38% a year depending on the day, which is why it is sliced. The 16 coins are ones that still trade today, which
+flatters the result. The paper book does not count funding.
 
 ## The judge (`judge`)
 

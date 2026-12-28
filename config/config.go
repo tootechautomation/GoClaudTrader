@@ -105,6 +105,7 @@ type MonitorConfig struct {
 	Fast        bool           `json:"fast"`        // paper trade big moves on 15m candles, apart from the account; needs watch
 	PerpSymbols []string       `json:"perpSymbols"` // extra contracts, such as "SOXL/USD", for the pullback orders only
 	Pullback    PullbackConfig `json:"pullback"`
+	Strength    StrengthConfig `json:"strength"` // paper book: long the strongest coins, short the weakest
 
 	Limit LimitConfig `json:"limitOrders"`
 	Trail TrailConfig `json:"trailingSwing"`
@@ -217,6 +218,15 @@ type PullbackConfig struct {
 	// RepriceMinutes is how often a waiting order is reworked between candle closes, using
 	// the price then; 0 = only at the close.
 	RepriceMinutes int `json:"repriceMinutes"`
+}
+
+// StrengthConfig controls the paper book that ranks coins against each other.
+type StrengthConfig struct {
+	Enabled      bool     `json:"enabled"`
+	Coins        []string `json:"coins"`
+	LookbackDays int      `json:"lookbackDays"`
+	Each         int      `json:"each"`    // held long, and the same number short
+	Dollars      float64  `json:"dollars"` // long and short together
 }
 
 // LimitConfig says when a limit order counts as filled.

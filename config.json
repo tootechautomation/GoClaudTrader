@@ -23,6 +23,13 @@
       "shorts": true,
       "repriceMinutes": 60
     },
+    "strength": {
+      "enabled": true,
+      "coins": ["BTC/USD", "ETH/USD", "SOL/USD", "DOGE/USD", "BNB/USD", "ZEC/USD", "ADA/USD", "ATOM/USD", "AVAX/USD", "BCH/USD", "DOT/USD", "LINK/USD", "LTC/USD", "UNI/USD", "XLM/USD", "XRP/USD"],
+      "lookbackDays": 14,
+      "each": 4,
+      "dollars": 10000
+    },
     "journalDir": "journal",
     "alertBell": true,
     "testBarSeconds": 5,
