@@ -102,6 +102,7 @@ type MonitorConfig struct {
 
 	Watch       bool           `json:"watch"`       // warn of sharp moves between candle closes, and record them
 	Judge       bool           `json:"judge"`       // size pullback orders by the market's condition, and record it
+	Fast        bool           `json:"fast"`        // paper trade big moves on 15m candles, apart from the account; needs watch
 	PerpSymbols []string       `json:"perpSymbols"` // extra contracts, such as "SOXL/USD", for the pullback orders only
 	Pullback    PullbackConfig `json:"pullback"`
 

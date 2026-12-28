@@ -67,6 +67,8 @@ type Watcher struct {
 	oi      func(symbol string) float64
 	candles map[string][]strategy.Bar // by symbol and frame
 	states  map[string]State
+
+	fast *book // the fast paper trades; nil = off
 }
 
 // Path is where the warnings are kept.
@@ -139,7 +141,7 @@ func (w *Watcher) poll(ctx context.Context, sym string) error {
 	ctx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	q := w.m15[sym]
-	if n := len(q); n == 0 || w.now().Sub(q[n-1].Time) >= 2*window {
+	if n := len(q); n == 0 || w.now().Sub(q[n-1].Time) >= 2*window+2*time.Second {
 		snap, err := w.fifth.Fetch(ctx, sym)
 		if err != nil {
 			return err
@@ -158,6 +160,7 @@ func (w *Watcher) poll(ctx context.Context, sym string) error {
 	}
 	price := all[len(all)-1].Close
 	w.settle(sym, q)
+	w.trade(sym, q, all)
 	for _, s := range Scan(all, q) {
 		w.record(sym, s, price, Levels(q, price))
 	}
@@ -298,7 +301,7 @@ func (w *Watcher) Lines() []string {
 		coin, _, _ := strings.Cut(e.Symbol, "/")
 		out = append(out, fmt.Sprintf("👀 %s %s %s: %s", e.At.UTC().Format("15:04"), coin, e.Kind, e.Text))
 	}
-	return append(out, w.readLines()...)
+	return append(append(out, w.fastLines()...), w.readLines()...)
 }
 
 // Report says how often price went the way each kind of warning pointed.

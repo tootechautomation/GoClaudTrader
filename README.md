@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.5** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.6** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -31,6 +31,28 @@ the six coins here in 2024-26, about the same in 2021-23, and mixed on ten other
 Most trades lose a little and a few run a long way. 2023 lost money. Shorts made money in 2022 and 2026 and lost in 2021,
 2023 and 2024; set `pullback.shorts` to false to drop them. The rule was the best of about 1,900 tried, so expect less than
 this. SOXL has too little contract history to test.
+
+## Fast book (`fast`, paper, apart from the account)
+
+Quicker trades on 15m candles after a big move (3 average hourly ranges from the day's high or low), long and short,
+on every symbol including SOXL. $1,000 each, its own journal (`journal/fast.json`) and score (`go run . fast`). It takes no
+account slots and doesn't touch the drawdown limit. Needs `watch`; set `fast` to false to turn it off.
+
+| Rule | Entry | Stop |
+|---|---|---|
+| reversal | first 15m close back over its 20 average after a big move the other way (the turn off a base) | past the extreme |
+| momentum | a new day's high or low on twice the usual volume | 1.5 hourly ranges |
+| dip | a limit at the 1h 5 average after a big move, joining it | 1 hourly range |
+
+Half comes off at 1R, the stop moves to the entry and the rest trails 3 15m ranges; two days at most. Entries and exits
+are sent to Telegram, marked FAST.
+
+**Testing says these lose.** On 16 coins, 2021-2026, after fees, the three averaged about -0.1R a trade (reversal -0.08 to
+-0.14, momentum -0.07 to -0.10, dip -0.09 to -0.12), at 5 to 10 trades a day each across six coins. Before fees they were
+about break-even. Many variations and filters were tried and none held up. SOXL has too little history to test. Treat
+this as a live record to watch, not a source of profit.
+
+War headlines (missile, airstrike, invasion) now count as bad news for every symbol, and the BBC world feed is read for them.
 
 ## The judge (`judge`)
 

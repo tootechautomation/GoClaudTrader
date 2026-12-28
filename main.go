@@ -42,6 +42,7 @@ Usage:
   go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
   go run . test-alert        Send a test message to Telegram and email
   go run . watch             What price did after each real-time warning
+  go run . fast              The fast paper trades and how each rule has done
   go run . paper             Paper trades and their results (paper took 3, or L3, marks one)
   go run . version           Show which version this is
   go run . data              Show recorded data and the space it uses
@@ -109,6 +110,8 @@ func main() {
 		err = runSweep(args)
 	case "watch":
 		err = watch.Report(os.Stdout, watch.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir))
+	case "fast":
+		err = watch.FastReport(os.Stdout, watch.FastPath(mustLoadConfig().Monitor.WithDefaults().JournalDir))
 	case "paper":
 		err = runPaper(args)
 	case "version":
@@ -221,6 +224,12 @@ func runMonitor(args []string) error {
 		}
 		if err := useReads(watcher, cfg.Monitor.WithDefaults(), desk); err != nil {
 			return err
+		}
+		if mc := cfg.Monitor.WithDefaults(); mc.Fast {
+			fee := mc.SourceFees()
+			if err := watcher.UseFast(mc.JournalDir, watch.FastCosts{MakerPct: fee.MakerPct, TakerPct: fee.TakerPct + fee.SlippagePct}); err != nil {
+				return err
+			}
 		}
 		watcher.Notify = func(text string) {
 			if alerts != nil {

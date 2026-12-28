@@ -40,6 +40,7 @@ type Sources struct {
 func DefaultSources(okx string) Sources {
 	return Sources{OKX: okx, Greed: "https://api.alternative.me/fng/?limit=1", Feeds: []string{
 		"https://cointelegraph.com/rss",
+		"https://feeds.bbci.co.uk/news/world/rss.xml",
 		"https://feeds.finance.yahoo.com/rss/2.0/headline?s=SOXL,NVDA,BTC-USD&region=US&lang=en-US",
 	}}
 }
@@ -302,11 +303,13 @@ func clean(s string) string {
 func words(list string) *regexp.Regexp { return regexp.MustCompile(`(?i)\b(` + list + `)\b`) }
 
 var (
-	adverse = words(`hack|hacked|hacks|exploit|exploited|breach|breached|stolen|lawsuit|sues|sued|ban|bans|banned|crackdown|bankrupt|bankruptcy|insolvent|outage|delist|delisting|tariff|tariffs|sanctions|export controls?|export curbs?|fraud|halts?|halted`)
+	adverse = words(`hack|hacked|hacks|exploit|exploited|breach|breached|stolen|lawsuit|sues|sued|ban|bans|banned|crackdown|bankrupt|bankruptcy|insolvent|outage|delist|delisting|tariff|tariffs|sanctions|export controls?|export curbs?|missiles?|airstrikes?|air strikes?|military strikes?|us (has )?(struck|strikes)|strikes? on|declares? war|invasion|invades?|fraud|halts?|halted`)
 	// Words that make a story about the whole crypto market, or about chips.
 	crypto = words(`crypto|cryptocurrency|stablecoin|exchange|bank|banks|federal reserve|fed`)
-	chips  = words(`semiconductor|semiconductors|chip|chips|chipmaker|chipmakers|nvidia|tsmc|soxl|broadcom|amd`)
-	named  = map[string]*regexp.Regexp{
+	// War moves every market.
+	war   = words(`missiles?|airstrikes?|air strikes?|military strikes?|us (has )?(struck|strikes)|strikes? on|declares? war|invasion|invades?`)
+	chips = words(`semiconductor|semiconductors|chip|chips|chipmaker|chipmakers|nvidia|tsmc|soxl|broadcom|amd`)
+	named = map[string]*regexp.Regexp{
 		"BTC": words(`bitcoin|btc`), "ETH": words(`ethereum|ether|eth`), "SOL": words(`solana`),
 		"DOGE": words(`dogecoin|doge`), "BNB": words(`binance|bnb`), "ZEC": words(`zcash|zec`),
 	}
@@ -314,6 +317,9 @@ var (
 
 // about says whether a headline bears on a coin, or on SOXL.
 func about(title, coin string) bool {
+	if war.MatchString(title) {
+		return true
+	}
 	if coin == "SOXL" {
 		return chips.MatchString(title)
 	}
