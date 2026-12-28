@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.8** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.10** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -10,14 +10,11 @@ It cannot place orders: there is no broker connection, account or API key.
 ## Pullback orders (paper)
 
 The bot places these itself. Each waits on the chart **before** price gets there, is moved to the new average at every 4h
-close and once an hour in between (no message for a move), and is cancelled if the trend flips. Once filled it manages its own stop. It runs on
+close (no message for a move), and is cancelled if the trend flips. Once filled it manages its own stop. It runs on
 `monitor.symbols` and `monitor.perpSymbols` (SOXL, from WEEX's round-the-clock contract). Nothing is sent to an exchange.
 
-**Hourly moves** (`pullback.repriceMinutes`, 60; 0 turns them off): between closes the price at the hour takes the place
-of the oldest close in the average, so the order follows a fast market. An order price has already passed the new level of
-stays put until the close, and nothing the candle traded before a move can fill it. In a simpler simulation (16 coins,
-2021-2026, $1,667 a trade, after fees and funding) this made $29,900 against $25,500 for moving only at the close: more on
-the six coins here in 2024-26, about the same in 2021-23, and mixed on ten other coins. A modest gain, not a proven one.
+**Hourly moves are off** (`pullback.repriceMinutes`, 0). Set to 60, a waiting order is also reworked each hour from the
+price then. A simpler simulation had favoured that; the whole-bot test below did not, so it was switched off (2026.12.28.10).
 
 **Wider stops** (2026.12.28.7): the first stop is now 2 four-hour ranges past the limit and trails 6, where it was 1 and 3.
 A "range" is the coin's average 4h swing (ATR), so 2 is about 3% on Bitcoin, not 2%. With the bot's sizing on $10,000
@@ -72,21 +69,45 @@ the dashboard, and `go run . strength` prints them. Set `strength.enabled` to fa
 -3% to +38% a year depending on the day, which is why it is sliced. The 16 coins are ones that still trade today, which
 flatters the result. The paper book does not count funding.
 
+## The whole-bot test (`go run . bench`)
+
+One fixed test of the pullback bot, run before and after a change. It replays the engine and judge the monitor runs,
+15 minutes at a time, on 16 coins from 2021 to 26 December 2026, with the account's sizing and limit on open trades, and
+compares the result with `bench/baseline.json`. A change to the main strategy passes only if it makes no less in either
+set of coins in either period, with no worst fall more than a tenth bigger. `-save` keeps a new result to beat;
+`-no-judge`, `-stop`, `-trail` and `-reprice` try a setting without editing `config.json`. The first run downloads about
+500 MB of public Binance history into `data/bench`.
+
+It leaves out headlines, SOXL (too little history) and the drawdown cut-off, and uses Binance prices where the bot reads
+WEEX and OKX. It reuses the same history every time, so a long run of small "improvements" on it can be luck.
+
+**First findings (2026.12.28.10), profit on $10,000 per set of coins:**
+
+| Setup | Bot coins 2021-23 / 2024-26 | Other coins 2021-23 / 2024-26 |
+|---|---|---|
+| Before (stop 2, trail 6, hourly moves, judge sizing) | $9,700 / $26,000 | $5,000 / $4,300 |
+| **Now**: without hourly moves and judge sizing | $15,300 / $26,500 | $6,400 / $13,300 |
+| Old stops (1 and 3), as shipped otherwise | $4,100 / $11,400 | -$3,900 / -$100 |
+
+So the wider stops hold up, while the hourly moves (which a simpler simulation had favoured) and the judge's sizing do
+not add profit here.
+
 ## The judge (`judge`)
 
-Every pullback order is weighed before it is placed, and again while it waits. The verdict is on the screen, in the alert
-and saved with the trade in the journal.
+Every pullback order is weighed before it is placed. The verdict is on the screen, in the alert and saved with the trade in
+the journal. **It no longer changes the size** (`judgeSizes` false, 2026.12.28.10): with the wider stops, the whole-bot test
+made more without the judge's sizing. The warnings are recorded to learn from. Set `judgeSizes` to true to size by them.
 
-**These change the size.** Each is a warning when it is in the worst fifth seen on 2021-23 trades: the coin's 30-day move
+**Warnings.** With `judgeSizes` on, these change the size. Each is a warning when it is in the worst fifth seen on 2021-23 trades: the coin's 30-day move
 and distance from its 50-day average; Bitcoin's week and distance from its average; how wide and how unusual the swings
 are; volume against usual; buying or selling pressure over 4h and 24h; how far the crowd leans; funding; fear & greed.
 No warnings, with all 12 known: **1.5x** the usual size (never past the leverage limit). Four or more: **0.5x**.
 
-**One untested rule:** an adverse headline (hack, ban, lawsuit and the like) from the last 6 hours halves a buy.
+**One untested rule**, also only with `judgeSizes` on: an adverse headline (hack, ban, lawsuit and the like) from the last 6 hours halves a buy.
 
 **Recorded only,** to learn from later: moves over 4h, 24h and 7d, wicks, open interest, headlines.
 
-**What testing showed** (2024 to December 2026, not used to choose the limits, $10,000, six coins):
+**What testing showed with the old stops** (2024 to December 2026, not used to choose the limits, $10,000, six coins):
 
 | | Profit | Largest fall |
 |---|---|---|

@@ -377,7 +377,7 @@ func (d *Desk) OI4h(symbol string) float64 {
 func (d *Desk) Lines() []string {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	line := "Judge: sizing each waiting order by the market's condition"
+	line := "Judge: noting warnings on each waiting order"
 	if r, ok := d.readings["BTC"]; ok && !math.IsNaN(r.Greed) {
 		line += fmt.Sprintf(" · fear & greed %.0f", r.Greed)
 	}

@@ -131,6 +131,12 @@ func Judge(side string, bars, btc []strategy.Bar, r Readings, news []Headline) V
 	return v
 }
 
+// RecordOnly keeps the warnings but leaves the order at its usual size.
+func (v Verdict) RecordOnly() Verdict {
+	v.Size = 1
+	return v
+}
+
 // Summary is the judgement in a line.
 func (v Verdict) Summary() string {
 	s := fmt.Sprintf("%.3gx size, %d of %d warnings", v.Size, len(v.Warnings), v.Known)

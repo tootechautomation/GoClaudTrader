@@ -101,7 +101,8 @@ type MonitorConfig struct {
 	KalshiBaseURL         string   `json:"kalshiBaseUrl"`
 
 	Watch       bool           `json:"watch"`       // warn of sharp moves between candle closes, and record them
-	Judge       bool           `json:"judge"`       // size pullback orders by the market's condition, and record it
+	Judge       bool           `json:"judge"`       // weigh pullback orders against the market's condition, and record it
+	JudgeSizes  bool           `json:"judgeSizes"`  // let the verdict change the order's size; off since testing showed it cost money
 	Fast        bool           `json:"fast"`        // paper trade big moves on 15m candles, apart from the account; needs watch
 	PerpSymbols []string       `json:"perpSymbols"` // extra contracts, such as "SOXL/USD", for the pullback orders only
 	Pullback    PullbackConfig `json:"pullback"`

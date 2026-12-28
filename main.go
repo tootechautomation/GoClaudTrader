@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"trendtraderv2025/m/v2/backtest"
+	"trendtraderv2025/m/v2/bench"
 	"trendtraderv2025/m/v2/config"
 	"trendtraderv2025/m/v2/edge"
 	"trendtraderv2025/m/v2/history"
@@ -45,6 +46,7 @@ Usage:
   go run . watch             What price did after each real-time warning
   go run . fast              The fast paper trades and how each rule has done
   go run . strength          The strongest-against-weakest paper book
+  go run . bench             The fixed test of the whole pullback bot, against the saved result
   go run . paper             Paper trades and their results (paper took 3, or L3, marks one)
   go run . version           Show which version this is
   go run . data              Show recorded data and the space it uses
@@ -116,6 +118,8 @@ func main() {
 		err = watch.FastReport(os.Stdout, watch.FastPath(mustLoadConfig().Monitor.WithDefaults().JournalDir))
 	case "strength":
 		err = strength.Report(os.Stdout, strength.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir))
+	case "bench":
+		err = bench.Command(context.Background(), os.Stdout, mustLoadConfig().Monitor.WithDefaults(), ui.Version, args)
 	case "paper":
 		err = runPaper(args)
 	case "version":

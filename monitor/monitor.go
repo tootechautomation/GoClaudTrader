@@ -148,6 +148,9 @@ func (m *Monitor) judgeFor(symbol string) func(string, []strategy.Bar) *judge.Ve
 			btc = bars
 		}
 		v := m.judge(symbol, side, bars, btc)
+		if !m.cfg.JudgeSizes {
+			v = v.RecordOnly()
+		}
 		return &v
 	}
 }

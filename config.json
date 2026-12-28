@@ -11,6 +11,7 @@
     ],
     "perpSymbols": ["SOXL/USD"],
     "judge": true,
+    "judgeSizes": false,
     "watch": true,
     "fast": true,
     "pullback": {
@@ -21,7 +22,7 @@
       "trailATR": 6,
       "trendAverage": 50,
       "shorts": true,
-      "repriceMinutes": 60
+      "repriceMinutes": 0
     },
     "strength": {
       "enabled": true,
