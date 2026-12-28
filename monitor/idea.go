@@ -5,6 +5,7 @@ package monitor
 import (
 	"math"
 	"time"
+	"trendtraderv2025/m/v2/judge"
 
 	"trendtraderv2025/m/v2/config"
 )
@@ -70,6 +71,9 @@ type Idea struct {
 	Peak        float64   `json:"peak,omitempty"`    // highest close since the fill
 	TrailBar    time.Time `json:"trailBar,omitzero"` // last candle applied to the stop
 	StopMovedAt time.Time `json:"stopMovedAt,omitzero"`
+
+	// Judgement is what the market looked like when the order was last sized.
+	Judgement *judge.Verdict `json:"judgement,omitempty"`
 
 	ClosedAt   time.Time `json:"closedAt,omitzero"`
 	Exit       float64   `json:"exit,omitempty"`

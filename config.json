@@ -10,6 +10,7 @@
       "ZEC/USD"
     ],
     "perpSymbols": ["SOXL/USD"],
+    "judge": true,
     "pullback": {
       "enabled": true,
       "timeframe": "4h",

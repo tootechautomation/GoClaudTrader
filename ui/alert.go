@@ -65,6 +65,18 @@ func AlertText(ev monitor.Event, history ...monitor.Idea) string {
 		}
 	}
 
+	judged := func() {
+		if v := i.Judgement; v != nil {
+			add("🧠 %.3gx size, %d warnings", v.Size, len(v.Warnings))
+			for _, w := range v.Warnings[:min(len(v.Warnings), 3)] {
+				add("⚠️ %s", clip(w, alertWidth))
+			}
+			if len(v.News) > 0 {
+				add("📰 %s", clip(v.News[0], 2*alertWidth))
+			}
+		}
+	}
+
 	at := i.OpenedAt
 	switch {
 	case ev.Type == monitor.EventStop:
@@ -92,6 +104,7 @@ func AlertText(ev monitor.Event, history ...monitor.Idea) string {
 			add("⏰ gtc %s", i.ExpiresAt.In(eastern).Format("1/2 15:04 MST"))
 		}
 		why(i.Reason)
+		judged()
 	case i.Status == monitor.StatusVoid:
 		at = i.ClosedAt
 		head("⚪ VOID %s idea", coin)

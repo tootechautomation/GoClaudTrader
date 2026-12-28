@@ -17,6 +17,7 @@ import (
 	"trendtraderv2025/m/v2/config"
 	"trendtraderv2025/m/v2/edge"
 	"trendtraderv2025/m/v2/history"
+	"trendtraderv2025/m/v2/judge"
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/monitor"
 	"trendtraderv2025/m/v2/news"
@@ -195,6 +196,20 @@ func runMonitor(args []string) error {
 
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
+	var desk *judge.Desk
+	if cfg.Monitor.Judge && cfg.Monitor.Source != "test" {
+		desk = judge.NewDesk(judge.DefaultSources(cfg.Monitor.WithDefaults().OKXBaseURL))
+		desk.Notify = func(text string) {
+			if alerts != nil {
+				alerts.Send(text)
+			}
+		}
+		first, done := context.WithTimeout(ctx, 45*time.Second) // so the first orders are judged too
+		desk.Refresh(first)
+		done()
+		mon.SetJudge(desk.Judge)
+		go desk.Run(ctx)
+	}
 	if cfg.Monitor.Recorder.Enabled && cfg.Monitor.Source != "test" {
 		rec, err := history.NewRecorder(cfg.Monitor, feeds)
 		if err != nil {
@@ -204,6 +219,9 @@ func runMonitor(args []string) error {
 		go rec.Run(ctx)
 	}
 	var panels []func() []string
+	if desk != nil {
+		panels = append(panels, desk.Lines)
+	}
 	if cfg.SOXL.Enabled {
 		t, err := soxl.Open(cfg.SOXL.WithDefaults(), cfg.Monitor.JournalDir, cfg.Monitor.WeexBaseURL)
 		if err != nil {

@@ -213,6 +213,9 @@ func EventCard(ev monitor.Event) string {
 		} else {
 			fmt.Fprintf(&sb, "    Why    %s\n", i.Reason)
 		}
+		if v := i.Judgement; v != nil {
+			fmt.Fprintf(&sb, "    Judge  %s\n", v.Summary())
+		}
 		return sb.String()
 	}
 	if i.Status == monitor.StatusVoid {

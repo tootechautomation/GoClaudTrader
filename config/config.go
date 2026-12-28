@@ -100,6 +100,7 @@ type MonitorConfig struct {
 	OKXBaseURL            string   `json:"okxBaseUrl"`
 	KalshiBaseURL         string   `json:"kalshiBaseUrl"`
 
+	Judge       bool           `json:"judge"`       // size pullback orders by the market's condition, and record it
 	PerpSymbols []string       `json:"perpSymbols"` // extra contracts, such as "SOXL/USD", for the pullback orders only
 	Pullback    PullbackConfig `json:"pullback"`
 

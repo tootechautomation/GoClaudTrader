@@ -408,10 +408,19 @@ func symbolStatus(s monitor.SymbolView) string {
 	return cDim.Sprint("watching")
 }
 
+// judgeLine is the judge's reasons for an order's size, if it had any to give.
+func judgeLine(i monitor.Idea) []string {
+	if i.Judgement == nil {
+		return nil
+	}
+	return []string{"      " + cDim.Sprint("judge: "+i.Judgement.Summary())}
+}
+
 // openIdeas lists limit orders waiting to fill and positions that are running. Everything
 // needed to place the same order is on the first line of each.
 func openIdeas(v monitor.View, w int, now time.Time) []string {
 	var pending, running []string
+	waiting, held := 0, 0
 	stopWord, targetWord := "Stop ", "Target "
 	if w < 95 { // short labels keep R:R on screen in a narrow window
 		stopWord, targetWord = "SL ", "TP "
@@ -422,6 +431,7 @@ func openIdeas(v monitor.View, w int, now time.Time) []string {
 		}
 		i := *s.Open
 		if i.Status == monitor.StatusPending {
+			waiting++
 			badge := ""
 			if now.Sub(i.OpenedAt) < newBadgeFor {
 				badge = " " + cNew.Sprint(" NEW ")
@@ -436,6 +446,7 @@ func openIdeas(v monitor.View, w int, now time.Time) []string {
 			}
 			pending = append(pending, fmt.Sprintf("      now %s (%+.2f%% from limit) · good for %s · %s · %s",
 				Price(s.Last), away, humanAge(i.ExpiresAt.Sub(now)), setupLabel(i), cDim.Sprint(i.Reason)))
+			pending = append(pending, judgeLine(i)...)
 			continue
 		}
 		badge := ""
@@ -460,14 +471,16 @@ func openIdeas(v monitor.View, w int, now time.Time) []string {
 		running = append(running, fmt.Sprintf("      %s%s  now %s  %s %s  %s  %s  %s",
 			moved, progressBar(i, s.Last, 24), Price(s.Last), fmtR(i.RAt(s.Last)), fmtPct(i.PctAt(s.Last)),
 			setupLabel(i), cDim.Sprint(humanAge(now.Sub(began))), cDim.Sprint(i.Reason)))
+		running = append(running, judgeLine(i)...)
+		held++
 	}
 	var lines []string
 	if len(pending) > 0 {
-		lines = append(lines, rule(w, fmt.Sprintf(" LIMIT ORDERS WAITING (%d)", len(pending)/2)))
+		lines = append(lines, rule(w, fmt.Sprintf(" LIMIT ORDERS WAITING (%d)", waiting)))
 		lines = append(lines, pending...)
 	}
 	if len(running) > 0 {
-		lines = append(lines, rule(w, fmt.Sprintf(" OPEN POSITIONS (%d)", len(running)/2)))
+		lines = append(lines, rule(w, fmt.Sprintf(" OPEN POSITIONS (%d)", held)))
 		lines = append(lines, running...)
 	}
 	if len(lines) == 0 {

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"trendtraderv2025/m/v2/config"
+	"trendtraderv2025/m/v2/judge"
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/strategy"
 )
@@ -102,6 +103,7 @@ type Monitor struct {
 	extraWarnings func() []string
 	alert         func(Event)
 	panel         func() []string
+	judge         func(symbol, side string, bars, btc []strategy.Bar) judge.Verdict
 	guides        func(string) []strategy.Guide
 	levels        map[string]strategy.DayLevels
 	readings      map[string]map[string]strategy.Reading // by symbol, then timeframe
@@ -123,6 +125,43 @@ func (m *Monitor) fetchBackground(ctx context.Context, feed market.Feed, symbol 
 
 // SetGuides supplies longer-term trendlines for the chart. Call it before Run.
 func (m *Monitor) SetGuides(f func(symbol string) []strategy.Guide) { m.guides = f }
+
+// SetJudge supplies the judge of pullback orders. Call it before Run.
+func (m *Monitor) SetJudge(f func(symbol, side string, bars, btc []strategy.Bar) judge.Verdict) {
+	m.judge = f
+}
+
+// judgeFor is the judge as one symbol's engine sees it. Engines call it while the monitor
+// is locked.
+func (m *Monitor) judgeFor(symbol string) func(string, []strategy.Bar) *judge.Verdict {
+	return func(side string, bars []strategy.Bar) *judge.Verdict {
+		if m.judge == nil {
+			return nil
+		}
+		var btc []strategy.Bar
+		for _, st := range m.streams {
+			if st.strategy == StrategyPullback && st.symbol == marketSymbol {
+				btc = st.engine.bars
+			}
+		}
+		if symbol == marketSymbol {
+			btc = bars
+		}
+		v := m.judge(symbol, side, bars, btc)
+		return &v
+	}
+}
+
+// room is the money the leverage limit leaves beside every order and position but own's.
+func (m *Monitor) room(own string) float64 {
+	left := m.capital(true).Sizing() * m.cfg.Account.MaxLeverage
+	for _, st := range m.streams {
+		if i := st.engine.open; i != nil && st.key != own {
+			left -= i.Notional
+		}
+	}
+	return left
+}
 
 // SetPanel adds lines to the live screen. Call it before Run.
 func (m *Monitor) SetPanel(f func() []string) { m.panel = f }
@@ -182,6 +221,9 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 		key := streamKey(strat, sym, tf)
 		ec.Symbol, ec.Source, ec.Test, ec.Interval = sym, mc.Source, feed.Simulated(), feed.Interval()
 		ec.Strategy, ec.Timeframe, ec.NextID = strat, tf, journal.NextID
+		if strat == StrategyPullback { // the only rule the judge was tested on
+			ec.Judge, ec.Room = m.judgeFor(sym), func() float64 { return m.room(key) }
+		}
 		m.streams = append(m.streams, &stream{key: key, symbol: sym, strategy: strat, timeframe: tf, feed: feed, engine: NewEngine(ec, resume[key])})
 	}
 	trail := TrailParamsFromConfig(mc.Trail)

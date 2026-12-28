@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"trendtraderv2025/m/v2/config"
+	"trendtraderv2025/m/v2/judge"
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/strategy"
 )
@@ -29,6 +30,8 @@ type EngineConfig struct {
 	Live      func() (config.AccountConfig, string) // current account settings and market state, in place of Account; may be nil
 	Blocked   func() string                         // why no trade may be opened now, or ""; nil means never
 	NextID    func() int
+	Judge     func(side string, bars []strategy.Bar) *judge.Verdict // sizes an order by the market's condition; may be nil
+	Room      func() float64                                        // dollars not already in other orders and positions
 	Now       func() time.Time
 }
 
@@ -97,6 +100,7 @@ func (e *Engine) Update(snap market.Snapshot) []Event {
 	if f := snap.Forming; f != nil {
 		events = append(events, e.followOrder(*f, e.cfg.Now(), false)...)
 	}
+	events = append(events, e.rejudge()...)
 	return events
 }
 
@@ -294,6 +298,34 @@ func (e *Engine) size(i *Idea) {
 		a, i.Market = e.cfg.Live()
 	}
 	i.setSize(a)
+	if e.cfg.Judge == nil {
+		return
+	}
+	v := e.cfg.Judge(i.Side, e.bars)
+	if v == nil {
+		return
+	}
+	i.Judgement = v
+	by := v.Size
+	// A bigger order never takes the account past its leverage limit.
+	if by > 1 && e.cfg.Room != nil && i.Notional > 0 {
+		by = max(1, min(by, e.cfg.Room()/i.Notional))
+	}
+	i.Size, i.Notional, i.RiskPct = i.Size*by, i.Notional*by, i.RiskPct*by
+}
+
+// rejudge resizes a waiting order when the judgement changes between candles.
+func (e *Engine) rejudge() []Event {
+	i := e.open
+	if e.cfg.Judge == nil || i == nil || i.Status != StatusPending {
+		return nil
+	}
+	v := e.cfg.Judge(i.Side, e.bars)
+	if v == nil || i.Judgement != nil && v.Size == i.Judgement.Size {
+		return nil
+	}
+	e.size(i)
+	return []Event{{Type: EventMove, Idea: *i}}
 }
 
 // takeCosts removes fees from the result of the trade that just closed.

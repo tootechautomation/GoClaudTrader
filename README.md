@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.1** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.2** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -25,6 +25,32 @@ close (no message for a move), and is cancelled if the trend flips. Once filled 
 Most trades lose a little and a few run a long way. 2023 lost money. Shorts made money in 2022 and 2026 and lost in 2021,
 2023 and 2024; set `pullback.shorts` to false to drop them. The rule was the best of about 1,900 tried, so expect less than
 this. SOXL has too little contract history to test.
+
+## The judge (`judge`)
+
+Every pullback order is weighed before it is placed, and again while it waits. The verdict is on the screen, in the alert
+and saved with the trade in the journal.
+
+**These change the size.** Each is a warning when it is in the worst fifth seen on 2021-23 trades: the coin's 30-day move
+and distance from its 50-day average; Bitcoin's week and distance from its average; how wide and how unusual the swings
+are; volume against usual; buying or selling pressure over 4h and 24h; how far the crowd leans; funding; fear & greed.
+No warnings, with all 12 known: **1.5x** the usual size (never past the leverage limit). Four or more: **0.5x**.
+
+**One untested rule:** an adverse headline (hack, ban, lawsuit and the like) from the last 6 hours halves a buy.
+
+**Recorded only,** to learn from later: moves over 4h, 24h and 7d, wicks, open interest, headlines.
+
+**What testing showed** (2024 to December 2026, not used to choose the limits, $10,000, six coins):
+
+| | Profit | Largest fall |
+|---|---|---|
+| Every order at the usual size | about $10,700 | $2,750 |
+| Sized by the judge | about $14,800 | $2,180 |
+
+Several ways of judging were compared on those years and this was the best, so expect less. Trend lines, swing structure,
+engulfing candles, wicks and room to the last swing did not separate good orders from bad. Models fitted to all the
+readings did no better than taking every order. BNB lacks two live readings, so it is never sized up. SOXL is recorded
+but not resized. Live readings come from OKX, testing used Binance. Headlines come from Cointelegraph and Yahoo Finance.
 
 ## Paper score (not proven, paper only)
 
