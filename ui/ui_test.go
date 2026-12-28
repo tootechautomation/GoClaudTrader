@@ -145,7 +145,7 @@ func TestFullHeightRepaintKeepsTheLastLine(t *testing.T) {
 func TestNarrowWindowStillShowsWholePlan(t *testing.T) {
 	color.NoColor = true
 	text := strings.Join(Frame(sampleView(), State{}, 80, 24, now), "\n")
-	for _, want := range []string{"65,300.00", "65,100.00", "65,700.00", "R:R 1:2.00", "quit"} {
+	for _, want := range []string{"+0.50R", "65,400.00", "SL 65,100.00", "TP 65,700.00", "quit"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("80x24 live: missing %q in\n%s", want, text)
 		}
@@ -189,9 +189,12 @@ func pendingView() monitor.View {
 
 func TestPendingOrderShowsEverythingNeededToPlaceIt(t *testing.T) {
 	color.NoColor = true
-	for _, w := range []int{80, 130} {
+	for w, wants := range map[int][]string{
+		60:  {"LIMIT ORDERS WAITING (1)", "SELL LIMIT", "ETH", "3,200.00", "SL 3,250.00", "TP 3,100.00"},
+		130: {"LIMIT ORDERS WAITING (1)", "SELL LIMIT", "ETH/USD", "3,200.00", "3,250.00", "3,100.00", "1:2.00", "good for", "Trail 4h"},
+	} {
 		text := strings.Join(Frame(pendingView(), State{}, w, 40, now), "\n")
-		for _, want := range []string{"LIMIT ORDERS WAITING (1)", "SELL LIMIT", "ETH/USD", "3,200.00", "3,250.00", "3,100.00", "1:2.00", "good for", "Trail 4h"} {
+		for _, want := range wants {
 			if !strings.Contains(text, want) {
 				t.Errorf("width %d: missing %q in\n%s", w, want, text)
 			}
@@ -307,9 +310,12 @@ func trailView() monitor.View {
 
 func TestTrailingPositionOnScreen(t *testing.T) {
 	color.NoColor = true
-	for _, w := range []int{80, 130} {
+	for w, wants := range map[int][]string{
+		60:  {"SL 160.00", "MOVE STOP", "+2.20R"},
+		130: {"160.00", "no target", "open", "MOVE STOP", "Trail 1d", "+2.20R"},
+	} {
 		text := strings.Join(Frame(trailView(), State{}, w, 40, now), "\n")
-		for _, want := range []string{"160.00", "no target", "open", "MOVE STOP", "Trail 1d", "+2.20R"} {
+		for _, want := range wants {
 			if !strings.Contains(text, want) {
 				t.Errorf("width %d: missing %q in\n%s", w, want, text)
 			}

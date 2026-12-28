@@ -20,7 +20,7 @@ type State struct {
 	Screen      Screen
 	ChartSymbol string // "" follows the most recent trade idea automatically
 	ChartTF     string // "" follows the most recent trade idea automatically
-	Scroll      int    // history screen offset
+	Scroll      int    // offset on the history, signals and books screens
 	Zoom        int    // chart candle width: 0 by window size, 1 wide, -1 narrow
 }
 
@@ -32,11 +32,13 @@ const (
 	ScreenLive Screen = iota
 	ScreenHistory
 	ScreenHelp
+	ScreenSignals
+	ScreenBooks
 )
 
 // Frame renders a full screen of text, at most h lines of w characters.
 func Frame(v monitor.View, st State, w, h int, now time.Time) []string {
-	if w < 60 || h < 12 {
+	if w < minWidth || h < 12 {
 		return []string{truncate(cWarn.Sprintf("Window too small (%dx%d). Please enlarge to at least 80x24.", w, h), w)}
 	}
 	var lines []string
@@ -45,6 +47,10 @@ func Frame(v monitor.View, st State, w, h int, now time.Time) []string {
 		lines = historyScreen(v, st, w, h, now)
 	case ScreenHelp:
 		lines = helpScreen(v, w, h, now)
+	case ScreenSignals:
+		lines = sectionScreen(v, st, monitor.PageSignals, w, h, now)
+	case ScreenBooks:
+		lines = sectionScreen(v, st, monitor.PageBooks, w, h, now)
 	default:
 		lines = liveScreen(v, st, w, h, now)
 	}
@@ -77,6 +83,12 @@ func header(v monitor.View, w int, now time.Time) []string {
 		badge = cBanner.Sprint(" TEST DATA ") + cWarn.Sprint(" simulated prices, not the real market")
 	} else {
 		badge = cLive.Sprint(" LIVE ") + " " + v.SourceName + " public market data"
+	}
+	if w < narrowWindow {
+		if !v.Simulated {
+			badge = cLive.Sprint(" LIVE ") + " " + v.SourceName
+		}
+		return []string{top, " " + badge + cDim.Sprint(" · paper only: no orders sent")}
 	}
 	info := cDim.Sprint("  ")
 	if tfs := strategyTimeframes(v, monitor.StrategyTrail); tfs != "" {
@@ -128,50 +140,205 @@ func problems(v monitor.View, now time.Time) []string {
 	return out
 }
 
-func liveScreen(v monitor.View, st State, w, h int, now time.Time) []string {
+const (
+	// minWidth is the narrowest window the dashboard will draw in.
+	minWidth = 44
+	// chartMin is the fewest lines a chart is worth drawing in.
+	chartMin = 6
+)
+
+// tabs names the pages and the key for each, with the current one marked.
+func tabs(current Screen) string {
+	var sb strings.Builder
+	for _, t := range []struct {
+		screen Screen
+		name   string
+	}{{ScreenLive, "m main"}, {ScreenSignals, "s signals"}, {ScreenBooks, "b books"}, {ScreenHistory, "h history"}} {
+		if t.screen == current {
+			sb.WriteString(cNew.Sprint(" " + t.name + " "))
+		} else {
+			sb.WriteString(cDim.Sprint(" " + t.name + " "))
+		}
+	}
+	return sb.String()
+}
+
+// pageTop is the title, clock and first box every framed page starts with.
+func pageTop(v monitor.View, st State, w int, now time.Time) (title, clock string, first box) {
 	head := header(v, w, now)
-	errs := problems(v, now)
-	watch := append(append(watchlist(v, w), swingPanel(v)...), levelsLine(v, st)...)
-	watch = append(watch, alignmentLine(v, st)...)
+	layout := "Mon Jan 2  15:04:05 MST"
+	if w < narrowWindow {
+		layout = "15:04 MST"
+	}
+	title = cTitle.Sprint("GoTrendTrader ") + cDim.Sprint("v"+Version)
+	return title, cDim.Sprint(now.Format(layout)), box{lines: []string{head[1], tabs(st.Screen)}}
+}
+
+func liveScreen(v monitor.View, st State, w, h int, now time.Time) []string {
+	narrow := w < narrowWindow
+	inner := w - 2
+	title, clock, top := pageTop(v, st, w, now)
+	for _, l := range problems(v, now) {
+		if narrow { // wrapped, so the end of a message isn't lost
+			plain := ansiRE.ReplaceAllString(l, "")
+			for _, part := range wrap(plain, inner-1) {
+				top.lines = append(top.lines, cWarn.Sprint(part))
+			}
+			continue
+		}
+		top.lines = append(top.lines, l)
+	}
+	for _, l := range accountLine(v) {
+		if narrow {
+			plain := strings.TrimSpace(ansiRE.ReplaceAllString(l, ""))
+			top.lines = append(top.lines, flow(strings.Split(plain, " · "), " · ", inner)...)
+		} else {
+			top.lines = append(top.lines, l)
+		}
+	}
+	var briefs []string
+	for _, s := range v.Panel {
+		if s.Page == monitor.PageMain {
+			for _, l := range s.Lines {
+				for _, part := range wrap(l, inner-1) {
+					top.lines = append(top.lines, " "+part)
+				}
+			}
+		}
+		briefs = append(briefs, s.Brief)
+	}
+
+	watch := box{title: cHead.Sprint("WATCHLIST"), lines: watchlist(v, w)}
+	if !narrow {
+		watch.lines = append(watch.lines, swingPanel(v)...)
+		watch.lines = append(watch.lines, levelsLine(v, st)...)
+		watch.lines = append(watch.lines, alignmentLine(v, st)...)
+	}
+
+	bottom := box{lines: flow(briefs, " · ", inner)}
+	if !narrow {
+		bottom.lines = append(bottom.lines, statsLine(v))
+	}
 	open := openIdeas(v, w, now)
-	footer := footerLine(" 1-9 timeframe · n next symbol · z zoom · a auto · h history · ? help · q quit", w)
-	errs = append(errs, accountLine(v)...)
-	for _, l := range v.Panel {
-		errs = append(errs, truncate(l, w))
-	}
-	summary := statsLine(v)
 
-	past := closedNewestFirst(v.Ideas)
-	fixed := len(head) + len(errs) + len(watch) + len(open) + 1 /*summary*/ + 1 /*footer*/
-	const chartMin = 8
+	// The chart gets what's left. used counts the other boxes and the bottom edge.
+	used := func() int {
+		n := top.height() + watch.height() + 1
+		for _, b := range open {
+			n += b.height()
+		}
+		if len(bottom.lines) > 0 {
+			n += bottom.height()
+		}
+		return n
+	}
+	chartH := h - used()
+	// In a short window the watchlist gives way, down to the symbol on the chart.
+	if chartH-1 < chartMin {
+		symbol, _ := resolveChart(v, st)
+		for _, s := range v.Symbols {
+			if s.Symbol == symbol {
+				watch.lines = append(watchlist(v, w)[:1], watchRow(s, narrow))
+				break
+			}
+		}
+		chartH = h - used()
+	}
 
-	// Give the chart what's left, showing fewer past trades first if it needs room.
-	// A narrow window uses two lines per trade; a wide one has a table with a header.
-	perTrade, extra := 2, 1
-	if w >= historyTableWidth {
-		perTrade, extra = 1, 2
-	}
-	pastRows := min(5, max(len(past), 1))
-	chartH := h - fixed - extra - pastRows*perTrade
-	for chartH < chartMin && pastRows > 1 {
-		pastRows--
-		chartH += perTrade
+	// A wide window also lists the latest finished trades, if the chart can spare the room.
+	var past box
+	if !narrow {
+		perTrade, extra := 2, 1
+		if inner >= historyTableWidth {
+			perTrade, extra = 1, 2
+		}
+		done := closedNewestFirst(v.Ideas)
+		rows := min(5, max(len(done), 1))
+		for rows > 1 && chartH-1-extra-rows*perTrade < 2*chartMin {
+			rows--
+		}
+		if chartH-1-extra-rows*perTrade >= chartMin {
+			past = box{title: cHead.Sprint("PAST TRADES (h for all)"), lines: pastTrades(done, rows, inner, now)}
+			chartH -= past.height()
+		}
 	}
 
-	lines := append([]string{}, head...)
-	lines = append(lines, errs...)
-	lines = append(lines, watch...)
-	lines = append(lines, open...)
-	if chartH >= chartMin {
-		lines = append(lines, chartBlock(v, st, w, chartH)...)
+	boxes := []box{top, watch}
+	boxes = append(boxes, open...)
+	// chartH covers the chart's border, which holds its title, and its body.
+	if chartH-1 >= chartMin {
+		if c := chartBlock(v, st, inner, chartH); len(c) > 0 {
+			b := box{title: strings.TrimSpace(c[0]), lines: c[1:]}
+			for len(b.lines) < chartH-1 {
+				b.lines = append(b.lines, "")
+			}
+			boxes = append(boxes, b)
+		}
 	}
-	lines = append(lines, rule(w, " PAST TRADES (h for all)"))
-	lines = append(lines, pastTrades(past, pastRows, w, now)...)
-	lines = append(lines, summary)
-	for len(lines) < h-1 {
-		lines = append(lines, "")
+	if len(past.lines) > 0 {
+		boxes = append(boxes, past)
 	}
-	return append(lines, footer)
+	if len(bottom.lines) > 0 {
+		boxes = append(boxes, bottom)
+	}
+	keys := "1-9 timeframe · n next symbol · z zoom · a auto · ? help · q quit"
+	if narrow {
+		keys = "n symbol · 1-9 tf · ? help · q quit"
+	}
+	return frame(title, clock, boxes, keys, w, h)
+}
+
+// sectionBoxes lays out one page's sections, merging neighbours that share a title.
+func sectionBoxes(v monitor.View, page monitor.Page, w int) []box {
+	var out []box
+	last := ""
+	for _, s := range v.Panel {
+		if s.Page != page || len(s.Lines) == 0 {
+			continue
+		}
+		if s.Title != last {
+			out = append(out, box{title: cHead.Sprint(s.Title)})
+			last = s.Title
+		}
+		b := &out[len(out)-1]
+		for _, l := range s.Lines {
+			for _, piece := range strings.Split(l, "\n") {
+				for _, part := range wrap(strings.TrimSpace(piece), w-4) {
+					b.lines = append(b.lines, " "+part)
+				}
+			}
+		}
+	}
+	return out
+}
+
+// sectionScreen is the signals or books page. It scrolls when it doesn't fit.
+func sectionScreen(v monitor.View, st State, page monitor.Page, w, h int, now time.Time) []string {
+	title, clock, top := pageTop(v, st, w, now)
+	body := sectionBoxes(v, page, w)
+	if len(body) == 0 {
+		body = []box{{title: cHead.Sprint("NOTHING YET"), lines: []string{cDim.Sprint(" Nothing to show on this page.")}}}
+	}
+	// Scrolling drops lines from the start, taking a box's border with its last line.
+	skip := min(st.Scroll, maxSectionScroll(v, page, w, h))
+	for skip > 0 && len(body) > 0 {
+		if n := len(body[0].lines); skip < n {
+			body[0].lines, skip = body[0].lines[skip:], 0
+		} else {
+			skip -= body[0].height()
+			body = body[1:]
+		}
+	}
+	return frame(title, clock, append([]box{top}, body...), "j/k or arrows scroll · m main · q quit", w, h)
+}
+
+// maxSectionScroll is how far a page can scroll before its end is on screen.
+func maxSectionScroll(v monitor.View, page monitor.Page, w, h int) int {
+	n := 4 // the top box's border and two lines, and the bottom edge
+	for _, b := range sectionBoxes(v, page, w) {
+		n += b.height()
+	}
+	return max(0, n-h)
 }
 
 func footerLine(text string, w int) string { return cDim.Sprint(truncate(text, w)) }
@@ -228,11 +395,15 @@ func statsLine(v monitor.View) string {
 func watchlist(v monitor.View, w int) []string {
 	// The breakout strategy's charts are the watchlist, one row per symbol.
 	seen := map[string]bool{}
+	narrow := w < narrowWindow
 	lines := []string{cDim.Sprintf(" %-10s %13s %8s %7s  %-20s  %-7s %-8s %s", "SYMBOL", "LAST", "CHANGE", "ATR", "LAST 20 CANDLES", "50-DAY", "MARKET", "STATUS")}
+	if narrow {
+		lines[0] = cDim.Sprintf(" %-5s %10s %7s  %-6s %s", "COIN", "LAST", "CHANGE", "50-DAY", "STATUS")
+	}
 	for _, s := range v.Symbols {
 		if (s.Strategy == monitor.StrategyTrail || s.Strategy == monitor.StrategyPullback || s.Strategy == "") && !seen[s.Symbol] {
 			seen[s.Symbol] = true
-			lines = append(lines, watchRow(s))
+			lines = append(lines, watchRow(s, narrow))
 		}
 	}
 	return lines
@@ -343,7 +514,7 @@ func swingPanel(v monitor.View) []string {
 	return []string{cSwing.Sprint(" SWING") + cDim.Sprint(msg)}
 }
 
-func watchRow(s monitor.SymbolView) string {
+func watchRow(s monitor.SymbolView, narrow bool) string {
 	change, atr, spark := cDim.Sprint("—"), cDim.Sprint("—"), ""
 	if n := len(s.Bars); n > 0 {
 		first := s.Bars[max(0, n-20)].Close
@@ -383,6 +554,12 @@ func watchRow(s monitor.SymbolView) string {
 	if s.Last > 0 {
 		last = Price(s.Last)
 	}
+	if narrow {
+		coin, _, _ := strings.Cut(s.Symbol, "/")
+		status := strings.NewReplacer("standing aside: ", "", "the longer", "longer", "waiting for a close back ", "wants close ", "the 5-candle average", "5 avg").Replace(symbolStatus(s))
+		return fmt.Sprintf(" %s %s %s  %s %s",
+			pad(cTitle.Sprint(coin), 5), padL(last, 10), padL(change, 7), pad(trend, 6), status)
+	}
 	return fmt.Sprintf(" %s %s %s %s  %s  %s %s %s",
 		pad(cTitle.Sprint(s.Symbol), 10), padL(last, 13), padL(change, 8), padL(atr, 7),
 		pad(cEntry.Sprint(spark), 20), pad(trend, 7), pad(riskTxt, 8), symbolStatus(s))
@@ -416,13 +593,15 @@ func judgeLine(i monitor.Idea) []string {
 	return []string{"      " + cDim.Sprint("judge: "+i.Judgement.Summary())}
 }
 
-// openIdeas lists limit orders waiting to fill and positions that are running. Everything
-// needed to place the same order is on the first line of each.
-func openIdeas(v monitor.View, w int, now time.Time) []string {
+// openIdeas lists limit orders waiting to fill and positions that are running. In a wide
+// window everything needed to place the same order is on the first line of each; a narrow
+// one gives each a single line.
+func openIdeas(v monitor.View, w int, now time.Time) []box {
 	var pending, running []string
 	waiting, held := 0, 0
 	stopWord, targetWord := "Stop ", "Target "
-	if w < 95 { // short labels keep R:R on screen in a narrow window
+	narrow := w < narrowWindow
+	if narrow {
 		stopWord, targetWord = "SL ", "TP "
 	}
 	for _, s := range v.Symbols {
@@ -435,6 +614,21 @@ func openIdeas(v monitor.View, w int, now time.Time) []string {
 			badge := ""
 			if now.Sub(i.OpenedAt) < newBadgeFor {
 				badge = " " + cNew.Sprint(" NEW ")
+			}
+			if narrow {
+				coin, _, _ := strings.Cut(i.Symbol, "/")
+				target := ""
+				if !i.Trailing() {
+					target = " " + targetText(i, targetWord)
+				}
+				value := ""
+				if i.Size > 0 {
+					value = fmt.Sprintf(" $%.0f", i.Notional)
+				}
+				pending = append(pending, fmt.Sprintf(" %s%s %s %s%s%s %s%s", strings.TrimLeft(badge+" ", " "), orderLabel(i.Side),
+					cTitle.Sprint(coin), cEntry.Sprint(Price(i.Entry)), " "+cStop.Sprint(stopWord+Price(i.Stop)), target,
+					cDim.Sprint(humanAge(i.ExpiresAt.Sub(now))), value))
+				continue
 			}
 			pending = append(pending, fmt.Sprintf(" %s %s %s %s  %s  %s  %s %s%s",
 				padL(cDim.Sprintf("#%d", i.ID), 4), pad(orderLabel(i.Side), 12), pad(cTitle.Sprint(i.Symbol), 8),
@@ -463,6 +657,17 @@ func openIdeas(v monitor.View, w int, now time.Time) []string {
 		if !i.StopMovedAt.IsZero() && now.Sub(i.StopMovedAt) < max(s.Interval/4, newBadgeFor) {
 			moved = cNew.Sprint(" MOVE STOP ") + " "
 		}
+		if narrow {
+			coin, _, _ := strings.Cut(i.Symbol, "/")
+			target := ""
+			if !i.Trailing() {
+				target = " " + targetText(i, targetWord)
+			}
+			running = append(running, fmt.Sprintf(" %s%s %s %s %s %s%s", strings.TrimLeft(badge+" "+moved, " "), sideArrow(i.Side),
+				pad(cTitle.Sprint(coin), 4), fmtR(i.RAt(s.Last)), Price(s.Last), cStop.Sprint(stopWord+Price(i.Stop)), target))
+			held++
+			continue
+		}
 		running = append(running, fmt.Sprintf(" %s %s %s  Entry %s  %s  %s  %s %s%s",
 			padL(cDim.Sprintf("#%d", i.ID), 4), pad(sideLabel(i.Side), 7), pad(cTitle.Sprint(i.Symbol), 8),
 			cEntry.Sprint(Price(i.Entry)),
@@ -474,19 +679,17 @@ func openIdeas(v monitor.View, w int, now time.Time) []string {
 		running = append(running, judgeLine(i)...)
 		held++
 	}
-	var lines []string
+	var out []box
 	if len(pending) > 0 {
-		lines = append(lines, rule(w, fmt.Sprintf(" LIMIT ORDERS WAITING (%d)", waiting)))
-		lines = append(lines, pending...)
+		out = append(out, box{cHead.Sprintf("LIMIT ORDERS WAITING (%d)", waiting), pending})
 	}
 	if len(running) > 0 {
-		lines = append(lines, rule(w, fmt.Sprintf(" OPEN POSITIONS (%d)", held)))
-		lines = append(lines, running...)
+		out = append(out, box{cHead.Sprintf("OPEN POSITIONS (%d)", held), running})
 	}
-	if len(lines) == 0 {
-		return []string{rule(w, " LIMIT ORDERS"), cDim.Sprint(" None right now. Watching for a setup.")}
+	if len(out) == 0 {
+		out = []box{{cHead.Sprint("LIMIT ORDERS"), []string{cDim.Sprint(" None right now. Watching for a setup.")}}}
 	}
-	return lines
+	return out
 }
 
 // chartSymbols lists each symbol once, in watchlist order.
@@ -619,6 +822,9 @@ func chartBlock(v monitor.View, st State, w, h int) []string {
 		mode = cDim.Sprint(" auto")
 	}
 	title := " " + cHead.Sprint("CHART") + " " + cTitle.Sprint(symbol) + mode + " " + timeframeStrip(tf)
+	if w < narrowWindow { // only the timeframe on screen: the whole strip doesn't fit
+		title = " " + cHead.Sprint("CHART") + " " + cTitle.Sprint(symbol) + " " + cNew.Sprint(" "+tf+" ") + mode
+	}
 	lines := []string{title}
 	data, status := chartCandles(v, symbol, tf)
 	if status != "" {
@@ -742,6 +948,8 @@ func helpScreen(v monitor.View, w, h int, now time.Time) []string {
 	lines := header(v, w, now)
 	lines = append(lines, rule(w, " HOW TO READ THIS SCREEN"))
 	lines = append(lines,
+		cHead.Sprint(" Pages")+cDim.Sprint("   m main · s signals (news, warnings, market read) · b books · h history"),
+		"",
 		" This app only reports trade ideas. It cannot place orders and uses no account or API key.",
 		"",
 		cTitle.Sprint(" Limit order")+"  every entry starts here: posted first, with its price, stop and expiry, so",

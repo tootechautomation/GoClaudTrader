@@ -42,7 +42,7 @@ type View struct {
 	Ideas      []Idea // every idea in the journal, oldest first
 	JournalErr string
 	Warnings   []string
-	Panel      []string // extra lines for the live screen
+	Panel      []Section // the side features' output, sorted into dashboard pages
 	CSVPath    string
 	Account    Capital
 	OpenTrades int
@@ -102,7 +102,7 @@ type Monitor struct {
 
 	extraWarnings func() []string
 	alert         func(Event)
-	panel         func() []string
+	panel         func() []Section
 	judge         func(symbol, side string, bars, btc []strategy.Bar) judge.Verdict
 	guides        func(string) []strategy.Guide
 	levels        map[string]strategy.DayLevels
@@ -179,8 +179,26 @@ func (m *Monitor) Held() []Idea {
 	return out
 }
 
-// SetPanel adds lines to the live screen. Call it before Run.
-func (m *Monitor) SetPanel(f func() []string) { m.panel = f }
+// Page is the dashboard page a section belongs on.
+type Page int
+
+// Pages.
+const (
+	PageMain Page = iota
+	PageSignals
+	PageBooks
+)
+
+// Section is one side feature's part of the dashboard.
+type Section struct {
+	Page  Page
+	Title string
+	Lines []string
+	Brief string // a few words for the main page, if any
+}
+
+// SetPanel adds sections to the dashboard. Call it before Run.
+func (m *Monitor) SetPanel(f func() []Section) { m.panel = f }
 
 // SetAlert is called with every event once it is saved. It must not block. Call it before Run.
 func (m *Monitor) SetAlert(f func(Event)) { m.alert = f }

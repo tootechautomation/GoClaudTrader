@@ -366,10 +366,11 @@ func (w *Watcher) trade(sym string, quarter, minute []strategy.Bar) {
 	}
 }
 
-// fastLines is the fast book's part of the live screen; the caller holds the lock.
-func (w *Watcher) fastLines() []string {
+// fastLines is the fast book's part of the dashboard, and a few words for the main
+// page; the caller holds the lock.
+func (w *Watcher) fastLines() ([]string, string) {
 	if w.fast == nil {
-		return nil
+		return nil, ""
 	}
 	day := w.now().Add(-24 * time.Hour)
 	var held []string
@@ -391,7 +392,8 @@ func (w *Watcher) fastLines() []string {
 		}
 	}
 	head := fmt.Sprintf("Fast book (paper, apart from the account): %d open, %d waiting · last 24h %d closed %+.2f$ · go run . fast", open, waiting, closed, total)
-	return append([]string{head}, held[max(len(held)-6, 0):]...)
+	brief := fmt.Sprintf("fast %d open, %+.0f$ 24h", open, total)
+	return append([]string{head}, held[max(len(held)-6, 0):]...), brief
 }
 
 // FastReport says how each fast rule has done.

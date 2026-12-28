@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.10** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.11** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -442,9 +442,22 @@ Keys: `1`-`9` or `[` `]` chart timeframe · `n` next symbol · `z` wide candles 
 **On the chart**, keys `1` to `9` switch instantly. This is for viewing only: the strategies
 keep running on their own timeframes, so it can't affect an open order.
 
-**On a phone.** In a window under 100 characters wide, each candle is drawn three characters wide, so fewer fit but
+**Pages** (2026.12.28.11). The dashboard is drawn as bordered sections, split over pages:
+
+| Key | Page |
+|---|---|
+| `m` | main: account, watchlist, orders, positions, chart |
+| `s` | signals: news and judge, warnings, market read |
+| `b` | books: fast, strength, SOXL, plan, paper scores |
+| `h` | history |
+
+The main page keeps a one-line summary of the other two. Scroll a long page with `j`/`k` or the arrows. Scheduled
+news releases and feed problems stay on the main page.
+
+**On a phone.** In a window under 100 characters wide, each order and position takes one line (without the judge's
+notes), and the watchlist drops its ATR, sparkline and market columns. Also, each candle is drawn three characters wide, so fewer fit but
 their bodies show. Press `z` to switch either way. Turning the phone sideways and using a smaller font helps too; the
-dashboard needs at least 60 characters.
+dashboard needs at least 44 characters.
 
 **Reading the chart.** The key on the top line names each colour.
 

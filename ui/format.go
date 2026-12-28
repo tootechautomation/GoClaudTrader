@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"trendtraderv2025/m/v2/monitor"
@@ -37,7 +38,26 @@ var (
 var ansiRE = regexp.MustCompile(`\x1b\[[0-9;]*m`)
 
 // visibleLen returns the on-screen width of s, ignoring colour codes.
-func visibleLen(s string) int { return utf8.RuneCountInString(ansiRE.ReplaceAllString(s, "")) }
+func visibleLen(s string) int {
+	n := 0
+	for _, r := range ansiRE.ReplaceAllString(s, "") {
+		n += runeWidth(r)
+	}
+	return n
+}
+
+// runeWidth is how many columns a terminal gives r: two for emoji, none for the
+// invisible marks that ride along with them.
+func runeWidth(r rune) int {
+	switch {
+	case r == 0xFE0F || r == 0x200D || unicode.Is(unicode.Mn, r):
+		return 0
+	case r >= 0x1F300 && r <= 0x1FAFF, r == 0x26A1, r == 0x26AA, r == 0x26AB,
+		r >= 0x2E80 && r <= 0x9FFF, r >= 0xAC00 && r <= 0xD7A3, r >= 0xFF01 && r <= 0xFF60:
+		return 2
+	}
+	return 1
+}
 
 // pad right-pads s to width w on screen.
 func pad(s string, w int) string {
@@ -71,9 +91,11 @@ func truncate(s string, w int) string {
 		}
 		r, size := utf8.DecodeRuneInString(rest)
 		rest = rest[size:]
-		if count < w {
+		if count+runeWidth(r) <= w {
 			sb.WriteRune(r)
-			count++
+			count += runeWidth(r)
+		} else {
+			count = w // nothing after a cut character may slip in
 		}
 	}
 	return sb.String()
@@ -142,6 +164,14 @@ func sideLabel(side string) string {
 		return cShort.Sprint("▼ SHORT")
 	}
 	return cLong.Sprint("▲ LONG")
+}
+
+// sideArrow is sideLabel for a narrow window.
+func sideArrow(side string) string {
+	if side == "short" {
+		return cShort.Sprint("▼")
+	}
+	return cLong.Sprint("▲")
 }
 
 // setupLabel shows the strategy and timeframe, coloured by strategy.

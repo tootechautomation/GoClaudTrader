@@ -263,12 +263,21 @@ func runMonitor(args []string) error {
 		warnings = append(warnings, rec.Warnings)
 		go rec.Run(ctx)
 	}
-	var panels []func() []string
+	var panels []func() []monitor.Section
+	add := func(page monitor.Page, title string, lines func() []string, brief func() string) {
+		panels = append(panels, func() []monitor.Section {
+			s := monitor.Section{Page: page, Title: title, Lines: lines()}
+			if brief != nil {
+				s.Brief = brief()
+			}
+			return []monitor.Section{s}
+		})
+	}
 	if desk != nil {
-		panels = append(panels, desk.Lines)
+		add(monitor.PageSignals, "NEWS AND JUDGE", desk.Lines, nil)
 	}
 	if watcher != nil {
-		panels = append(panels, watcher.Lines)
+		panels = append(panels, watcher.Sections)
 	}
 	if mc := cfg.Monitor.WithDefaults(); mc.Strength.Enabled && mc.Source != "test" {
 		book, err := newStrength(mc)
@@ -283,7 +292,7 @@ func runMonitor(args []string) error {
 				fmt.Println(text)
 			}
 		}
-		panels = append(panels, book.Lines)
+		add(monitor.PageBooks, "STRENGTH BOOK", book.Lines, book.Brief)
 		go book.Run(ctx)
 	}
 	if cfg.SOXL.Enabled {
@@ -301,7 +310,7 @@ func runMonitor(args []string) error {
 				fmt.Print("\a")
 			}
 		}
-		panels = append(panels, t.Lines)
+		add(monitor.PageBooks, "SOXL", t.Lines, t.Brief)
 		go t.Run(ctx)
 	}
 	if cfg.Plan.Enabled && cfg.Monitor.Source != "test" {
@@ -316,7 +325,7 @@ func runMonitor(args []string) error {
 				fmt.Print("\a")
 			}
 		}
-		panels = append(panels, p.Lines)
+		add(monitor.PageBooks, "PLAN", p.Lines, nil)
 		go p.Run(ctx)
 	}
 	if cfg.Score.Enabled && cfg.Monitor.Source != "test" {
@@ -334,7 +343,7 @@ func runMonitor(args []string) error {
 				fmt.Print("\a")
 			}
 		}
-		panels = append(panels, s.Lines)
+		add(monitor.PageBooks, "PAPER SCORES", s.Lines, nil)
 		go s.Run(ctx)
 	}
 	if cfg.Score.Lines && cfg.Monitor.Source != "test" {
@@ -352,7 +361,7 @@ func runMonitor(args []string) error {
 				fmt.Print("\a")
 			}
 		}
-		panels = append(panels, s.Lines)
+		add(monitor.PageBooks, "PAPER SCORES", s.Lines, nil)
 		mon.SetGuides(s.Guides)
 		go s.Run(ctx)
 	}
@@ -370,14 +379,14 @@ func runMonitor(args []string) error {
 			fmt.Print("\a")
 		}
 	}
-	panels = append(panels, cal.Lines)
+	add(monitor.PageMain, "", cal.Lines, nil)
 	if cfg.Monitor.Source != "test" {
 		go cal.Run(ctx)
 	}
-	mon.SetPanel(func() []string {
-		var out []string
-		for _, lines := range panels {
-			out = append(out, lines()...)
+	mon.SetPanel(func() []monitor.Section {
+		var out []monitor.Section
+		for _, sections := range panels {
+			out = append(out, sections()...)
 		}
 		return out
 	})

@@ -191,6 +191,12 @@ func handleKey(k byte, st *State, mon *monitor.Monitor) bool {
 		}
 	case '?':
 		st.Screen = ScreenHelp
+	case 'm', 'M':
+		st.Screen, st.Scroll = ScreenLive, 0
+	case 's', 'S':
+		st.Screen, st.Scroll = ScreenSignals, 0
+	case 'b', 'B':
+		st.Screen, st.Scroll = ScreenBooks, 0
 	case 'n', 'N', '\t':
 		if symbols := chartSymbols(v); len(symbols) > 0 {
 			cur, _ := resolveChart(v, *st)
@@ -221,15 +227,25 @@ func handleKey(k byte, st *State, mon *monitor.Monitor) bool {
 			st.ChartTF = market.Timeframes[n]
 		}
 	case 'j':
-		if st.Screen == ScreenHistory {
+		switch st.Screen {
+		case ScreenHistory:
 			st.Scroll = min(st.Scroll+1, MaxScroll(v.Ideas, TermWidth(100)))
+		case ScreenSignals:
+			st.Scroll = min(st.Scroll+1, maxSectionScroll(v, monitor.PageSignals, TermWidth(100), termHeight(40)))
+		case ScreenBooks:
+			st.Scroll = min(st.Scroll+1, maxSectionScroll(v, monitor.PageBooks, TermWidth(100), termHeight(40)))
 		}
 	case 'k':
-		if st.Screen == ScreenHistory {
-			st.Scroll = max(st.Scroll-1, 0)
-		}
+		st.Scroll = max(st.Scroll-1, 0)
 	}
 	return false
+}
+
+func termHeight(fallback int) int {
+	if _, h, err := term.GetSize(int(os.Stdout.Fd())); err == nil && h > 0 {
+		return h
+	}
+	return fallback
 }
 
 // screenBuffer remembers what is on screen so only changed lines are sent.

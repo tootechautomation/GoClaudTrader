@@ -172,6 +172,16 @@ func orderText(e Entry) string {
 	return fmt.Sprintf("%s %s SOXL %.0f @ %.2f\n🎯 Hold %.0f%% of account\n📖 Paper order", mark, strings.ToUpper(e.Action), e.Traded, e.Price, e.Target*100)
 }
 
+// Brief is the price and holding in a few words.
+func (t *Tracker) Brief() string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if t.quote.Price == 0 {
+		return ""
+	}
+	return fmt.Sprintf("SOXL %.2f, %.0f sh", t.quote.Price, t.acct.Shares)
+}
+
 // Lines describes the strategy for the dashboard.
 func (t *Tracker) Lines() []string {
 	t.mu.Lock()

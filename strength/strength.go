@@ -361,6 +361,16 @@ func (b *Book) save() error {
 	return os.Rename(b.path+".tmp", b.path)
 }
 
+// Brief is the book's result in a few words.
+func (b *Book) Brief() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.state.Started.IsZero() {
+		return ""
+	}
+	return fmt.Sprintf("strength %+.0f$", b.state.Banked+b.open())
+}
+
 // Lines is the book's part of the live screen.
 func (b *Book) Lines() []string {
 	b.mu.Lock()

@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"trendtraderv2025/m/v2/market"
+	"trendtraderv2025/m/v2/monitor"
 	"trendtraderv2025/m/v2/strategy"
 )
 
@@ -284,24 +285,32 @@ func (w *Watcher) save() error {
 	return os.Rename(w.path+".tmp", w.path)
 }
 
-// Lines is the watcher's part of the live screen.
-func (w *Watcher) Lines() []string {
+// Sections is the watcher's part of the dashboard: its warnings and market reads on
+// the signals page, and the fast book with the other books.
+func (w *Watcher) Sections() []monitor.Section {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	head := fmt.Sprintf("Watch: %d symbols, checked every 20 seconds or so · go run . watch", len(w.symbols))
 	if w.problem != "" {
 		head += " · " + w.problem
 	}
-	out := []string{head}
-	for i := len(w.events) - 1; i >= 0 && len(out) < 4; i-- {
+	warnings := monitor.Section{Page: monitor.PageSignals, Title: "WARNINGS", Lines: []string{head}}
+	for i := len(w.events) - 1; i >= 0 && len(warnings.Lines) < 9; i-- {
 		e := w.events[i]
 		if e.Kind == News || w.now().Sub(e.At) > 4*time.Hour {
 			continue
 		}
 		coin, _, _ := strings.Cut(e.Symbol, "/")
-		out = append(out, fmt.Sprintf("👀 %s %s %s: %s", e.At.UTC().Format("15:04"), coin, e.Kind, e.Text))
+		warnings.Lines = append(warnings.Lines, fmt.Sprintf("👀 %s %s %s: %s", e.At.UTC().Format("15:04"), coin, e.Kind, e.Text))
+		if warnings.Brief == "" {
+			warnings.Brief = fmt.Sprintf("👀 %s %s %s", e.At.UTC().Format("15:04"), coin, e.Kind)
+		}
 	}
-	return append(append(out, w.fastLines()...), w.readLines()...)
+	out := []monitor.Section{warnings, {Page: monitor.PageSignals, Title: "MARKET READ", Lines: w.readLines()}}
+	if lines, brief := w.fastLines(); len(lines) > 0 {
+		out = append(out, monitor.Section{Page: monitor.PageBooks, Title: "FAST BOOK", Lines: lines, Brief: brief})
+	}
+	return out
 }
 
 // Report says how often price went the way each kind of warning pointed.
