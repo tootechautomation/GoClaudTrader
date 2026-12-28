@@ -11,6 +11,7 @@
     ],
     "perpSymbols": ["SOXL/USD"],
     "judge": true,
+    "watch": true,
     "pullback": {
       "enabled": true,
       "timeframe": "4h",

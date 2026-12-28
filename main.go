@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"slices"
 	"strconv"
 	"strings"
 	"syscall"
@@ -24,6 +25,7 @@ import (
 	"trendtraderv2025/m/v2/notify"
 	"trendtraderv2025/m/v2/soxl"
 	"trendtraderv2025/m/v2/ui"
+	"trendtraderv2025/m/v2/watch"
 )
 
 const usage = `GoTrendTrader: live trade-idea monitor. Reports ideas only; it cannot place orders.
@@ -39,6 +41,7 @@ Usage:
   go run . plan              Long-term holdings: how much of each coin to hold now
   go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
   go run . test-alert        Send a test message to Telegram and email
+  go run . watch             What price did after each real-time warning
   go run . paper             Paper trades and their results (paper took 3, or L3, marks one)
   go run . version           Show which version this is
   go run . data              Show recorded data and the space it uses
@@ -104,6 +107,8 @@ func main() {
 		err = runReview(args)
 	case "sweep":
 		err = runSweep(args)
+	case "watch":
+		err = watch.Report(os.Stdout, watch.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir))
 	case "paper":
 		err = runPaper(args)
 	case "version":
@@ -208,6 +213,26 @@ func runMonitor(args []string) error {
 		desk.Refresh(first)
 		done()
 		mon.SetJudge(desk.Judge)
+	}
+	var watcher *watch.Watcher
+	if cfg.Monitor.Watch && cfg.Monitor.Source != "test" {
+		if watcher, err = newWatcher(cfg.Monitor.WithDefaults(), mon); err != nil {
+			return err
+		}
+		watcher.Notify = func(text string) {
+			if alerts != nil {
+				alerts.Send(text)
+			}
+			if !ui.IsInteractive() {
+				fmt.Println(text)
+			}
+		}
+		go watcher.Run(ctx)
+		if desk != nil {
+			desk.Story = watcher.Headline
+		}
+	}
+	if desk != nil {
 		go desk.Run(ctx)
 	}
 	if cfg.Monitor.Recorder.Enabled && cfg.Monitor.Source != "test" {
@@ -221,6 +246,9 @@ func runMonitor(args []string) error {
 	var panels []func() []string
 	if desk != nil {
 		panels = append(panels, desk.Lines)
+	}
+	if watcher != nil {
+		panels = append(panels, watcher.Lines)
 	}
 	if cfg.SOXL.Enabled {
 		t, err := soxl.Open(cfg.SOXL.WithDefaults(), cfg.Monitor.JournalDir, cfg.Monitor.WeexBaseURL)
@@ -324,6 +352,36 @@ func runMonitor(args []string) error {
 		ui.RunPlain(ctx, mon)
 	}
 	return nil
+}
+
+// newWatcher follows every symbol between candle closes, with feeds of its own.
+func newWatcher(mc config.MonitorConfig, mon *monitor.Monitor) (*watch.Watcher, error) {
+	// A set of its own, so its requests never hold up the ones that trade.
+	feeds, err := market.New(mc)
+	if err != nil {
+		return nil, err
+	}
+	minute, err := feeds.Build("1m", 10*time.Second)
+	if err != nil {
+		return nil, err
+	}
+	quarter, err := feeds.Build("15m", time.Minute)
+	if err != nil {
+		return nil, err
+	}
+	w, err := watch.New(mc.JournalDir, append(slices.Clone(mc.Symbols), mc.PerpSymbols...), minute, quarter)
+	if err != nil {
+		return nil, err
+	}
+	w.Always = mc.PerpSymbols
+	w.Positions = func() []watch.Position {
+		var out []watch.Position
+		for _, i := range mon.Held() {
+			out = append(out, watch.Position{ID: i.ID, Symbol: i.Symbol, Side: i.Side, Waiting: i.Status == monitor.StatusPending})
+		}
+		return out
+	}
+	return w, nil
 }
 
 // runPaper shows the paper trades, or records one you took.

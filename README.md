@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.2** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.3** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -51,6 +51,18 @@ Several ways of judging were compared on those years and this was the best, so e
 engulfing candles, wicks and room to the last swing did not separate good orders from bad. Models fitted to all the
 readings did no better than taking every order. BNB lacks two live readings, so it is never sized up. SOXL is recorded
 but not resized. Live readings come from OKX, testing used Binance. Headlines come from Cointelegraph and Yahoo Finance.
+
+## Real-time watch (`watch`)
+
+About every 20 seconds the bot reads 1-minute WEEX prices for each symbol and warns of a sharp move, a long wick, a bounce that
+fails at an hourly average, or heavy volume. A warning is sent when it points against an open position, and always for
+SOXL; all of them are recorded with the price 1 and 4 hours later. Headlines are recorded the same way.
+
+    go run . watch             # how often price went the way each warning pointed
+
+**It never changes an order or a stop.** Leaving early on signals like these was tested on the pullback trades (15m
+candles, 2021 to 2026) and none beat the trailing stop consistently; most did much worse. The live warnings read a rolling
+15 minutes, close to but not the same as what was tested, and are not proven to predict anything.
 
 ## Paper score (not proven, paper only)
 

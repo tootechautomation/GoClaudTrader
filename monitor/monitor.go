@@ -163,6 +163,19 @@ func (m *Monitor) room(own string) float64 {
 	return left
 }
 
+// Held lists the orders waiting and the positions running.
+func (m *Monitor) Held() []Idea {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	var out []Idea
+	for _, st := range m.streams {
+		if i := st.engine.open; i != nil {
+			out = append(out, *i)
+		}
+	}
+	return out
+}
+
 // SetPanel adds lines to the live screen. Call it before Run.
 func (m *Monitor) SetPanel(f func() []string) { m.panel = f }
 

@@ -20,6 +20,7 @@ import (
 
 const (
 	refreshEvery = 5 * time.Minute
+	newsEvery    = time.Minute
 	staleAfter   = time.Hour     // readings older than this count as unknown
 	newsFor      = 6 * time.Hour // how long a headline bears on orders
 )
@@ -51,6 +52,8 @@ type story struct {
 // Desk keeps the live readings and headlines, and judges orders with them.
 type Desk struct {
 	Notify func(text string) // adverse headlines, once each; may be nil
+	// Story is called once for each new headline, with the symbol it bears on; may be nil.
+	Story func(symbol, title string)
 
 	src    Sources
 	client *http.Client
@@ -60,22 +63,29 @@ type Desk struct {
 	at       map[string]time.Time
 	stories  []story
 	told     map[string]bool
+	seen     map[string]bool // headlines already passed to Story
 	problem  string
 }
 
 // NewDesk makes a desk.
 func NewDesk(src Sources) *Desk {
-	return &Desk{src: src, client: &http.Client{Timeout: 10 * time.Second}, readings: map[string]Readings{}, at: map[string]time.Time{}, told: map[string]bool{}}
+	return &Desk{src: src, client: &http.Client{Timeout: 10 * time.Second}, readings: map[string]Readings{}, at: map[string]time.Time{}, told: map[string]bool{}, seen: map[string]bool{}}
 }
 
-// Run keeps the readings fresh until ctx ends.
+// Run keeps the headlines and readings fresh until ctx ends.
 func (d *Desk) Run(ctx context.Context) {
+	last := time.Now()
 	for {
 		select {
 		case <-ctx.Done():
 			return
-		case <-time.After(refreshEvery):
-			d.Refresh(ctx)
+		case <-time.After(newsEvery):
+			if time.Since(last) >= refreshEvery {
+				last = time.Now()
+				d.Refresh(ctx)
+			} else {
+				d.headlines(ctx)
+			}
 		}
 	}
 }
@@ -103,17 +113,27 @@ func (d *Desk) Refresh(ctx context.Context) {
 			return
 		}
 	}
+	d.mu.Lock()
+	d.problem = problem
+	d.mu.Unlock()
+	d.headlines(ctx)
+}
+
+// headlines reads the feeds, and reports what is new.
+func (d *Desk) headlines(ctx context.Context) {
 	var found []story
 	for _, feed := range d.src.Feeds {
 		s, err := d.feed(ctx, feed)
 		if err != nil {
-			problem = "headlines: " + err.Error()
+			d.mu.Lock()
+			d.problem = "headlines: " + err.Error()
+			d.mu.Unlock()
 		}
 		found = append(found, s...)
 	}
 	d.mu.Lock()
-	d.problem = problem
 	var fresh []string
+	var stories [][2]string
 	if len(found) > 0 {
 		d.stories = found
 		for _, s := range found {
@@ -121,9 +141,23 @@ func (d *Desk) Refresh(ctx context.Context) {
 				d.told[s.title] = true
 				fresh = append(fresh, s.title)
 			}
+			if time.Since(s.at) < time.Hour && !d.seen[s.title] {
+				d.seen[s.title] = true
+				if about(s.title, "BTC") {
+					stories = append(stories, [2]string{"BTC/USD", s.title})
+				}
+				if about(s.title, "SOXL") {
+					stories = append(stories, [2]string{"SOXL/USD", s.title})
+				}
+			}
 		}
 	}
 	d.mu.Unlock()
+	if d.Story != nil {
+		for _, x := range stories {
+			d.Story(x[0], x[1])
+		}
+	}
 	if d.Notify != nil && len(fresh) > 0 {
 		d.Notify("📰 Adverse news\n" + strings.Join(fresh[:min(len(fresh), 4)], "\n"))
 	}
