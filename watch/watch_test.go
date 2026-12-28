@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"trendtraderv2025/m/v2/read"
 	"trendtraderv2025/m/v2/strategy"
 )
 
@@ -48,6 +49,25 @@ func TestWarningsAreSentOnlyWhenTheyMatterAndOnce(t *testing.T) {
 	w.record("BTC/USD", down, 99, "") // the same again
 	events, err := Load(w.path)
 	if err != nil || sent != 1 || len(events) != 2 || !events[1].Against || events[1].Idea != 7 {
+		t.Fatalf("sent %d, events %+v, %v", sent, events, err)
+	}
+}
+
+func TestAReadIsRecordedOnceAndSentOnlyWhileFresh(t *testing.T) {
+	w, err := New(t.TempDir(), []string{"BTC/USD"}, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sent := 0
+	w.Notify = func(string) { sent++ }
+	r := read.Read{Name: read.Sweep, Dir: 1, Stop: 90, Why: "w"}
+	s := State{Symbol: "BTC/USD", Frame: "1h", Closed: time.Now().Add(-time.Minute), Price: 100}
+	w.recordRead(s, r)
+	w.recordRead(s, r)
+	s.Closed = time.Now().Add(-time.Hour) // found late, as after a restart
+	w.recordRead(s, r)
+	events, err := Load(w.path)
+	if err != nil || sent != 1 || len(events) != 2 {
 		t.Fatalf("sent %d, events %+v, %v", sent, events, err)
 	}
 }

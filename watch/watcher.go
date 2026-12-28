@@ -62,6 +62,11 @@ type Watcher struct {
 	events  []Event
 	m1, m15 map[string][]strategy.Bar
 	problem string
+
+	frames  []frame // for the market read; none = off
+	oi      func(symbol string) float64
+	candles map[string][]strategy.Bar // by symbol and frame
+	states  map[string]State
 }
 
 // Path is where the warnings are kept.
@@ -87,7 +92,7 @@ func Load(path string) ([]Event, error) {
 func New(journalDir string, symbols []string, minute, quarter market.Feed) (*Watcher, error) {
 	events, err := Load(Path(journalDir))
 	return &Watcher{path: Path(journalDir), symbols: symbols, minute: minute, fifth: quarter, events: events, now: time.Now,
-		m1: map[string][]strategy.Bar{}, m15: map[string][]strategy.Bar{}, Notify: func(string) {}, Positions: func() []Position { return nil }}, err
+		m1: map[string][]strategy.Bar{}, m15: map[string][]strategy.Bar{}, candles: map[string][]strategy.Bar{}, states: map[string]State{}, Notify: func(string) {}, Positions: func() []Position { return nil }}, err
 }
 
 // Run follows the symbols until ctx ends.
@@ -98,6 +103,11 @@ func (w *Watcher) Run(ctx context.Context) {
 			if err := w.poll(ctx, sym); err != nil && ctx.Err() == nil {
 				problem = sym + ": " + err.Error()
 			}
+			c, done := context.WithTimeout(ctx, time.Minute)
+			if err := w.reads(c, sym); err != nil && ctx.Err() == nil {
+				problem = sym + ": " + err.Error()
+			}
+			done()
 		}
 		w.mu.Lock()
 		w.problem = problem
@@ -162,30 +172,14 @@ func (w *Watcher) record(sym string, s Signal, price float64, levels string) {
 	w.mu.Lock()
 	for i := len(w.events) - 1; i >= 0; i-- {
 		e := w.events[i]
-		if now.Sub(e.At) >= quiet {
-			break
-		}
-		if e.Symbol == sym && e.Kind == s.Kind && e.Dir == s.Dir && (s.Kind != News || e.Text == s.Text) {
+		if now.Sub(e.At) < quiet && e.Symbol == sym && e.Kind == s.Kind && e.Dir == s.Dir && (s.Kind != News || e.Text == s.Text) {
 			w.mu.Unlock()
 			return
 		}
 	}
 	ev := Event{At: now, Symbol: sym, Kind: s.Kind, Dir: s.Dir, Text: s.Text, Price: price}
-	for _, p := range held {
-		if p.Symbol != sym {
-			continue
-		}
-		against := s.Dir != 0 && (p.Side == "long") != (s.Dir > 0)
-		if ev.Idea == 0 || !p.Waiting {
-			ev.Idea, ev.Against = p.ID, against && !p.Waiting
-		}
-	}
-	w.events = append(w.events, ev)
-	w.events = w.events[max(len(w.events)-keepEvent, 0):]
-	err := w.save()
-	if err != nil {
-		w.problem = err.Error()
-	}
+	ev.Idea, ev.Against = concerns(held, sym, s.Dir)
+	w.add(ev)
 	w.mu.Unlock()
 	if s.Kind == News || !ev.Against && !slices.Contains(w.Always, sym) {
 		return // news has its own alert
@@ -200,6 +194,29 @@ func (w *Watcher) record(sym string, s Signal, price float64, levels string) {
 		text += fmt.Sprintf("\n⚠️ Against your #%d. Its stop is unchanged.", ev.Idea)
 	}
 	w.Notify(text)
+}
+
+// concerns is the trade on a symbol a direction bears on, and whether it points against
+// an open position.
+func concerns(held []Position, sym string, dir int) (idea int, against bool) {
+	for _, p := range held {
+		if p.Symbol != sym {
+			continue
+		}
+		if idea == 0 || !p.Waiting {
+			idea, against = p.ID, !p.Waiting && dir != 0 && (p.Side == "long") != (dir > 0)
+		}
+	}
+	return
+}
+
+// add keeps an event; the caller holds the lock.
+func (w *Watcher) add(ev Event) {
+	w.events = append(w.events, ev)
+	w.events = w.events[max(len(w.events)-keepEvent, 0):]
+	if err := w.save(); err != nil {
+		w.problem = err.Error()
+	}
 }
 
 // Headline records a news story against a symbol, to see later what price did.
@@ -281,7 +298,7 @@ func (w *Watcher) Lines() []string {
 		coin, _, _ := strings.Cut(e.Symbol, "/")
 		out = append(out, fmt.Sprintf("👀 %s %s %s: %s", e.At.UTC().Format("15:04"), coin, e.Kind, e.Text))
 	}
-	return out
+	return append(out, w.readLines()...)
 }
 
 // Report says how often price went the way each kind of warning pointed.
@@ -294,9 +311,15 @@ func Report(out io.Writer, path string) error {
 		fmt.Fprintln(out, "No warnings recorded yet.")
 		return nil
 	}
-	fmt.Fprintf(out, "%d warnings since %s. Move in the warning's direction afterwards (for headlines, price change):\n\n", len(events), events[0].At.Format("01-02"))
-	fmt.Fprintf(out, "%-20s %6s %16s %16s\n", "", "count", "after 1h", "after 4h")
-	for _, kind := range []string{Sharp, Wick, Bounce, Volume, News} {
+	fmt.Fprintf(out, "%d warnings and reads since %s. Move in the warning's direction afterwards (for headlines, price change):\n\n", len(events), events[0].At.Format("01-02"))
+	fmt.Fprintf(out, "%-26s %6s %16s %16s\n", "", "count", "after 1h", "after 4h")
+	kinds := []string{Sharp, Wick, Bounce, Volume, News}
+	for _, e := range events { // and the market reads
+		if !slices.Contains(kinds, e.Kind) {
+			kinds = append(kinds, e.Kind)
+		}
+	}
+	for _, kind := range kinds {
 		count := 0
 		var sum, went, n [2]float64
 		for _, e := range events {
@@ -326,7 +349,7 @@ func Report(out io.Writer, path string) error {
 			return fmt.Sprintf("%+.2f%% (%.0f%%)", sum[i]/n[i], went[i]/n[i]*100)
 		}
 		if count > 0 {
-			fmt.Fprintf(out, "%-20s %6d %16s %16s\n", kind, count, cell(0), cell(1))
+			fmt.Fprintf(out, "%-26s %6d %16s %16s\n", kind, count, cell(0), cell(1))
 		}
 	}
 	fmt.Fprintln(out, "\nIn brackets: how often price went that way. About 50% means the warning told you nothing.")

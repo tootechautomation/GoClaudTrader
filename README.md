@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.3** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.4** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -63,6 +63,19 @@ SOXL; all of them are recorded with the price 1 and 4 hours later. Headlines are
 **It never changes an order or a stop.** Leaving early on signals like these was tested on the pullback trades (15m
 candles, 2021 to 2026) and none beat the trailing stop consistently; most did much worse. The live warnings read a rolling
 15 minutes, close to but not the same as what was tested, and are not proven to predict anything.
+
+## Market read (information only)
+
+At each hourly and 4h close the bot reads the last 240 candles of every symbol and names what it sees: a base building or
+breaking, a sweep past a prior high or low and back (a liquidation flush when open interest also fell 1.5% or more in 4
+hours), a volume climax turning, a fake-out, or a stretched move turning. Each is shown on screen, sent to Telegram with
+the price that would prove it wrong, recorded with the price 1 and 4 hours later (`go run . watch`), and the latest are
+written to `journal/read.json` for other programs. Expect roughly 15 messages a day across the seven symbols.
+
+**It places no orders.** Traded on 2021 to 2026 history (16 coins, stop where the read is wrong, target twice that,
+0.075% fees a side), nearly every read lost a little or broke even. The one that was slightly ahead in every period was
+an hourly climax turning up while price was above its 10-day average; it is not proven. The test used Binance prices and
+open interest; the live bot uses WEEX prices and OKX open interest.
 
 ## Paper score (not proven, paper only)
 

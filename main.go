@@ -219,6 +219,9 @@ func runMonitor(args []string) error {
 		if watcher, err = newWatcher(cfg.Monitor.WithDefaults(), mon); err != nil {
 			return err
 		}
+		if err := useReads(watcher, cfg.Monitor.WithDefaults(), desk); err != nil {
+			return err
+		}
 		watcher.Notify = func(text string) {
 			if alerts != nil {
 				alerts.Send(text)
@@ -351,6 +354,28 @@ func runMonitor(args []string) error {
 	} else {
 		ui.RunPlain(ctx, mon)
 	}
+	return nil
+}
+
+// useReads gives the watcher feeds of its own for the hourly and 4h market read.
+func useReads(w *watch.Watcher, mc config.MonitorConfig, desk *judge.Desk) error {
+	feeds, err := market.New(mc)
+	if err != nil {
+		return err
+	}
+	hourly, err := feeds.Build("1h", time.Minute)
+	if err != nil {
+		return err
+	}
+	four, err := feeds.Build("4h", time.Minute)
+	if err != nil {
+		return err
+	}
+	var oi func(string) float64
+	if desk != nil {
+		oi = desk.OI4h
+	}
+	w.UseReads(hourly, four, oi)
 	return nil
 }
 

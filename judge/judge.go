@@ -20,12 +20,13 @@ type Readings struct {
 	Taker24 float64
 	OI24h   float64 // change in open contracts over a day, percent
 	Greed   float64 // fear & greed index, 0 to 100
+	OI4h    float64 // change in open contracts over four hours, percent
 }
 
 // Unknown is a set of readings with nothing in it.
 func Unknown() Readings {
 	n := math.NaN()
-	return Readings{n, n, n, n, n, n}
+	return Readings{n, n, n, n, n, n, n}
 }
 
 // Headline is a news item that bears on an order.

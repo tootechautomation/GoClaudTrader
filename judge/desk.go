@@ -196,6 +196,9 @@ func (d *Desk) coin(ctx context.Context, coin string) (Readings, error) {
 		if then := number(x[24][1]); then > 0 {
 			r.OI24h = (number(x[0][1])/then - 1) * 100
 		}
+		if then := number(x[4][1]); then > 0 {
+			r.OI4h = (number(x[0][1])/then - 1) * 100
+		}
 	}
 	return r, last
 }
@@ -350,6 +353,18 @@ func (d *Desk) Judge(symbol, side string, bars, btc []strategy.Bar) Verdict {
 		v.Warnings, v.Size, v.Known = nil, 1, 0
 	}
 	return v
+}
+
+// OI4h is a symbol's latest change in open interest over four hours, percent; NaN when
+// unknown.
+func (d *Desk) OI4h(symbol string) float64 {
+	coin, _, _ := strings.Cut(symbol, "/")
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if r, ok := d.readings[coin]; ok && time.Since(d.at[coin]) <= staleAfter {
+		return r.OI4h
+	}
+	return math.NaN()
 }
 
 // Lines is the desk's part of the live screen.
