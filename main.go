@@ -167,7 +167,7 @@ func runMonitor(args []string) error {
 		cfg.Monitor.Source = *source
 	}
 	if *symbols != "" {
-		cfg.Monitor.Symbols = nil
+		cfg.Monitor.Symbols, cfg.Monitor.TradeSymbols = nil, nil // coins named by hand are all traded
 		for _, s := range strings.Split(*symbols, ",") {
 			if s = strings.TrimSpace(s); s != "" {
 				cfg.Monitor.Symbols = append(cfg.Monitor.Symbols, s)

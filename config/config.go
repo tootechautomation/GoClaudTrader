@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"slices"
 	"sync"
 )
 
@@ -100,6 +101,8 @@ type MonitorConfig struct {
 	OKXBaseURL            string   `json:"okxBaseUrl"`
 	KalshiBaseURL         string   `json:"kalshiBaseUrl"`
 
+	TradeSymbols []string `json:"tradeSymbols"` // coins that may get new orders; empty = all. Others are still watched
+
 	Watch       bool           `json:"watch"`       // warn of sharp moves between candle closes, and record them
 	Judge       bool           `json:"judge"`       // weigh pullback orders against the market's condition, and record it
 	JudgeSizes  bool           `json:"judgeSizes"`  // let the verdict change the order's size; off since testing showed it cost money
@@ -116,6 +119,11 @@ type MonitorConfig struct {
 	Fees    map[string]FeeConfig `json:"fees"`
 	Account AccountConfig        `json:"account"`
 	Savings SavingsConfig        `json:"savings"`
+}
+
+// Trades reports whether a new order may be placed on symbol.
+func (m MonitorConfig) Trades(symbol string) bool {
+	return len(m.TradeSymbols) == 0 || slices.Contains(m.TradeSymbols, symbol)
 }
 
 // SavingsConfig sets how profit above the trading capital is moved into long-term spot.

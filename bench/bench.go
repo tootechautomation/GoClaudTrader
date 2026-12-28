@@ -20,12 +20,13 @@ import (
 	"trendtraderv2025/m/v2/strategy"
 )
 
-// The two sets of coins, each run as its own account. The bot trades the first.
+// The two sets of coins, each run as its own account. The bot trades the first. Bitcoin is
+// loaded either way: it sets the market's state.
 var Groups = []struct {
 	Name  string
 	Coins []string
 }{
-	{"bot coins", strings.Fields("BTC ETH SOL DOGE BNB ZEC")},
+	{"bot coins", strings.Fields("ETH SOL ZEC")},
 	{"other coins", strings.Fields("ADA ATOM AVAX BCH DOT LINK LTC UNI XLM XRP")},
 }
 
@@ -65,17 +66,19 @@ func Load(ctx context.Context, dir string, progress func(string)) (*Data, error)
 	if d.greed, err = cached(dir, "greed", func() (map[int64]float64, error) { return greed(ctx) }); err != nil {
 		return nil, err
 	}
+	names := []string{"BTC"}
 	for _, g := range Groups {
-		for _, name := range g.Coins {
-			c, err := cached(dir, name, func() (Coin, error) {
-				progress("downloading " + name + " (once; a few minutes)")
-				return download(ctx, name)
-			})
-			if err != nil {
-				return nil, err
-			}
-			d.coins[name] = c
+		names = append(names, g.Coins...)
+	}
+	for _, name := range names {
+		c, err := cached(dir, name, func() (Coin, error) {
+			progress("downloading " + name + " (once; a few minutes)")
+			return download(ctx, name)
+		})
+		if err != nil {
+			return nil, err
 		}
+		d.coins[name] = c
 	}
 	return d, nil
 }

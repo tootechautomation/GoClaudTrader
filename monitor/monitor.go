@@ -28,6 +28,7 @@ type SymbolView struct {
 	HasEval    bool
 	Open       *Idea
 	Notice     string    // e.g. a blocked signal
+	WatchOnly  bool      // no new orders are placed on this symbol
 	BreakHigh  float64   // a close above this opens a Trail trade; 0 = not looking for one
 	BreakLow   float64   // the same for a close below
 	Err        string    // latest feed error; empty when healthy
@@ -248,6 +249,9 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 	add := func(strat, sym, tf string, feed market.Feed, ec EngineConfig) {
 		ec.Limit = rules
 		ec.Fees, ec.Account, ec.Blocked = mc.SourceFees(), mc.Account, m.blocked
+		if !mc.Trades(sym) { // what is already open is still followed to its stop
+			ec.Blocked = func() string { return "new orders are off for this coin" }
+		}
 		ec.Live = func() (config.AccountConfig, string) {
 			a := mc.Account
 			a.Equity, a.RiskPct = m.capital(true).Sizing(), a.RiskFor(m.market())
@@ -874,7 +878,7 @@ func (m *Monitor) View() View {
 		sv := SymbolView{
 			Key: st.key, Symbol: st.symbol, Strategy: st.strategy, Timeframe: st.timeframe, Interval: st.feed.Interval(),
 			Last: e.last, Bars: append([]strategy.Bar(nil), e.bars...), Forming: e.forming,
-			Eval: e.eval, HasEval: e.hasEval, Notice: e.lastBlock, BreakHigh: e.breakHigh, BreakLow: e.breakLow,
+			Eval: e.eval, HasEval: e.hasEval, WatchOnly: !m.cfg.Trades(st.symbol), Notice: e.lastBlock, BreakHigh: e.breakHigh, BreakLow: e.breakLow,
 			Err: m.errs[st.key], LastUpdate: m.updated[st.key],
 		}
 		if e.open != nil {

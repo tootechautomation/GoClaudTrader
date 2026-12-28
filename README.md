@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.13** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.14** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -11,7 +11,7 @@ It cannot place orders: there is no broker connection, account or API key.
 
 The bot places these itself. Each waits on the chart **before** price gets there, is moved to the new average at every 4h
 close (no message for a move), and is cancelled if the trend flips. Once filled it manages its own stop. It runs on
-`monitor.symbols` and `monitor.perpSymbols` (SOXL, from WEEX's round-the-clock contract). Nothing is sent to an exchange.
+`monitor.symbols` and `monitor.perpSymbols` (SOXL and HYPE, from WEEX's round-the-clock contracts). Nothing is sent to an exchange.
 
 **Hourly moves are off** (`pullback.repriceMinutes`, 0). Set to 60, a waiting order is also reworked each hour from the
 price then. A simpler simulation had favoured that; the whole-bot test below did not, so it was switched off (2026.12.28.10).
@@ -307,6 +307,18 @@ are common, and the account fell 27% from a high in testing. Skipping trades bre
 
 ## Position size and risk
 
+**Double size on three coins** (2026.12.28.14). `monitor.tradeSymbols` lists the coins that may get new orders: ETH, SOL,
+ZEC, SOXL, and HYPE as a trial (in `perpSymbols`, so pullback orders only; 57 trades and +$278 in testing, too few to
+judge). BTC, DOGE and BNB are still watched, and anything already open on them is followed to its stop.
+`config.json` risks 1.5% a trade (2% when Bitcoin is calming down, 0.75% when it is getting wilder) and borrows up to
+2x. In the whole-bot test, ETH, SOL and ZEC this way made +$20,767 in 2021-23 and +$39,090 in 2024-26 on a fixed
+$10,000, with worst falls of $3,468 and $2,159, never hitting the 35% cut-off from any of 60 starting months. The coins
+were picked knowing how they did, so expect less. That replay covered the pullback orders only, without SOXL or HYPE.
+
+**Later, at a $30,000 balance:** sizes follow the balance, so put `riskPct`, `calmRiskPct`, `wildRiskPct` back to 0.75,
+1.0, 0.375 and `maxLeverage` to 1. On $30,000 those give three times the first dollar sizes with nothing borrowed. Left
+at today's settings, trades there would be twice that.
+
 Set `account.equity` to your trading capital. These limits apply to every strategy and are enforced, not just suggested:
 
 | Rule | Default | What it does |
@@ -315,7 +327,7 @@ Set `account.equity` to your trading capital. These limits apply to every strate
 | `maxOpenTrades` | 3 (config.json: 6) | No new trade while this many are open or waiting. Coins tend to fall together |
 | `capPerSlot` | off (config.json: on) | No position larger than `maxLeverage` x equity / `maxOpenTrades`, so a full set never borrows |
 | `maxDrawdownPct` | 35 | After finished trades take the balance this far below its best, no new trades open until you resume |
-| `maxLeverage` | 1 | Largest position, as a multiple of capital |
+| `maxLeverage` | 1 (config.json: 2) | Largest position, as a multiple of capital |
 
 After losses, sizes shrink with the balance. While `savings.enabled` is false, profit stays in the account and compounds;
 when it's true, profit above the capital is left for savings rather than risked.

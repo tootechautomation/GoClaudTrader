@@ -609,6 +609,8 @@ func symbolStatus(s monitor.SymbolView) string {
 		return cWarn.Sprintf("warming up %d/%d", len(s.Bars), monitor.WarmupBars)
 	case s.Open != nil:
 		return fmt.Sprintf("in idea #%d", s.Open.ID)
+	case s.WatchOnly:
+		return cDim.Sprint("watch only")
 	case s.Strategy == monitor.StrategyTrail && s.BreakHigh+s.BreakLow > 0 && s.Eval.ATR > 0 && s.Last > 0 && !strings.HasPrefix(s.Notice, "trade skipped"):
 		return breakoutStatus(s)
 	case s.Notice != "":

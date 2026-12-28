@@ -9,7 +9,8 @@
       "BNB/USD",
       "ZEC/USD"
     ],
-    "perpSymbols": ["SOXL/USD"],
+    "perpSymbols": ["SOXL/USD", "HYPE/USD"],
+    "tradeSymbols": ["ETH/USD", "SOL/USD", "ZEC/USD", "SOXL/USD", "HYPE/USD"],
     "judge": true,
     "judgeSizes": false,
     "watch": true,
@@ -81,14 +82,14 @@
     },
     "account": {
       "equity": 10000,
-      "riskPct": 0.75,
+      "riskPct": 1.5,
       "adaptRisk": true,
-      "calmRiskPct": 1.0,
-      "wildRiskPct": 0.375,
+      "calmRiskPct": 2.0,
+      "wildRiskPct": 0.75,
       "maxOpenTrades": 6,
       "capPerSlot": true,
       "maxDrawdownPct": 35,
-      "maxLeverage": 1.0
+      "maxLeverage": 2.0
     },
     "savings": {
       "enabled": false,
