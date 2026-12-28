@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.6** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.7** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -18,6 +18,12 @@ of the oldest close in the average, so the order follows a fast market. An order
 stays put until the close, and nothing the candle traded before a move can fill it. In a simpler simulation (16 coins,
 2021-2026, $1,667 a trade, after fees and funding) this made $29,900 against $25,500 for moving only at the close: more on
 the six coins here in 2024-26, about the same in 2021-23, and mixed on ten other coins. A modest gain, not a proven one.
+
+**Wider stops** (2026.12.28.7): the first stop is now 2 four-hour ranges past the limit and trails 6, where it was 1 and 3.
+A "range" is the coin's average 4h swing (ATR), so 2 is about 3% on Bitcoin, not 2%. With the bot's sizing on $10,000
+(a simpler simulation, six coins here): 2021-23 about $16,800 against $10,900, 2024-26 $25,200 against $13,900, on a
+third as many trades and a smaller worst losing run; ten other coins did better too. Expect fewer trades, held longer.
+The judge's warnings were chosen on the old stops. The table below is for the old stops.
 
 **What testing showed** (this engine, without the hourly moves, six coins, Binance 4h prices 2021 to 26 December 2026, WEEX fees from `config.json`,
 0.01% funding per 8h on longs, $10,000, positions capped at a sixth of it):
@@ -157,7 +163,7 @@ so it is paper only. Using the lines to filter the app's buys did not help consi
 | Strategy | Candles | Idea | How it ends |
 |---|---|---|---|
 | Trail | 4h, and 1h in New York hours (`trailingSwing.timeframes`, `entryHoursUTC`) | A candle closes beyond its 20-candle high, in the direction of the 50-day average; a limit waits 0.1 ATR back from that close | Trailing stop only |
-| Pullback | 4h (`pullback`) | A limit waits at the 5-candle average, on the side of the bigger trend (16h close against its 50 average): buy below price, or sell above it | Stop 1 ATR past the limit, then trails 3 ATR |
+| Pullback | 4h (`pullback`) | A limit waits at the 5-candle average, on the side of the bigger trend (16h close against its 50 average): buy below price, or sell above it | Stop 2 ATR past the limit, then trails 6 ATR |
 | Line | 4h (`trailingSwing.trendlineTimeframes`) | A candle closes above a falling trendline, with the same filter and order | Trailing stop only |
 
 Two earlier strategies were removed after testing: a 1-minute trend-channel strategy, which lost on 1m, 5m, 15m and 1h

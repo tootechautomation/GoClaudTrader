@@ -17,8 +17,8 @@
       "enabled": true,
       "timeframe": "4h",
       "average": 5,
-      "stopATR": 1,
-      "trailATR": 3,
+      "stopATR": 2,
+      "trailATR": 6,
       "trendAverage": 50,
       "shorts": true,
       "repriceMinutes": 60
