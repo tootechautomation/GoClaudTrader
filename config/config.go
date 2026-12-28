@@ -213,6 +213,9 @@ type PullbackConfig struct {
 	TrailATR     float64 `json:"trailATR"`     // then it trails this far behind the best close
 	TrendAverage int     `json:"trendAverage"` // trade with price's side of this average, on candles four times as long
 	Shorts       bool    `json:"shorts"`
+	// RepriceMinutes is how often a waiting order is reworked between candle closes, using
+	// the price then; 0 = only at the close.
+	RepriceMinutes int `json:"repriceMinutes"`
 }
 
 // LimitConfig says when a limit order counts as filled.

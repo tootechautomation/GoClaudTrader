@@ -19,7 +19,8 @@
       "stopATR": 1,
       "trailATR": 3,
       "trendAverage": 50,
-      "shorts": true
+      "shorts": true,
+      "repriceMinutes": 60
     },
     "journalDir": "journal",
     "alertBell": true,

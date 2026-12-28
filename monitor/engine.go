@@ -33,6 +33,7 @@ type EngineConfig struct {
 	Judge     func(side string, bars []strategy.Bar) *judge.Verdict // sizes an order by the market's condition; may be nil
 	Room      func() float64                                        // dollars not already in other orders and positions
 	Now       func() time.Time
+	Reprice   time.Duration // how often a pullback order is reworked within a candle; 0 = only at the close
 }
 
 // LimitRules say how limit orders fill.
@@ -54,7 +55,8 @@ type Engine struct {
 	lastBlock string
 	breakHigh float64 // a close beyond these would open a trade; 0 = that side is off
 	breakLow  float64
-	waited    int // closed candles a pending order has waited
+	waited    int       // closed candles a pending order has waited
+	priced    time.Time // the last reworking of a pullback order within a candle
 	// joined is the candle already under way when an order was posted at start-up. What it
 	// did before then can't fill the order.
 	joined time.Time
@@ -99,6 +101,7 @@ func (e *Engine) Update(snap market.Snapshot) []Event {
 	// is reported straight away rather than when the candle closes.
 	if f := snap.Forming; f != nil {
 		events = append(events, e.followOrder(*f, e.cfg.Now(), false)...)
+		events = append(events, e.reprice(*f)...) // after the old level has had its chance
 	}
 	events = append(events, e.rejudge()...)
 	return events
@@ -227,6 +230,53 @@ func (e *Engine) joinPullback() []Event {
 	}
 	e.joined = e.forming.Time
 	return e.onTrailBar(b, b.Time.Add(e.cfg.Interval), nil)
+}
+
+// reprice moves the pullback order toward where price is now, once in each Reprice period
+// of the candle still forming, and places one if there is none. An order price has already
+// passed the new level of stays where it is until the candle closes.
+func (e *Engine) reprice(f strategy.Bar) []Event {
+	every := e.cfg.Reprice
+	if every <= 0 || e.cfg.Trail == nil || e.cfg.Trail.PullbackAverage <= 0 || len(e.bars) == 0 {
+		return nil
+	}
+	at := e.cfg.Now()
+	period := at.Truncate(every)
+	last := e.bars[len(e.bars)-1]
+	// Not in the first period, which the close has just dealt with, nor when candles are missing.
+	if !period.After(f.Time) || !period.After(e.priced) || !f.Time.Equal(last.Time.Add(e.cfg.Interval)) {
+		return nil
+	}
+	e.priced = period
+	if e.open != nil && e.open.Status != StatusPending {
+		return nil
+	}
+	scan := strategy.RepricePullback(e.bars, f.Close, *e.cfg.Trail)
+	s := scan.Signal
+	if s == nil || e.open != nil && s.Side != e.open.Side || !e.cfg.Trail.InEntryHours(at) {
+		return nil
+	}
+	end := f.Time.Add(e.cfg.Interval)
+	if i := e.open; i != nil {
+		if i.Limit == s.Limit {
+			return nil
+		}
+		i.Entry, i.Limit, i.Stop, i.InitialStop = s.Limit, s.Limit, s.Stop, s.Stop
+		i.Reason, i.ExpiresAt = s.Reason, end
+		i.MovedBar, i.MovedHigh, i.MovedLow = f.Time, f.High, f.Low
+		e.size(i)
+		return []Event{{Type: EventMove, Idea: *i}}
+	}
+	if e.blocked() {
+		return nil
+	}
+	idea := e.makeIdea(s.Side, s.Reason, last, at)
+	idea.Stop, idea.InitialStop = s.Stop, s.Stop
+	e.postOrder(&idea, s.Limit, at)
+	idea.ExpiresAt = end
+	idea.MovedBar, idea.MovedHigh, idea.MovedLow = f.Time, f.High, f.Low
+	e.open = &idea
+	return []Event{{Type: EventOpen, Idea: idea}}
 }
 
 func (e *Engine) scanTrail() strategy.TrailScan {
@@ -411,6 +461,19 @@ func (e *Engine) followOrder(b strategy.Bar, at time.Time, closed bool) []Event 
 		b.High, b.Low, b.Open = b.Close, b.Close, b.Close
 		if e.open.Status == StatusPending {
 			b.Open = e.open.Limit // a resting order fills at its limit, not better
+		}
+	}
+	// In a candle the order was moved in, count only what has traded since: the price now,
+	// and any new high or low.
+	if i := e.open; b.Time.Equal(i.MovedBar) {
+		if b.High <= i.MovedHigh {
+			b.High = b.Close
+		}
+		if b.Low >= i.MovedLow {
+			b.Low = b.Close
+		}
+		if i.Status == StatusPending {
+			b.Open = i.Limit
 		}
 	}
 	var events []Event

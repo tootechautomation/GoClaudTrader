@@ -9,7 +9,35 @@ import (
 // trend, to be filled if price comes back to it: a buy under the price in a rising market,
 // a sale over it in a falling one. The order belongs to the next candle only, so the engine
 // works it out again at every close.
+// Between closes it is worked out again with RepricePullback.
 func scanPullback(bars []Bar, p TrailParams) TrailScan {
+	if len(bars) < p.PullbackAverage || p.PullbackAverage <= 0 {
+		return TrailScan{}
+	}
+	closes := make([]float64, p.PullbackAverage)
+	for i, b := range bars[len(bars)-p.PullbackAverage:] {
+		closes[i] = b.Close
+	}
+	return pullbackAt(bars, p, closes)
+}
+
+// RepricePullback works the order out partway through a candle: the price now stands in
+// for that candle's close, in place of the oldest close in the average. The trend and the
+// stop's distance still come from finished candles only.
+func RepricePullback(bars []Bar, price float64, p TrailParams) TrailScan {
+	n := p.PullbackAverage
+	if n <= 0 || len(bars) < n || price <= 0 {
+		return TrailScan{}
+	}
+	closes := make([]float64, 0, n)
+	for _, b := range bars[len(bars)-n+1:] {
+		closes = append(closes, b.Close)
+	}
+	return pullbackAt(bars, p, append(closes, price))
+}
+
+// pullbackAt places the order at the average of closes, the last of which is price now.
+func pullbackAt(bars []Bar, p TrailParams, closes []float64) TrailScan {
 	var scan TrailScan
 	n := len(bars)
 	if n < p.WarmupBars() || n < p.PullbackAverage {
@@ -27,8 +55,8 @@ func scanPullback(bars []Bar, p TrailParams) TrailScan {
 		return scan
 	}
 	level := 0.0
-	for _, b := range bars[n-p.PullbackAverage:] {
-		level += b.Close
+	for _, c := range closes {
+		level += c
 	}
 	level /= float64(p.PullbackAverage)
 
@@ -36,7 +64,7 @@ func scanPullback(bars []Bar, p TrailParams) TrailScan {
 	if scan.Regime == "short" {
 		d, side = -1, "short"
 	}
-	last := bars[n-1].Close
+	last := closes[len(closes)-1]
 	switch {
 	case side == "short" && !p.Shorts:
 		scan.Skipped = "standing aside: the bigger trend is down and shorts are off"

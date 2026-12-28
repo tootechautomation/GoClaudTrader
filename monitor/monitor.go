@@ -268,7 +268,7 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 		} else {
 			for _, sym := range mc.Symbols {
 				p := PullbackParams(pc)
-				add(StrategyPullback, sym, pc.Timeframe, feed, EngineConfig{Trail: &p})
+				add(StrategyPullback, sym, pc.Timeframe, feed, EngineConfig{Trail: &p, Reprice: time.Duration(pc.RepriceMinutes) * time.Minute})
 			}
 		}
 	}

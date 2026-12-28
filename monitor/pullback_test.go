@@ -68,3 +68,32 @@ func TestPullbackPostedAtStartIgnoresWhatAlreadyTraded(t *testing.T) {
 		t.Fatalf("want a fill from the price now: %+v", evs)
 	}
 }
+
+func TestPullbackOrderIsReworkedHourly(t *testing.T) {
+	bars := rising(260)
+	e := pullbackEngine()
+	var now time.Time
+	e.cfg.Reprice, e.cfg.Now = time.Hour, func() time.Time { return now }
+	forming := nextCandle(bars, 366, 358, 359.5)
+	now = forming.Time.Add(10 * time.Minute)
+	e.Update(market.Snapshot{Closed: bars[:259]})
+	e.Update(market.Snapshot{Closed: bars[259:], Forming: &forming}) // a buy at 357
+	// An hour on, price has run up: the buy follows it, to (356+357+358+359+364)/5.
+	now = forming.Time.Add(time.Hour)
+	forming.Close = 364
+	evs := e.Update(market.Snapshot{Forming: &forming})
+	if len(evs) != 1 || evs[0].Type != EventMove || evs[0].Idea.Limit != 358.8 {
+		t.Fatalf("want the buy moved to 358.8: %+v", evs)
+	}
+	// The candle's low of 358 was before the move, so it doesn't fill the order.
+	now = now.Add(time.Minute)
+	if evs = e.Update(market.Snapshot{Forming: &forming}); len(evs) != 0 {
+		t.Fatalf("want no fill from the earlier low: %+v", evs)
+	}
+	// A new low through the level does, even if price is back above it when seen.
+	forming.Low, forming.Close = 357.9, 362
+	evs = e.Update(market.Snapshot{Forming: &forming})
+	if len(evs) != 1 || evs[0].Type != EventFill || evs[0].Idea.Entry != 358.8 {
+		t.Fatalf("want a fill at 358.8: %+v", evs)
+	}
+}

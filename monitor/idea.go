@@ -65,6 +65,12 @@ type Idea struct {
 	FilledAt  time.Time `json:"filledAt,omitzero"`
 	FillBar   time.Time `json:"fillBar,omitzero"` // open time of the candle it filled in
 
+	// A pullback order moved partway through a candle: what that candle had already traded,
+	// which can't fill or stop the order at its new level.
+	MovedBar  time.Time `json:"movedBar,omitzero"` // open time of that candle
+	MovedHigh float64   `json:"movedHigh,omitempty"`
+	MovedLow  float64   `json:"movedLow,omitempty"`
+
 	// Trailing stop details. Target is 0: the stop ends the trade. Stop moves, so R
 	// is measured from InitialStop.
 	InitialStop float64   `json:"initialStop,omitempty"`

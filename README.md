@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.4** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.28.5** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -10,10 +10,16 @@ It cannot place orders: there is no broker connection, account or API key.
 ## Pullback orders (paper)
 
 The bot places these itself. Each waits on the chart **before** price gets there, is moved to the new average at every 4h
-close (no message for a move), and is cancelled if the trend flips. Once filled it manages its own stop. It runs on
+close and once an hour in between (no message for a move), and is cancelled if the trend flips. Once filled it manages its own stop. It runs on
 `monitor.symbols` and `monitor.perpSymbols` (SOXL, from WEEX's round-the-clock contract). Nothing is sent to an exchange.
 
-**What testing showed** (this engine, six coins, Binance 4h prices 2021 to 26 December 2026, WEEX fees from `config.json`,
+**Hourly moves** (`pullback.repriceMinutes`, 60; 0 turns them off): between closes the price at the hour takes the place
+of the oldest close in the average, so the order follows a fast market. An order price has already passed the new level of
+stays put until the close, and nothing the candle traded before a move can fill it. In a simpler simulation (16 coins,
+2021-2026, $1,667 a trade, after fees and funding) this made $29,900 against $25,500 for moving only at the close: more on
+the six coins here in 2024-26, about the same in 2021-23, and mixed on ten other coins. A modest gain, not a proven one.
+
+**What testing showed** (this engine, without the hourly moves, six coins, Binance 4h prices 2021 to 26 December 2026, WEEX fees from `config.json`,
 0.01% funding per 8h on longs, $10,000, positions capped at a sixth of it):
 
 | | Trades a day | Wins | Profit a day | Largest fall |
