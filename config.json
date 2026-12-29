@@ -9,8 +9,10 @@
       "BNB/USD",
       "ZEC/USD"
     ],
-    "perpSymbols": ["SOXL/USD", "HYPE/USD"],
-    "tradeSymbols": ["ETH/USD", "SOL/USD", "ZEC/USD", "SOXL/USD", "HYPE/USD"],
+    "perpSymbols": ["SOXL/USD", "HYPE/USD", "UNI/USD"],
+    "tradeSymbols": ["ETH/USD", "SOL/USD", "SOXL/USD", "ZEC/USD", "HYPE/USD", "UNI/USD"],
+    "firstSymbols": ["ETH/USD", "SOL/USD", "SOXL/USD"],
+    "heldForFirst": 2,
     "judge": true,
     "judgeSizes": false,
     "watch": true,

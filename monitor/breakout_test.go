@@ -88,11 +88,11 @@ func TestAccountLimits(t *testing.T) {
 	m := &Monitor{journal: j, cfg: config.MonitorConfig{Source: "kalshi", JournalDir: dir,
 		Account: config.AccountConfig{Equity: 1000, RiskPct: 1, MaxOpenTrades: 2, MaxDrawdownPct: 35}}}
 	m.streams = []*stream{{engine: &Engine{}}, {engine: &Engine{open: &Idea{}}}}
-	if why := m.blocked(); why != "" {
+	if why := m.blocked("BTC/USD"); why != "" {
 		t.Errorf("one of two trades open: %q", why)
 	}
 	m.streams[0].engine.open = &Idea{Status: StatusPending} // a waiting order counts too
-	if m.blocked() == "" {
+	if m.blocked("BTC/USD") == "" {
 		t.Error("two of two trades open should block")
 	}
 	m.streams = nil
@@ -101,19 +101,19 @@ func TestAccountLimits(t *testing.T) {
 	if err := j.Record(Event{Type: EventClose, Idea: lost}); err != nil {
 		t.Fatal(err)
 	}
-	if m.blocked() == "" {
+	if m.blocked("BTC/USD") == "" {
 		t.Error("a 40% loss should reach the 35% cut-off")
 	}
 	if err := AddSweep(ResumePath(dir, "kalshi"), Sweep{Time: time.Now()}); err != nil {
 		t.Fatal(err)
 	}
-	if why := m.blocked(); why != "" {
+	if why := m.blocked("BTC/USD"); why != "" {
 		t.Errorf("after resuming: %q", why)
 	}
 	if err := os.WriteFile(SweepPath(dir, "kalshi"), []byte("junk"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if m.blocked() == "" {
+	if m.blocked("BTC/USD") == "" {
 		t.Error("unreadable account records should block new trades")
 	}
 }

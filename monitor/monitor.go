@@ -248,7 +248,8 @@ func New(cfg *config.Config, feeds market.Set, journal *Journal) *Monitor {
 	rules := &LimitRules{FillBufferPct: mc.Limit.FillBufferPct}
 	add := func(strat, sym, tf string, feed market.Feed, ec EngineConfig) {
 		ec.Limit = rules
-		ec.Fees, ec.Account, ec.Blocked = mc.SourceFees(), mc.Account, m.blocked
+		ec.Fees, ec.Account = mc.SourceFees(), mc.Account
+		ec.Blocked = func() string { return m.blocked(sym) }
 		if !mc.Trades(sym) { // what is already open is still followed to its stop
 			ec.Blocked = func() string { return "new orders are off for this coin" }
 		}
@@ -328,29 +329,39 @@ func (m *Monitor) capital(fresh bool) Capital {
 	return m.account
 }
 
-// blocked says why the account's limits don't allow a new trade, or "" if they do. The
-// engines call it while the monitor is locked.
-func (m *Monitor) blocked() string {
+// blocked says why the account's limits don't allow a new trade on symbol, or "" if they
+// do. The engines call it while the monitor is locked.
+func (m *Monitor) blocked(symbol string) string {
 	c := m.capital(true)
 	switch {
 	case c.recordsBad:
 		return "the account records can't be read"
 	case c.Stopped:
 		return "the drawdown cut-off was reached"
-	case m.openTrades() >= m.cfg.Account.MaxOpenTrades:
-		return fmt.Sprintf("%d trades are already open", m.openTrades())
+	}
+	all, others := m.openTrades()
+	switch {
+	case all >= m.cfg.Account.MaxOpenTrades:
+		return fmt.Sprintf("%d trades are already open", all)
+	case m.cfg.HeldForFirst > 0 && !m.cfg.First(symbol) && others >= m.cfg.Account.MaxOpenTrades-m.cfg.HeldForFirst:
+		return fmt.Sprintf("the last %d slots are kept for first-choice coins", m.cfg.HeldForFirst)
 	}
 	return ""
 }
 
-func (m *Monitor) openTrades() int {
-	n := 0
+// openTrades counts the slots in use, and how many of them are held by coins that don't
+// come first. What is left open on a coin with new orders off takes no slot.
+func (m *Monitor) openTrades() (all, others int) {
 	for _, st := range m.streams {
-		if st.engine.open != nil {
-			n++
+		if st.engine.open == nil || !m.cfg.Trades(st.symbol) {
+			continue
+		}
+		all++
+		if !m.cfg.First(st.symbol) {
+			others++
 		}
 	}
-	return n
+	return all, others
 }
 
 func streamKey(strat, symbol, timeframe string) string {
@@ -843,7 +854,8 @@ func (m *Monitor) View() View {
 		SourceName: m.feed.Name(), Simulated: m.feed.Simulated(),
 		Ideas: m.journal.Ideas(), JournalErr: m.journalErr, Warnings: m.journal.Warnings, CSVPath: m.journal.CSVPath(),
 	}
-	v.Account, v.OpenTrades, v.Limits = m.capital(false), m.openTrades(), m.cfg.Account
+	v.Account, v.Limits = m.capital(false), m.cfg.Account
+	v.OpenTrades, _ = m.openTrades()
 	v.Market = m.market()
 	v.Fees = m.cfg.SourceFees()
 	v.RiskPct = m.cfg.Account.RiskFor(v.Market)

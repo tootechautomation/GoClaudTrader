@@ -455,7 +455,8 @@ func newWatcher(mc config.MonitorConfig, mon *monitor.Monitor) (*watch.Watcher, 
 	if err != nil {
 		return nil, err
 	}
-	w.Always = mc.PerpSymbols
+	// Every warning on a contract that comes first, such as SOXL; others only against a position.
+	w.Always = slices.DeleteFunc(slices.Clone(mc.PerpSymbols), func(s string) bool { return !mc.First(s) })
 	w.Positions = func() []watch.Position {
 		var out []watch.Position
 		for _, i := range mon.Held() {

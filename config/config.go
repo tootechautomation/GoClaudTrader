@@ -103,6 +103,11 @@ type MonitorConfig struct {
 
 	TradeSymbols []string `json:"tradeSymbols"` // coins that may get new orders; empty = all. Others are still watched
 
+	// FirstSymbols come first for the account's slots: HeldForFirst of maxOpenTrades are
+	// kept for them, so other coins can never fill the account.
+	FirstSymbols []string `json:"firstSymbols"`
+	HeldForFirst int      `json:"heldForFirst"`
+
 	Watch       bool           `json:"watch"`       // warn of sharp moves between candle closes, and record them
 	Judge       bool           `json:"judge"`       // weigh pullback orders against the market's condition, and record it
 	JudgeSizes  bool           `json:"judgeSizes"`  // let the verdict change the order's size; off since testing showed it cost money
@@ -125,6 +130,9 @@ type MonitorConfig struct {
 func (m MonitorConfig) Trades(symbol string) bool {
 	return len(m.TradeSymbols) == 0 || slices.Contains(m.TradeSymbols, symbol)
 }
+
+// First reports whether symbol has first call on the account's slots.
+func (m MonitorConfig) First(symbol string) bool { return slices.Contains(m.FirstSymbols, symbol) }
 
 // SavingsConfig sets how profit above the trading capital is moved into long-term spot.
 type SavingsConfig struct {
