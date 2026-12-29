@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.28.14** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.29.1** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -39,7 +39,10 @@ this. SOXL has too little contract history to test.
 
 Quicker trades on 15m candles after a big move (3 average hourly ranges from the day's high or low), long and short,
 on every symbol including SOXL. $1,000 each, its own journal (`journal/fast.json`) and score (`go run . fast`). It takes no
-account slots and doesn't touch the drawdown limit. Needs `watch`; set `fast` to false to turn it off.
+account slots and doesn't touch the drawdown limit. Needs `watch`.
+
+**Off since 2026.12.29.1** (`fast` false). Its record stays in `journal/fast.json`, and trades that were open are no longer
+followed. Set `fast` to true to turn it back on.
 
 | Rule | Entry | Stop |
 |---|---|---|

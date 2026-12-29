@@ -14,7 +14,7 @@
     "judge": true,
     "judgeSizes": false,
     "watch": true,
-    "fast": true,
+    "fast": false,
     "pullback": {
       "enabled": true,
       "timeframe": "4h",
