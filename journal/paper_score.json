@@ -98,5 +98,53 @@
   "seen": 1798447800,
   "closed": 1798447800,
   "r": -1.2138319526627221
+ },
+ {
+  "id": 5,
+  "coin": "SOL",
+  "kind": 7,
+  "side": 1,
+  "time": 1798607700,
+  "entry": 59.73,
+  "stop": 59.03359231732211,
+  "target": 61.819223048033656,
+  "score": -0.05776541116756123,
+  "checklist": 45,
+  "met": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798608600,
+  "r": 0
+ },
+ {
+  "id": 6,
+  "coin": "BTC",
+  "kind": 8,
+  "side": 1,
+  "time": 1798608600,
+  "entry": 48693,
+  "stop": 47660.3,
+  "target": 51791.09999999999,
+  "score": 0.013699507850783554,
+  "checklist": 55,
+  "met": [
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798608600,
+  "r": 0
  }
 ]
