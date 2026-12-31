@@ -37,13 +37,15 @@ func TestFrameFitsEveryWindowSize(t *testing.T) {
 	v := sampleView()
 	for _, screen := range []Screen{ScreenLive, ScreenHistory, ScreenHelp} {
 		for _, size := range [][2]int{{80, 24}, {100, 30}, {124, 40}, {200, 60}, {60, 12}, {40, 5}} {
-			lines := Frame(v, State{Screen: screen}, size[0], size[1], now)
-			if len(lines) > size[1] {
-				t.Errorf("screen %d at %v: %d lines overflow", screen, size, len(lines))
-			}
-			for _, l := range lines {
-				if visibleLen(l) > size[0] {
-					t.Errorf("screen %d at %v: wide line: %q", screen, size, l)
+			for _, desk := range []bool{false, true} {
+				lines := Frame(v, State{Screen: screen, Desk: desk}, size[0], size[1], now)
+				if len(lines) > size[1] {
+					t.Errorf("screen %d at %v: %d lines overflow", screen, size, len(lines))
+				}
+				for _, l := range lines {
+					if visibleLen(l) > size[0] {
+						t.Errorf("screen %d at %v: wide line: %q", screen, size, l)
+					}
 				}
 			}
 		}
@@ -54,6 +56,16 @@ func TestLiveScreenShowsTheTradePlan(t *testing.T) {
 	color.NoColor = true
 	text := strings.Join(Frame(sampleView(), State{}, 120, 40, now), "\n")
 	for _, want := range []string{"#3", "▲ LONG", "Entry 65,300.00", "Stop 65,100.00", "Target 65,700.00", "R:R 1:2.00", "+0.50R", "Take profit", "feed problem", "HTTP 503", "LIVE", "no orders"} {
+		if !strings.Contains(text, want) {
+			t.Errorf("missing %q in\n%s", want, text)
+		}
+	}
+}
+
+func TestPanelledPageShowsTheTradePlan(t *testing.T) {
+	color.NoColor = true
+	text := strings.Join(Frame(sampleView(), State{Desk: true}, 180, 48, now), "\n")
+	for _, want := range []string{"#3", "▲ LONG", "entry 65,300.00", "stop 65,100.00", "target 65,700.00", "+0.50R", "HTTP 503", "LIVE", "POSITIONS", "WATCHLIST", "RISK", "TRADE HISTORY", "v classic view"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("missing %q in\n%s", want, text)
 		}

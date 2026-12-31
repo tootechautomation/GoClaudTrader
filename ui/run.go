@@ -53,7 +53,7 @@ func RunPlain(ctx context.Context, mon *monitor.Monitor) {
 }
 
 // RunDashboard draws the live screen until the user quits or ctx is cancelled.
-func RunDashboard(ctx context.Context, cancel context.CancelFunc, mon *monitor.Monitor, bell bool) {
+func RunDashboard(ctx context.Context, cancel context.CancelFunc, mon *monitor.Monitor, bell, classic bool) {
 	out := color.Output
 
 	// Raw mode delivers single key presses. If it's unavailable (stdin is not a
@@ -76,7 +76,7 @@ func RunDashboard(ctx context.Context, cancel context.CancelFunc, mon *monitor.M
 	}()
 	defer wg.Wait()
 
-	st := State{}
+	st := State{Desk: !classic}
 	var screen screenBuffer
 	redraw := func() {
 		v := mon.View()
@@ -191,6 +191,8 @@ func handleKey(k byte, st *State, mon *monitor.Monitor) bool {
 		}
 	case '?':
 		st.Screen = ScreenHelp
+	case 'v', 'V':
+		st.Desk, st.Screen, st.Scroll = !st.Desk, ScreenLive, 0
 	case 'm', 'M':
 		st.Screen, st.Scroll = ScreenLive, 0
 	case 's', 'S':

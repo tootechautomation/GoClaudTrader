@@ -73,8 +73,25 @@ type Options struct {
 	Positions   []Position
 	Levels      []Level
 	Markers     []Marker
+	Simple      bool      // the EMAs are plain moving averages instead
+	Channels    []Segment // trend lines found over the whole history, drawn like the trendlines
 	FormatPrice func(float64) string
 	TimeFormat  string
+}
+
+// Segment is a straight line between two times; a minor one is drawn fainter.
+type Segment struct {
+	From, To       time.Time
+	Price, ToPrice float64
+	Minor          bool
+}
+
+// average names the kind of moving average drawn.
+func (o Options) average() string {
+	if o.Simple {
+		return "MA"
+	}
+	return "EMA"
 }
 
 type style int
@@ -181,6 +198,9 @@ func Render(o Options) []string {
 	var emas [][]float64
 	for _, p := range o.EMAs {
 		line := ema(bars, p)
+		if o.Simple {
+			line = sma(bars, p)
+		}
 		if len(line) > plotCols {
 			line = line[len(line)-plotCols:]
 		}
@@ -244,7 +264,7 @@ func Render(o Options) []string {
 	}
 	// Lines go under the candles and never stretch the price scale: parts off the chart are left out.
 	put := func(col int, price float64, ch rune, st style) {
-		if price < lo || price > hi {
+		if math.IsNaN(price) || price < lo || price > hi {
 			return
 		}
 		if r := toRow(price); grid[r][col].ch == ' ' || grid[r][col].ch == '╌' {
@@ -287,6 +307,26 @@ func Render(o Options) []string {
 		}
 		for i, b := range bars {
 			put(i+offset, g.At(b.Time), ch, guideStyle(g.Span))
+		}
+	}
+	for _, s := range o.Channels {
+		span := s.To.Sub(s.From).Seconds()
+		if span <= 0 {
+			continue
+		}
+		ch := '─'
+		switch rise := (s.ToPrice - s.Price) / (hi - lo) * float64(plotRows); {
+		case s.Minor:
+			ch = '┈'
+		case rise > 1:
+			ch = '╱'
+		case rise < -1:
+			ch = '╲'
+		}
+		for i, b := range bars {
+			if !b.Time.Before(s.From) && !b.Time.After(s.To) {
+				put(i+offset, s.Price+(s.ToPrice-s.Price)*b.Time.Sub(s.From).Seconds()/span, ch, stTrend)
+			}
 		}
 	}
 	for i, b := range bars {
@@ -332,8 +372,9 @@ func Render(o Options) []string {
 	// Lines are stored bottom-up in grid; output is top-down.
 	var tags []tag
 	for n, line := range emas {
-		v := line[len(line)-1]
-		tags = append(tags, tag{v, fmt.Sprintf("◄ EMA%d %s", o.EMAs[n], format(v)), emaStyle(n)})
+		if v := line[len(line)-1]; !math.IsNaN(v) {
+			tags = append(tags, tag{v, fmt.Sprintf("◄ %s%d %s", o.average(), o.EMAs[n], format(v)), emaStyle(n)})
+		}
 	}
 	for _, g := range o.Guides { // only those on the chart get a label
 		if at := bars[len(bars)-1].Time; g.At(at) >= lo && g.At(at) <= hi {
@@ -517,6 +558,22 @@ func timeAxis(bars []strategy.Bar, axisWidth, offset, plotCols, wide int, layout
 	return styles[stAxis].Sprint(strings.Repeat(" ", axisWidth+2) + string(line))
 }
 
+// sma has NaN until there are enough candles, which put leaves off the chart.
+func sma(bars []strategy.Bar, period int) []float64 {
+	out, sum := make([]float64, len(bars)), 0.0
+	for i, b := range bars {
+		sum += b.Close
+		if i >= period {
+			sum -= bars[i-period].Close
+		}
+		out[i] = math.NaN()
+		if i >= period-1 {
+			out[i] = sum / float64(period)
+		}
+	}
+	return out
+}
+
 func ema(bars []strategy.Bar, period int) []float64 {
 	out := make([]float64, len(bars))
 	k := 2.0 / (float64(period) + 1)
@@ -572,7 +629,7 @@ func legend(o Options, format func(float64) string, width int) string {
 		}
 	}
 	for n, p := range o.EMAs {
-		add(emaStyle(n), fmt.Sprintf("•• EMA %d", p))
+		add(emaStyle(n), fmt.Sprintf("•• %s %d", o.average(), p))
 	}
 	if o.Average > 0 {
 		add(stAverage, "┄┄ 50-day avg "+format(o.Average))
@@ -623,4 +680,16 @@ func guideStyle(span string) style {
 
 func guideText(g strategy.Guide, at time.Time, format func(float64) string) string {
 	return "◄ " + g.Name + " " + format(g.At(at))
+}
+
+// Held says what was held during the candle from start to end: 1 long, -1 short, 0 nothing.
+// A zero end means the newest candle.
+func Held(positions []Position, start, end time.Time) int {
+	switch heldStyle(positions, start, end) {
+	case stUp:
+		return 1
+	case stDown:
+		return -1
+	}
+	return 0
 }

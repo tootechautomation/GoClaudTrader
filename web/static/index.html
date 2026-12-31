@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1017">
+<title>GoTrendTrader</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232962ff'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">◆</div>GOTRENDTRADER</div>
+  <div class="ticker">
+    <span class="sym" id="sym">—</span>
+    <span class="price num" id="price">—</span>
+    <span class="chg num" id="chg"></span>
+  </div>
+  <div class="badges" id="badges"></div>
+  <div class="spacer"></div>
+  <div class="conn"><button class="toggle" id="bell" title="Sound on a new order, fill, stop move or close">Sound off</button><span class="dot" id="dot"></span><span id="status">connecting…</span><span class="clock num" id="clock"></span></div>
+</header>
+<div class="alertbar" id="alertbar" role="status"></div>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Account summary"></section>
+
+  <div class="grid-main">
+    <div class="main-col">
+    <section class="card chart-card" aria-label="Price chart">
+      <div class="hd">
+        <h2>Price</h2>
+        <div class="seg" id="syms" role="group" aria-label="Symbol"></div>
+        <div class="seg" id="tfs" role="group" aria-label="Candle size"></div>
+        <div class="right">
+          <button class="toggle" data-t="auto" title="Follow the newest trade (a)">Auto</button>
+          <button class="toggle" data-t="ma20" title="20-candle simple moving average">MA 20</button>
+          <button class="toggle" data-t="ma50" title="50-candle simple moving average">MA 50</button>
+          <button class="toggle" data-t="channels" title="Automatic trend lines and channels: major, medium, short">Channels</button>
+          <button class="toggle" data-t="lines" title="The lines the strategies read: trendlines, 8h/daily/weekly lines, 50-day average">Strategy lines</button>
+          <button class="toggle" data-t="vol" title="Volume">Volume</button>
+          <button class="toggle" data-t="trades" title="Entries and exits">Trades</button>
+          <button class="toggle" data-t="bytrade" title="Colour candles by the trade held, as the terminal does">Trade colours</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="legend" id="legend"></div>
+        <div id="chart"></div>
+      </div>
+      <div class="keyrow">
+        <span><span class="sw" style="border-color:#ff9800"></span>MA 20</span>
+        <span><span class="sw" style="border-color:#d4e157"></span>MA 50</span>
+        <span class="up">▲ entry</span>
+        <span>● exit (green win · red loss)</span>
+        <span><span class="sw dash" style="border-color:var(--up)"></span>target</span>
+        <span><span class="sw dash" style="border-color:var(--blue)"></span>entry</span>
+        <span><span class="sw dash" style="border-color:var(--down)"></span>stop</span>
+        <span id="chartStatus"></span>
+      </div>
+      <div class="keyrow chan" id="chanInfo"></div>
+    </section>
+      <section class="card">
+        <div class="hd"><h2>Watchlist</h2><div class="right">24h</div></div>
+        <div class="bd" id="watch"></div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="card">
+        <div class="hd"><h2>Orders &amp; positions</h2><div class="right" id="posRight"></div></div>
+        <div class="bd" id="positions"></div>
+      </section>
+      <section class="card">
+        <div class="hd"><h2>Risk</h2><div class="right" id="riskRight"></div></div>
+        <div class="bd" id="risk"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card" id="details" aria-label="Details">
+    <div class="tabs" role="tablist">
+      <button class="on" data-pane="signals">Signals</button>
+      <button data-pane="trades">Trades<span class="count" id="cTrades"></span></button>
+      <button data-pane="perf">Performance</button>
+      <button data-pane="books">Books</button>
+      <button data-pane="context">Market context</button>
+      <button data-pane="help">Help</button>
+    </div>
+    <div class="pane on" id="pane-signals"></div>
+    <div class="pane" id="pane-trades">
+      <div class="toolbar">
+        <div class="seg" id="tradeFilter">
+          <button class="on" data-f="all">All</button><button data-f="win">Wins</button><button data-f="loss">Losses</button>
+        </div>
+        <button class="btn ghost" id="csv">Download CSV</button>
+        <span class="note" id="totals"></span>
+      </div>
+      <div class="tbl-wrap"><table id="tradeTable"></table></div>
+    </div>
+    <div class="pane" id="pane-perf">
+      <div class="stat-grid" id="perfStats"></div>
+      <h3>Balance from closed trades</h3>
+      <div class="subchart" id="eqChart"></div>
+      <p class="note" id="perfNote"></p>
+      <div class="two">
+        <div><h3>By symbol</h3><div class="tbl-wrap"><table id="perfSym"></table></div></div>
+        <div><h3>By timeframe</h3><div class="tbl-wrap"><table id="perfTF"></table></div></div>
+      </div>
+    </div>
+    <div class="pane" id="pane-books"></div>
+    <div class="pane" id="pane-context"></div>
+    <div class="pane" id="pane-help">
+      <div class="help">
+        <p>This app only reports trade ideas. It cannot place orders and uses no account or API key. This page is view only.</p>
+        <p><b>Limit order</b>: every entry starts here, with its price, stop and expiry, so you can place the same order. It fills only if price trades through the limit.</p>
+        <p><b>Not filled</b>: the order expired or was cancelled. It is logged but not counted as a trade.</p>
+        <p><b>Stop loss</b>: exit here if wrong. It only ever moves in your favour; <b>MOVE STOP</b> says when.</p>
+        <p><b>R</b>: result in units of risk. +1R made what the stop risked; −1R is a full stop.</p>
+        <p><b>Void</b>: the outcome can't be known (for example, the monitor was offline); it is not scored.</p>
+        <p><b>Chart</b>: moving averages and channels are for reading only; no strategy trades on them. Other timeframes are for viewing only.</p>
+        <p><b>Keys</b>: 1–9 or [ ] timeframe · n next symbol · a auto chart · s signals · h trades · b books · ? help.</p>
+      </div>
+    </div>
+  </section>
+  <footer>Paper trading. GoTrendTrader never sends orders. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
+</main>
+
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

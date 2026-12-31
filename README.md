@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.29.2** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.31.2** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -457,6 +457,37 @@ and expiry, so you can place the same order.
     go run . help            # all options
 
 Keys: `1`-`9` or `[` `]` chart timeframe · `n` next symbol · `z` wide candles · `a` auto chart · `h` history (`↑`/`↓` to scroll) · `?` help · `q` quit
+
+## Dashboard layouts
+
+The terminal opens on a panelled page: a price strip, the chart, and boxes for positions, the watchlist,
+risk and trade history. Its chart has 20 and 50 candle moving averages and automatic trend lines.
+
+**To go back to the original terminal**, press `v` (and `v` again to return), or start with:
+
+    go run . -classic
+
+The classic page keeps its EMA 21/50 chart. The other pages (signals, books, history, help) are the same in both.
+
+## Browser dashboard (optional)
+
+A view-only page in the browser, beside the terminal dashboard, off unless asked for. The terminal does
+everything without it, and no browser is needed on the machine running the app.
+
+    go run . -web 127.0.0.1:8787        # then open http://127.0.0.1:8787
+
+It has tiles for the account, an interactive chart (zoom, pan, crosshair) with MA 20, MA 50, trend channels,
+volume, entries and exits, cards for positions, a watchlist, and tabs for signals, trades (with CSV
+download), performance, books and market context.
+
+It only listens on this machine and has no password. On a VPS, keep it that way and open a tunnel from
+your own computer, then browse to the same address there:
+
+    ssh -L 8787:127.0.0.1:8787 user@your-vps
+
+The moving averages and trend lines are for reading only; no strategy trades on them. Charts are drawn with
+[TradingView Lightweight Charts](https://www.tradingview.com/) 4.2.2 (Apache 2.0, license in
+`web/static/vendor/`), served by the app itself, so the page loads nothing from the internet.
 
 ## Timeframes
 

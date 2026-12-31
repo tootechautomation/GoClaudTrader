@@ -18,6 +18,7 @@ const newBadgeFor = 30 * time.Second
 // State is what the user has chosen on screen.
 type State struct {
 	Screen      Screen
+	Desk        bool   // the panelled main page; false = the classic one
 	ChartSymbol string // "" follows the most recent trade idea automatically
 	ChartTF     string // "" follows the most recent trade idea automatically
 	Scroll      int    // offset on the history, signals and books screens
@@ -52,7 +53,11 @@ func Frame(v monitor.View, st State, w, h int, now time.Time) []string {
 	case ScreenBooks:
 		lines = sectionScreen(v, st, monitor.PageBooks, w, h, now)
 	default:
-		lines = liveScreen(v, st, w, h, now)
+		if st.Desk {
+			lines = deskScreen(v, st, w, h, now)
+		} else {
+			lines = liveScreen(v, st, w, h, now)
+		}
 	}
 	if len(lines) > h {
 		lines = lines[:h]
@@ -629,6 +634,22 @@ func judgeLine(i monitor.Idea) []string {
 	return []string{"      " + cDim.Sprint("judge: "+i.Judgement.Summary())}
 }
 
+func isNew(i monitor.Idea, now time.Time) bool { return now.Sub(i.OpenedAt) < newBadgeFor }
+
+func justFilled(i monitor.Idea, now time.Time) bool { return now.Sub(filledAt(i)) < newBadgeFor }
+
+func filledAt(i monitor.Idea) time.Time {
+	if i.FilledAt.IsZero() {
+		return i.OpenedAt
+	}
+	return i.FilledAt
+}
+
+// stopMoved stays true for a quarter of a candle after a stop moves, so it's hard to miss.
+func stopMoved(i monitor.Idea, interval time.Duration, now time.Time) bool {
+	return !i.StopMovedAt.IsZero() && now.Sub(i.StopMovedAt) < max(interval/4, newBadgeFor)
+}
+
 // openIdeas lists limit orders waiting to fill and positions that are running. In a wide
 // window everything needed to place the same order is on the first line of each; a narrow
 // one gives each a single line.
@@ -648,7 +669,7 @@ func openIdeas(v monitor.View, w int, now time.Time) []box {
 		if i.Status == monitor.StatusPending {
 			waiting++
 			badge := ""
-			if now.Sub(i.OpenedAt) < newBadgeFor {
+			if isNew(i, now) {
 				badge = " " + cNew.Sprint(" NEW ")
 			}
 			if narrow {
@@ -684,13 +705,12 @@ func openIdeas(v monitor.View, w int, now time.Time) []box {
 		if began.IsZero() {
 			began = i.OpenedAt
 		}
-		if now.Sub(began) < newBadgeFor {
+		if justFilled(i, now) {
 			badge = " " + cNew.Sprint(" FILLED ")
 		}
-		// A stop that moved stays flagged for a quarter of a candle, so it's hard to miss.
-		// It leads the line beside the stop price, where a narrow window can't cut it off.
+		// The flag leads the line beside the stop price, where a narrow window can't cut it off.
 		moved := ""
-		if !i.StopMovedAt.IsZero() && now.Sub(i.StopMovedAt) < max(s.Interval/4, newBadgeFor) {
+		if stopMoved(i, s.Interval, now) {
 			moved = cNew.Sprint(" MOVE STOP ") + " "
 		}
 		if narrow {
@@ -866,8 +886,21 @@ func chartBlock(v monitor.View, st State, w, h int) []string {
 	if status != "" {
 		return append(lines, cDim.Sprint(" "+status))
 	}
+	opts := chartOptions(v, symbol, tf, data)
+	opts.Width, opts.Height = w, h-1
+	opts.Wide = wideCandles(st, w)
+	body := chart.Render(opts)
+	if body == nil {
+		return append(lines, cDim.Sprint(" Waiting for candles…"))
+	}
+	return append(lines, body...)
+}
+
+// chartOptions is what goes on a chart of these candles, apart from its size. The browser
+// dashboard draws from the same, so the two always show the same lines and marks.
+func chartOptions(v monitor.View, symbol, tf string, data monitor.ChartData) chart.Options {
 	opts := chart.Options{
-		Bars: data.Bars, Forming: data.Forming, Width: w, Height: h - 1, EMAs: []int{21, 50}, Trendlines: true, Legend: true,
+		Bars: data.Bars, Forming: data.Forming, EMAs: []int{21, 50}, Trendlines: true, Legend: true,
 		ByPosition: true, Positions: positionsFor(v.Ideas, symbol),
 		FormatPrice: Price, Markers: markersFor(v.Ideas, symbol, firstBarTime(data.Bars)),
 	}
@@ -893,15 +926,10 @@ func chartBlock(v monitor.View, st State, w, h int) []string {
 	if average, _, ok := strategy.DailyAverage(data.Bars, regimeDays); ok {
 		opts.Average = average
 	}
-	opts.Wide = wideCandles(st, w)
 	if v.Guides != nil {
 		opts.Guides = v.Guides(symbol)
 	}
-	body := chart.Render(opts)
-	if body == nil {
-		return append(lines, cDim.Sprint(" Waiting for candles…"))
-	}
-	return append(lines, body...)
+	return opts
 }
 
 func firstBarTime(bars []strategy.Bar) time.Time {
@@ -985,6 +1013,8 @@ func helpScreen(v monitor.View, w, h int, now time.Time) []string {
 	lines = append(lines, rule(w, " HOW TO READ THIS SCREEN"))
 	lines = append(lines,
 		cHead.Sprint(" Pages")+cDim.Sprint("   m main · s signals (news, warnings, market read) · b books · h history"),
+		"",
+		" v switches the main page between the panelled layout and the classic one (or start with -classic).",
 		"",
 		" This app only reports trade ideas. It cannot place orders and uses no account or API key.",
 		"",

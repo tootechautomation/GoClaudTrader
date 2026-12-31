@@ -28,6 +28,7 @@ import (
 	"trendtraderv2025/m/v2/strength"
 	"trendtraderv2025/m/v2/ui"
 	"trendtraderv2025/m/v2/watch"
+	"trendtraderv2025/m/v2/web"
 )
 
 const usage = `GoTrendTrader: live trade-idea monitor. Reports ideas only; it cannot place orders.
@@ -56,6 +57,8 @@ Monitor options:
   -source weex|okx|kalshi|kraken|test
                              Override monitor.source in config.json
   -symbols BTC/USD,ETH/USD   Override monitor.symbols in config.json
+  -classic                   Start the terminal in its original layout (the v key switches)
+  -web 127.0.0.1:8787        Also serve a view-only dashboard to a browser (off by default)
 
 History options:
   -source weex|okx|kalshi|kraken|test
@@ -157,6 +160,8 @@ func runMonitor(args []string) error {
 	fs := flag.NewFlagSet("monitor", flag.ContinueOnError)
 	source := fs.String("source", "", "weex, okx, kalshi, kraken or test")
 	symbols := fs.String("symbols", "", "comma-separated symbols, e.g. BTC/USD,ETH/USD")
+	classic := fs.Bool("classic", false, "start the terminal dashboard in its original layout (v switches)")
+	webAddr := fs.String("web", "", "serve a view-only browser dashboard on this local address")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -390,8 +395,20 @@ func runMonitor(args []string) error {
 		}
 		return out
 	})
+	if *webAddr != "" {
+		own, err := market.New(cfg.Monitor) // feeds of its own, as each remembers what it has handed over
+		if err != nil {
+			return err
+		}
+		if err := web.Start(ctx, *webAddr, ui.Version, mon.View, own.Build); err != nil {
+			return err
+		}
+		if !ui.IsInteractive() {
+			fmt.Println("Browser dashboard: http://" + *webAddr)
+		}
+	}
 	if ui.IsInteractive() {
-		ui.RunDashboard(ctx, cancel, mon, cfg.Monitor.AlertBell)
+		ui.RunDashboard(ctx, cancel, mon, cfg.Monitor.AlertBell, *classic)
 		ui.PrintSessionSummary(journal.Ideas(), journal.CSVPath())
 	} else {
 		ui.RunPlain(ctx, mon)
