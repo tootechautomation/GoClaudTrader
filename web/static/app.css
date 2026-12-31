@@ -263,10 +263,86 @@ td.why { white-space: normal; min-width: 240px; }
 #syms { flex-wrap: wrap; }
 
 /* Long text lists run in columns instead of leaving a wide screen mostly empty. */
-#pane-signals, #pane-books, #pane-context { columns: 560px; column-gap: 28px; }
+.cols { columns: 560px; column-gap: 28px; }
 h3 { break-after: avoid; }
 /* A phone on its side. */
 @media (max-height: 500px) {
   header.top { position: static; }
   .chart-wrap { height: max(260px, 90vh); }
+}
+
+/* ---------- fit to one screen ---------- */
+/* On a desktop window every panel is on screen at once; long lists scroll inside their own panel.
+   Smaller windows keep the scrolling layouts above. */
+@media (min-width: 1181px) and (min-height: 600px) {
+  body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  header.top { padding-top: 6px; padding-bottom: 6px; }
+  main {
+    flex: 1; min-height: 0; padding: 8px 10px; gap: 8px;
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 23vw, 900px);
+    grid-template-rows: auto minmax(0, 1fr) auto clamp(140px, 26vh, 460px);
+    grid-template-areas: "kpis kpis" "chart pos" "chart risk" "details watch";
+  }
+  .grid-main, .main-col, .side, .side-in { display: contents; }
+  footer { display: none; }
+
+  .kpis { grid-area: kpis; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  .kpi { padding: 6px 10px; }
+  .kpi .label { font-size: 10px; letter-spacing: .03em; }
+  .kpis .kpi .value { font-size: clamp(13px, 1.15vw, 19px); margin-top: 1px; }
+  .kpi .sub { font-size: 10.5px; margin-top: 1px; }
+  .meter { height: 4px; margin-top: 3px; }
+
+  .card > .hd { padding: 6px 10px; }
+  .card > .bd { padding: 8px 10px; }
+  .chart-card { grid-area: chart; display: flex; flex-direction: column; min-height: 0; }
+  .chart-card .hd { gap: 6px; }
+  .chart-card .seg button { padding: 3px 7px; }
+  .chart-card .toggle { padding: 2px 6px; }
+  .chart-wrap { flex: 1; height: auto; min-height: 0; }
+  .keyrow { padding: 3px 10px; gap: 2px 12px; font-size: 11px; }
+  .keyrow:empty { display: none; }
+
+  .pos-card { grid-area: pos; min-height: 0; }
+  .side .card:last-child { grid-area: risk; }
+  .riskrow { padding: 2px 0; }
+  .phase-box { padding: 5px 10px; margin-bottom: 4px; }
+
+  .watch-card, #details { min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .watch-card { grid-area: watch; }
+  .watch-card > .bd { flex: 1; min-height: 0; overflow-y: auto; }
+  #details { grid-area: details; }
+  .tabs { flex: none; padding-top: 2px; }
+  .tabs button { padding: 5px 10px; }
+  .pane { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px; }
+  .feed, .tbl-wrap.tall, #pane-trades .tbl-wrap { max-height: none; overflow-y: visible; }
+  .subchart { height: max(140px, 18vh); }
+  .alertbar { padding-top: 3px; padding-bottom: 3px; font-size: 12px; }
+
+  /* Tighter position cards and watchlist rows, so more of them show. */
+  #positions { gap: 6px; }
+  .pos { padding: 6px 9px; gap: 3px; }
+  .pos .pnl { font-size: 14px; }
+  .pos .pnl small { display: inline; margin-left: 6px; }
+  .pos .gauge { margin: 2px 0 0; height: 6px; }
+  .pos .facts { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 2px 6px; }
+  .pos .facts div span { font-size: 9.5px; letter-spacing: .02em; }
+  .pos .facts div b { font-size: 11.5px; }
+  .pos .why.muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #watch { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 12px; }
+  .watch { grid-template-columns: 40px 1fr auto; gap: 0 6px; padding: 3px 2px; font-size: 12px; }
+  .watch .st, .watch .more { grid-column: 1 / -1; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* A laptop-height window: give the chart the room its colour keys take. */
+@media (min-width: 1181px) and (min-height: 600px) and (max-height: 820px) {
+  .chart-card .keyrow:not(.chan) span:not(#chartStatus) { display: none; }
+  .chart-card .keyrow.chan { display: none; }
+  .chart-card .keyrow:has(#chartStatus:empty) { display: none; }
+  .chart-card .seg button { padding: 2px 5px; font-size: 11px; }
+  .chart-card .toggle { padding: 1px 5px; font-size: 11px; }
+  .watch .more { display: none; }
+  #risk { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  #risk .phase-box { grid-column: 1 / -1; }
+  .riskrow { display: flex; justify-content: space-between; gap: 6px; }
+  .riskrow .meter { display: none; }
 }

@@ -317,7 +317,7 @@
           ${fact('Stop', px(p.stop))}${fact('Price', px(p.last))}${fact('Size', money(p.notional))}
           ${fact('Risk', p.riskPct + '%')}${fact(p.waiting ? 'Target' : 'If stopped', p.waiting ? esc(p.target) : money(p.atStop, true))}${fact(p.waiting ? 'R:R' : 'Held', p.waiting ? esc(p.rr) : dur(p.mins))}
         </div>
-        ${p.judge ? `<div class="why muted">judge: ${esc(p.judge)}</div>` : ''}
+        ${p.judge ? `<div class="why muted" title="${esc(p.judge)}">judge: ${esc(p.judge)}</div>` : ''}
       </div>`;
     }).join('') : '<div class="empty">Flat. Watching for a setup.</div>';
   }
@@ -352,7 +352,7 @@
     return groups;
   }
   function renderText() {
-    const list = (groups) => groups.length ? groups.map((g) => block(...g)).join('') : '<div class="empty">Nothing to show yet.</div>';
+    const list = (groups) => groups.length ? '<div class="cols">' + groups.map((g) => block(...g)).join('') + '</div>' : '<div class="empty">Nothing to show yet.</div>';
     const news = S.panels.filter((p) => p.page === 0).flatMap((p) => p.lines);
     $('#pane-signals').innerHTML = list((news.length ? [['News due', news]] : []).concat(sections(1)));
     $('#pane-books').innerHTML = list(sections(2));
