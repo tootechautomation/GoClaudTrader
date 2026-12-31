@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.31.2** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.31.3** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -478,7 +478,7 @@ everything without it, and no browser is needed on the machine running the app.
 
 It has tiles for the account, an interactive chart (zoom, pan, crosshair) with MA 20, MA 50, trend channels,
 volume, entries and exits, cards for positions, a watchlist, and tabs for signals, trades (with CSV
-download), performance, books and market context.
+download), performance, books and market context. It resizes to the window, from a phone to a large monitor.
 
 It only listens on this machine and has no password. On a VPS, keep it that way and open a tunnel from
 your own computer, then browse to the same address there:
