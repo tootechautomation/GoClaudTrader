@@ -5111,7 +5111,8 @@
   "text": "rejected at the 1h 20 average 48294.6",
   "price": 48218.9,
   "idea": 1,
-  "after1h": 48211.1
+  "after1h": 48211.1,
+  "after4h": 48659.5
  },
  {
   "at": "2026-12-30T01:47:34.827970919Z",
@@ -5121,7 +5122,8 @@
   "text": "Prediction: A $10,000 Investment in Nvidia Right Now Could Be Worth This Much by the End of 2027 in a Best-Ca…",
   "price": 37.64,
   "idea": 8,
-  "after1h": 37.48
+  "after1h": 37.48,
+  "after4h": 38.25
  },
  {
   "at": "2026-12-30T02:15:32.846240327Z",
@@ -5131,7 +5133,8 @@
   "text": "AWS Raises Nvidia B200 Rental Rates By 10% — What's Driving The Hikes",
   "price": 37.44,
   "idea": 8,
-  "after1h": 37.58
+  "after1h": 37.58,
+  "after4h": 38.25
  },
  {
   "at": "2026-12-30T02:17:31.828188541Z",
@@ -5141,7 +5144,8 @@
   "text": "rejected at the 1h 5 average 457.838",
   "price": 457.26,
   "idea": 4,
-  "after1h": 456.65
+  "after1h": 456.65,
+  "after4h": 460.51
  },
  {
   "at": "2026-12-30T02:22:37.818407008Z",
@@ -5152,7 +5156,8 @@
   "price": 59.45,
   "idea": 2,
   "against": true,
-  "after1h": 59.35
+  "after1h": 59.35,
+  "after4h": 60.27
  },
  {
   "at": "2026-12-30T02:27:56.662713091Z",
@@ -5162,7 +5167,8 @@
   "text": "Rapid7 Stock Gets New AI Testing Tools With NVIDIA Deal",
   "price": 37.67,
   "idea": 8,
-  "after1h": 37.58
+  "after1h": 37.58,
+  "after4h": 38.25
  },
  {
   "at": "2026-12-30T02:33:38.188685797Z",
@@ -5173,7 +5179,8 @@
   "price": 1542.32,
   "idea": 7,
   "against": true,
-  "after1h": 1544.26
+  "after1h": 1544.26,
+  "after4h": 1571.74
  },
  {
   "at": "2026-12-30T02:33:40.180878762Z",
@@ -5183,7 +5190,8 @@
   "text": "rejected at the 1h 5 average 0.046234",
   "price": 0.0461,
   "idea": 3,
-  "after1h": 0.04599
+  "after1h": 0.04599,
+  "after4h": 0.04644
  },
  {
   "at": "2026-12-30T02:33:45.184604024Z",
@@ -5194,7 +5202,8 @@
   "price": 4.519,
   "idea": 10,
   "against": true,
-  "after1h": 4.528
+  "after1h": 4.528,
+  "after4h": 4.613
  },
  {
   "at": "2026-12-30T02:39:08.413633739Z",
@@ -5204,7 +5213,8 @@
   "text": "held at the 1h 5 average 867.992",
   "price": 871.39,
   "idea": 6,
-  "after1h": 876.69
+  "after1h": 876.69,
+  "after4h": 933.8
  },
  {
   "at": "2026-12-30T03:25:10.582166549Z",
@@ -5214,7 +5224,8 @@
   "text": "rejected at the 1h 5 average 457.45",
   "price": 456.59,
   "idea": 4,
-  "after1h": 455.48
+  "after1h": 455.48,
+  "after4h": 458.08
  },
  {
   "at": "2026-12-30T03:33:24.654589815Z",
@@ -5224,7 +5235,8 @@
   "text": "NVDA Vs. AVGO — Strategist Picks Nvidia Over Broadcom Even As The Stocks ‘Work Well As A Pair’",
   "price": 37.56,
   "idea": 8,
-  "after1h": 37.27
+  "after1h": 37.27,
+  "after4h": 37.9
  },
  {
   "at": "2026-12-30T03:40:03.348097757Z",
@@ -5234,7 +5246,8 @@
   "text": "rejected at the 1h 20 average 48216.4",
   "price": 48117.1,
   "idea": 1,
-  "after1h": 47926.3
+  "after1h": 47926.3,
+  "after4h": 48657.4
  },
  {
   "at": "2026-12-30T03:44:48.125688157Z",
@@ -5244,7 +5257,8 @@
   "text": "Bitcoin’s Coinbase Discount Just Hit Its Longest Streak On Record— Are US Buyers Finally Coming Back?",
   "price": 48115.5,
   "idea": 1,
-  "after1h": 47926.3
+  "after1h": 47926.3,
+  "after4h": 48657.4
  },
  {
   "at": "2026-12-30T04:30:32.603841492Z",
@@ -5254,7 +5268,9 @@
   "text": "rejected at the 1h 20 average 1542.86",
   "price": 1539.68,
   "idea": 7,
-  "against": true
+  "against": true,
+  "after1h": 1573.29,
+  "after4h": 1575.22
  },
  {
   "at": "2026-12-30T05:09:34.120104929Z",
@@ -5263,7 +5279,9 @@
   "dir": 1,
   "text": "+3.2% in 15 minutes",
   "price": 904.65,
-  "idea": 6
+  "idea": 6,
+  "after1h": 935.21,
+  "after4h": 948.82
  },
  {
   "at": "2026-12-30T05:13:07.596405083Z",
@@ -5272,7 +5290,9 @@
   "dir": 1,
   "text": "3x usual volume, +1.1%",
   "price": 1559.52,
-  "idea": 7
+  "idea": 7,
+  "after1h": 1576.13,
+  "after4h": 1571.85
  },
  {
   "at": "2026-12-30T05:14:05.97478722Z",
@@ -5281,7 +5301,9 @@
   "dir": 1,
   "text": "3x usual volume, +3.8%",
   "price": 909.01,
-  "idea": 6
+  "idea": 6,
+  "after1h": 935.21,
+  "after4h": 948.82
  },
  {
   "at": "2026-12-30T05:15:40.536572975Z",
@@ -5291,7 +5313,9 @@
   "text": "4x usual volume, +1.1%",
   "price": 48537.3,
   "idea": 1,
-  "against": true
+  "against": true,
+  "after1h": 48741.3,
+  "after4h": 48716.6
  },
  {
   "at": "2026-12-30T05:15:42.535027015Z",
@@ -5301,7 +5325,9 @@
   "text": "+1.5% in 15 minutes",
   "price": 60.01,
   "idea": 2,
-  "against": true
+  "against": true,
+  "after1h": 60.27,
+  "after4h": 60.56
  },
  {
   "at": "2026-12-30T05:15:58.649203297Z",
@@ -5311,7 +5337,9 @@
   "text": "+1.6% in 15 minutes",
   "price": 48735.3,
   "idea": 1,
-  "against": true
+  "against": true,
+  "after1h": 48741.3,
+  "after4h": 48716.6
  },
  {
   "at": "2026-12-30T05:15:59.652067203Z",
@@ -5320,7 +5348,9 @@
   "dir": 1,
   "text": "+1.4% in 15 minutes",
   "price": 1568.15,
-  "idea": 7
+  "idea": 7,
+  "after1h": 1579.28,
+  "after4h": 1574.9
  },
  {
   "at": "2026-12-30T05:16:01.654097806Z",
@@ -5330,7 +5360,9 @@
   "text": "+1.5% in 15 minutes",
   "price": 0.04673,
   "idea": 3,
-  "against": true
+  "against": true,
+  "after1h": 0.04669,
+  "after4h": 0.04671
  },
  {
   "at": "2026-12-30T05:16:02.650015855Z",
@@ -5340,7 +5372,9 @@
   "text": "+1.0% in 15 minutes",
   "price": 460.8,
   "idea": 4,
-  "against": true
+  "against": true,
+  "after1h": 460.51,
+  "after4h": 460.39
  },
  {
   "at": "2026-12-30T05:24:14.772103659Z",
@@ -5348,7 +5382,9 @@
   "kind": "failed at average",
   "dir": -1,
   "text": "rejected at the 1h 20 average 66.0201",
-  "price": 65.786
+  "price": 65.786,
+  "after1h": 65.955,
+  "after4h": 64.663
  },
  {
   "at": "2026-12-30T05:25:32.828448044Z",
@@ -5357,6 +5393,2242 @@
   "dir": 0,
   "text": "5 Stocks I Like More Than Nvidia for 2027",
   "price": 38.16,
-  "idea": 8
+  "idea": 8,
+  "after1h": 38.25,
+  "after4h": 37.91
+ },
+ {
+  "at": "2026-12-30T05:33:45.629017551Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Satoshi Nakamoto’s Bitcoin Fortune May Be $1B Bigger Than Estimated, Coinbase Exec Says",
+  "price": 48569.5,
+  "idea": 1,
+  "after1h": 48610.9,
+  "after4h": 48679.8
+ },
+ {
+  "at": "2026-12-30T05:47:45.160898068Z",
+  "symbol": "DOGE/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 50 average 0.0468046",
+  "price": 0.04668,
+  "idea": 3,
+  "after1h": 0.04647,
+  "after4h": 0.04662
+ },
+ {
+  "at": "2026-12-30T06:03:12.444102012Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Here’s what happened in crypto today",
+  "price": 48690.9,
+  "idea": 1,
+  "after1h": 48611.8,
+  "after4h": 48661.7
+ },
+ {
+  "at": "2026-12-30T06:18:46.572689385Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "BlackBerry Eyes Canada’s Stock Market Crown After 2026 Wall Street Rally — Retail Bets On Nvidia-Powered AI A…",
+  "price": 38.29,
+  "idea": 8,
+  "after1h": 38.05,
+  "after4h": 37.75
+ },
+ {
+  "at": "2026-12-30T06:31:10.65810146Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Prediction: $10,000 Invested in Nvidia Stock Will Be Worth This Much by the End of 2027",
+  "price": 38.25,
+  "idea": 8,
+  "after1h": 37.9,
+  "after4h": 37.88
+ },
+ {
+  "at": "2026-12-30T07:12:28.9204874Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 20 average 458.21",
+  "price": 458.96,
+  "idea": 4,
+  "against": true,
+  "after1h": 459.87,
+  "after4h": 461.37
+ },
+ {
+  "at": "2026-12-30T07:17:51.166853533Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Bitcoin slips as Treasury yields top 5%, ETF outflows return",
+  "price": 48575.2,
+  "idea": 1,
+  "after1h": 48678,
+  "after4h": 48898.8
+ },
+ {
+  "at": "2026-12-30T07:58:25.424463588Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "China Says US Chip Curbs Could Hurt Taiwan’s Chip Supply Chain — TSM, NVDA Gain Overnight In Relief Pump",
+  "price": 37.86,
+  "idea": 8,
+  "after1h": 37.76,
+  "after4h": 38.17
+ },
+ {
+  "at": "2026-12-30T08:12:57.927825065Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "What EU crypto users need to know about the Jan. 1 tax deadline",
+  "price": 48555.1,
+  "idea": 1,
+  "after1h": 48691.2,
+  "after4h": 48678.2
+ },
+ {
+  "at": "2026-12-30T09:19:22.71482052Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Market Chatter: Taiwan Semiconductor Manufacturing Plans 25% Boost in 2027 Capital Outlays",
+  "price": 37.74,
+  "idea": 8,
+  "after1h": 37.75,
+  "after4h": 38.35
+ },
+ {
+  "at": "2026-12-30T09:25:34.421325977Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Should You Buy Nvidia Stock Before Jan. 5?",
+  "price": 37.92,
+  "idea": 8,
+  "after1h": 37.75,
+  "after4h": 38.35
+ },
+ {
+  "at": "2026-12-30T09:35:56.652691423Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Some Analysts See Bitcoin at $100,000. Bettors Are Not Convinced",
+  "price": 48668.6,
+  "idea": 1,
+  "after1h": 48716.5,
+  "after4h": 48682.5
+ },
+ {
+  "at": "2026-12-30T09:45:53.240449635Z",
+  "symbol": "UNI/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 4.5998",
+  "price": 4.616,
+  "idea": 10,
+  "after1h": 4.636,
+  "after4h": 4.695
+ },
+ {
+  "at": "2026-12-30T10:00:00Z",
+  "symbol": "SOL/USD",
+  "kind": "1h fake-out",
+  "dir": -1,
+  "text": "broke above 60.45 and fell back inside",
+  "price": 60.22,
+  "after1h": 60.44,
+  "after4h": 60.41
+ },
+ {
+  "at": "2026-12-30T10:02:52.568261033Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Bittensor stops producing blocks amid suspected crypto exploit",
+  "price": 48627,
+  "idea": 1,
+  "after1h": 48700.3,
+  "after4h": 48806.8
+ },
+ {
+  "at": "2026-12-30T10:04:24.62158185Z",
+  "symbol": "ZEC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 931.344",
+  "price": 935.11,
+  "idea": 6,
+  "after1h": 942.73,
+  "after4h": 958.68
+ },
+ {
+  "at": "2026-12-30T10:16:01.274615327Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 460.168",
+  "price": 460.73,
+  "idea": 4,
+  "against": true,
+  "after1h": 462.67,
+  "after4h": 460.94
+ },
+ {
+  "at": "2026-12-30T10:27:47.895811831Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+  "price": 48669.6,
+  "idea": 1,
+  "after1h": 48898.8,
+  "after4h": 48958.2
+ },
+ {
+  "at": "2026-12-30T10:32:09.511397537Z",
+  "symbol": "DOGE/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 5 average 0.046654",
+  "price": 0.04656,
+  "idea": 3,
+  "after1h": 0.04697,
+  "after4h": 0.04683
+ },
+ {
+  "at": "2026-12-30T10:41:19.94784068Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Jim Cramer Just Called These 2 Artificial Intelligence (AI) Stocks \"Generational Companies.\" Nvidia Wasn't On…",
+  "price": 37.78,
+  "idea": 8,
+  "after1h": 38.04,
+  "after4h": 37.07
+ },
+ {
+  "at": "2026-12-30T10:41:19.952922408Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "The Best Artificial Intelligence (AI) Chip Stocks to Buy With $1,000 Right Now",
+  "price": 37.78,
+  "idea": 8,
+  "after1h": 38.04,
+  "after4h": 37.07
+ },
+ {
+  "at": "2026-12-30T10:41:19.95666671Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Prediction: A $1,000 Investment in AMD Stock Will Be Worth This Much in 5 Years",
+  "price": 37.78,
+  "idea": 8,
+  "after1h": 38.04,
+  "after4h": 37.07
+ },
+ {
+  "at": "2026-12-30T10:44:21.632918899Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia, Anthropic Face New Threats In 2027, Says Jeff Park — But Crypto Is Set For A ‘Great Comeback’",
+  "price": 37.87,
+  "idea": 8,
+  "after1h": 38.04,
+  "after4h": 37.07
+ },
+ {
+  "at": "2026-12-30T10:51:43.448170212Z",
+  "symbol": "UNI/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 4.6218",
+  "price": 4.638,
+  "idea": 10,
+  "after1h": 4.656,
+  "after4h": 4.786
+ },
+ {
+  "at": "2026-12-30T11:02:04.344457002Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Power shift on Capitol Hill next year provides insulation around Fed independence",
+  "price": 48890.6,
+  "idea": 1,
+  "after1h": 48678.2,
+  "after4h": 48916.8
+ },
+ {
+  "at": "2026-12-30T11:03:04.921239486Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Three ways crypto could deepen its ties with Wall Street in 2027",
+  "price": 48821.3,
+  "idea": 1,
+  "after1h": 48678.2,
+  "after4h": 48916.8
+ },
+ {
+  "at": "2026-12-30T11:08:16.017108198Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+  "price": 48727.1,
+  "idea": 1,
+  "after1h": 48678.2,
+  "after4h": 48916.8
+ },
+ {
+  "at": "2026-12-30T11:19:22.477047029Z",
+  "symbol": "BTC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 48701.2",
+  "price": 48776.8,
+  "idea": 1,
+  "against": true,
+  "after1h": 48681.2,
+  "after4h": 48873.7
+ },
+ {
+  "at": "2026-12-30T11:20:36.934667567Z",
+  "symbol": "SOL/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 60.286",
+  "price": 60.4,
+  "after1h": 60.33,
+  "after4h": 60.14
+ },
+ {
+  "at": "2026-12-30T11:30:01.647057086Z",
+  "symbol": "ZEC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 943.94",
+  "price": 948.14,
+  "idea": 6,
+  "after1h": 954.73,
+  "after4h": 938.65
+ },
+ {
+  "at": "2026-12-30T11:47:52.724840554Z",
+  "symbol": "HYPE/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 20 average 65.2457",
+  "price": 65.089,
+  "after1h": 65.224,
+  "after4h": 65.173
+ },
+ {
+  "at": "2026-12-30T11:48:43.311582038Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+  "price": 48777.3,
+  "idea": 1,
+  "after1h": 48657.7,
+  "after4h": 48862.1
+ },
+ {
+  "at": "2026-12-30T11:59:05.372275768Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "This Week In AI Chips - Sangrix Invests Millions to Enhance AI Infrastructure Strategy",
+  "price": 38.2,
+  "idea": 8,
+  "after1h": 38.4,
+  "after4h": 36.2
+ },
+ {
+  "at": "2026-12-30T12:00:00Z",
+  "symbol": "DOGE/USD",
+  "kind": "4h fake-out",
+  "dir": 1,
+  "text": "broke below 0.04663 and came back inside",
+  "price": 0.04682,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.0468,
+  "after4h": 0.04647
+ },
+ {
+  "at": "2026-12-30T12:08:18.598579487Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Better Quantum Computing Stock: Nvidia vs. Alphabet",
+  "price": 38.16,
+  "idea": 8,
+  "after1h": 38.46,
+  "after4h": 35.91
+ },
+ {
+  "at": "2026-12-30T12:15:39.002778885Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "From $1.5 Million to $2.7 Trillion: How Crypto Evolved Into a Global Financial Powerhouse",
+  "price": 48678.2,
+  "idea": 1,
+  "after1h": 48576.6,
+  "after4h": 48818.1
+ },
+ {
+  "at": "2026-12-30T12:18:40.685395339Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Kazakhstan Is Using Bitcoin Mining to Build Its National Crypto Reserve",
+  "price": 48648.1,
+  "idea": 1,
+  "after1h": 48576.6,
+  "after4h": 48818.1
+ },
+ {
+  "at": "2026-12-30T12:23:17.594513414Z",
+  "symbol": "DOGE/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 0.0467166",
+  "price": 0.04683,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.0468,
+  "after4h": 0.04641
+ },
+ {
+  "at": "2026-12-30T12:26:03.649135873Z",
+  "symbol": "SOXL/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 38.1464",
+  "price": 38.3,
+  "idea": 8,
+  "after1h": 38.35,
+  "after4h": 35.93
+ },
+ {
+  "at": "2026-12-30T12:26:56.181453704Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 461.07",
+  "price": 461.63,
+  "idea": 4,
+  "against": true,
+  "after1h": 460.46,
+  "after4h": 460.27
+ },
+ {
+  "at": "2026-12-30T12:27:01.453151511Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Dan Ives Has a Stark Message for Nvidia Stock Investors Ahead of CES 2027",
+  "price": 38.29,
+  "idea": 8,
+  "after1h": 38.35,
+  "after4h": 35.93
+ },
+ {
+  "at": "2026-12-30T12:33:26.576924689Z",
+  "symbol": "ZEC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 945.846",
+  "price": 949.16,
+  "idea": 6,
+  "after1h": 955.95,
+  "after4h": 945.96
+ },
+ {
+  "at": "2026-12-30T12:47:45.195939152Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "How Far Could Broadcom Stock Fall Next Year?",
+  "price": 38.57,
+  "idea": 8,
+  "after1h": 38.35,
+  "after4h": 35.96
+ },
+ {
+  "at": "2026-12-30T13:01:17.111268895Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
+  "price": 38.31,
+  "idea": 8,
+  "after1h": 38.3,
+  "after4h": 35.91
+ },
+ {
+  "at": "2026-12-30T13:05:19.427457528Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Opinion: The March Quarter Is the One to Be “So Scared About,” per Dan Niles. Nvidia’s Dip Isn’t Done",
+  "price": 38.33,
+  "idea": 8,
+  "after1h": 38.3,
+  "after4h": 35.91
+ },
+ {
+  "at": "2026-12-30T13:12:39.954875211Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Everyone Is Investing in NVIDIA. Washington Just Put Another AI Giant’s €3.3 Billion Service Business in the …",
+  "price": 38.42,
+  "idea": 8,
+  "after1h": 38.3,
+  "after4h": 35.91
+ },
+ {
+  "at": "2026-12-30T13:13:40.503032962Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Would Bitcoin survive a zombie apocalypse? Big Questions",
+  "price": 48609.7,
+  "idea": 1,
+  "after1h": 48806.8,
+  "after4h": 48679.8
+ },
+ {
+  "at": "2026-12-30T13:13:40.508623517Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Prediction: Nvidia Will Be Worth This Much by Year-End 2027",
+  "price": 38.44,
+  "idea": 8,
+  "after1h": 38.3,
+  "after4h": 35.91
+ },
+ {
+  "at": "2026-12-30T13:22:01.356784556Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Satoshi Nakamoto’s Hidden $1 Billion in Bitcoin Uncovered as Adam Back Predicts His Return",
+  "price": 48587,
+  "idea": 1,
+  "after1h": 48958.2,
+  "after4h": 48675.8
+ },
+ {
+  "at": "2026-12-30T13:27:02.007721016Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 459.684",
+  "price": 460.3,
+  "idea": 4,
+  "against": true,
+  "after1h": 460.94,
+  "after4h": 458.06
+ },
+ {
+  "at": "2026-12-30T13:27:55.353505107Z",
+  "symbol": "DOGE/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 0.0467122",
+  "price": 0.0468,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.04691,
+  "after4h": 0.04631
+ },
+ {
+  "at": "2026-12-30T13:32:23.697567669Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia Could Double Even After Growth Slows, Demmert Says",
+  "price": 38.38,
+  "idea": 8,
+  "after1h": 37.07,
+  "after4h": 35.75
+ },
+ {
+  "at": "2026-12-30T13:33:24.267588158Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Why Broadcom Bankrolling Oracle’s Chip Purchases for OpenAI Would Matter",
+  "price": 38.34,
+  "idea": 8,
+  "after1h": 37.07,
+  "after4h": 35.75
+ },
+ {
+  "at": "2026-12-30T13:35:25.40386442Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Down Nearly 30% From Its High, This Is My Favorite Way to Invest in the AI Chip Boom in 2027.",
+  "price": 38.34,
+  "idea": 8,
+  "after1h": 37.07,
+  "after4h": 35.75
+ },
+ {
+  "at": "2026-12-30T13:39:36.093270368Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Musk: SpaceX Has “Plenty of Excess Compute”; the Bottleneck Is NVLink and Ethernet. That’s Where Nvidia’s Nex…",
+  "price": 38.26,
+  "idea": 8,
+  "after1h": 37.07,
+  "after4h": 35.75
+ },
+ {
+  "at": "2026-12-30T13:39:36.099350824Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia Faces “Tens of Billions of Dollars” in Legal Costs, per Jim Lebenthal. Its Cash Flow Can Absorb That",
+  "price": 38.26,
+  "idea": 8,
+  "after1h": 37.07,
+  "after4h": 35.75
+ },
+ {
+  "at": "2026-12-30T13:46:48.605877481Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "2 Beaten-Down AI Chip Stocks That Could Help Make You a Fortune",
+  "price": 38.35,
+  "idea": 8,
+  "after1h": 37.55,
+  "after4h": 35.46
+ },
+ {
+  "at": "2026-12-30T13:46:48.609544144Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Why Bitcoin's First Back-to-Back Annual Losses Could Be a Buying Opportunity",
+  "price": 48715.2,
+  "idea": 1,
+  "after1h": 49098.1,
+  "after4h": 48393.7
+ },
+ {
+  "at": "2026-12-30T13:49:58.333938922Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "SpaceX Is “the Largest Single Customer of NVIDIA,” per David Faber. One Buyer Now Swings Nvidia’s Estimates",
+  "price": 38.27,
+  "idea": 8,
+  "after1h": 37.55,
+  "after4h": 35.46
+ },
+ {
+  "at": "2026-12-30T13:56:09.930843398Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia Stock Is Still Down 25% in 2026, and Now Its Distributors Are Seeing Cancellations",
+  "price": 38.37,
+  "idea": 8,
+  "after1h": 37.55,
+  "after4h": 35.46
+ },
+ {
+  "at": "2026-12-30T13:57:10.500953451Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "If You'd Put $10,000 Into Bitcoin and the S\u0026P 500 5 Years Ago, Only 1 Bet Would Have Grown",
+  "price": 48775.5,
+  "idea": 1,
+  "after1h": 49098.1,
+  "after4h": 48393.7
+ },
+ {
+  "at": "2026-12-30T14:00:39.071281609Z",
+  "symbol": "ETH/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 1577.55",
+  "price": 1580.49,
+  "idea": 7,
+  "after1h": 1582.29,
+  "after4h": 1550.69
+ },
+ {
+  "at": "2026-12-30T14:05:31.781778636Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Oracle said to be exploring $15.7 billion Broadcom loan for OpenAI's Jalapeño chips",
+  "price": 38.37,
+  "idea": 8,
+  "after1h": 37,
+  "after4h": 35.27
+ },
+ {
+  "at": "2026-12-30T14:11:43.423711727Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Opinion: Analysts’ Estimates Make 2026 the Peak for Nvidia. That’s a Warning for Anyone Buying the Dip",
+  "price": 38.35,
+  "idea": 8,
+  "after1h": 37,
+  "after4h": 35.27
+ },
+ {
+  "at": "2026-12-30T14:16:37.299294316Z",
+  "symbol": "UNI/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+2.7% in 15 minutes",
+  "price": 4.832,
+  "idea": 10,
+  "after1h": 4.791,
+  "after4h": 4.733
+ },
+ {
+  "at": "2026-12-30T14:16:48.417715924Z",
+  "symbol": "ETH/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "3x usual volume, +0.8%",
+  "price": 1592.56,
+  "idea": 7,
+  "after1h": 1581.92,
+  "after4h": 1561.66
+ },
+ {
+  "at": "2026-12-30T14:17:59.874799958Z",
+  "symbol": "BTC/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "5x usual volume, +0.5%",
+  "price": 49035.5,
+  "idea": 1,
+  "against": true,
+  "after1h": 48873.7,
+  "after4h": 48421.9
+ },
+ {
+  "at": "2026-12-30T14:24:14.812822197Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Broadcom reportedly lending Oracle $15.7B to buy OpenAI chips",
+  "price": 38.34,
+  "idea": 8,
+  "after1h": 36.84,
+  "after4h": 35.47
+ },
+ {
+  "at": "2026-12-30T14:28:17.117165768Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Exchange-Traded Funds Higher, Equity Futures Mixed Pre-Bell Wednesday Ahead of FOMC Meeting Minutes",
+  "price": 48965.7,
+  "idea": 1,
+  "after1h": 48873.7,
+  "after4h": 48421.9
+ },
+ {
+  "at": "2026-12-30T14:29:25.721175527Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "‘You Can’t Put the Genie Back in the Bottle,’ Says Dan Ives. NVIDIA Is Down 24% This Year as Megaspeed Questi…",
+  "price": 38.01,
+  "idea": 8,
+  "after1h": 36.84,
+  "after4h": 35.47
+ },
+ {
+  "at": "2026-12-30T14:30:26.312361731Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia Stock Could Double Next Year. Here's Why I Still Wouldn't Buy It.",
+  "price": 37.94,
+  "idea": 8,
+  "after1h": 36.08,
+  "after4h": 35.5
+ },
+ {
+  "at": "2026-12-30T14:30:34.665448536Z",
+  "symbol": "DOGE/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 0.046796",
+  "price": 0.04699,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.04631,
+  "after4h": 0.04601
+ },
+ {
+  "at": "2026-12-30T14:32:24.361902027Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 459.805",
+  "price": 460.54,
+  "idea": 4,
+  "against": true,
+  "after1h": 459.28,
+  "after4h": 456.62
+ },
+ {
+  "at": "2026-12-30T14:33:28.063339177Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Opinion: AI Will Create Companies “Bigger Than Apple, Bigger Than NVIDIA.” Today’s Giants Aren’t Guaranteed t…",
+  "price": 37.74,
+  "idea": 8,
+  "after1h": 36.08,
+  "after4h": 35.5
+ },
+ {
+  "at": "2026-12-30T14:34:36.919755569Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Opinion: Chips Grow “6 to 10 Percent Above Nominal GDP With Higher Margins,” per Adam Parker. Time to Buy Nvi…",
+  "price": 37.61,
+  "idea": 8,
+  "after1h": 36.08,
+  "after4h": 35.5
+ },
+ {
+  "at": "2026-12-30T14:35:09.418546471Z",
+  "symbol": "SOXL/USD",
+  "kind": "sharp move",
+  "dir": -1,
+  "text": "-2.9% in 15 minutes",
+  "price": 37.31,
+  "idea": 8,
+  "against": true,
+  "after1h": 36.08,
+  "after4h": 35.5
+ },
+ {
+  "at": "2026-12-30T14:36:15.875871861Z",
+  "symbol": "BTC/USD",
+  "kind": "heavy volume",
+  "dir": -1,
+  "text": "3x usual volume, -0.6%",
+  "price": 48788.7,
+  "idea": 1,
+  "after1h": 48687,
+  "after4h": 48441.3
+ },
+ {
+  "at": "2026-12-30T14:39:36.13361644Z",
+  "symbol": "ETH/USD",
+  "kind": "heavy volume",
+  "dir": -1,
+  "text": "3x usual volume, -0.8%",
+  "price": 1578.94,
+  "idea": 7,
+  "against": true,
+  "after1h": 1570.86,
+  "after4h": 1563.18
+ },
+ {
+  "at": "2026-12-30T14:39:48.443207607Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Cathie Wood's ARK boosts TSMC stake while halving Nvidia holding",
+  "price": 37.07,
+  "idea": 8,
+  "after1h": 36.08,
+  "after4h": 35.5
+ },
+ {
+  "at": "2026-12-30T14:42:54.39942047Z",
+  "symbol": "BTC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 48710.1",
+  "price": 48808,
+  "idea": 1,
+  "against": true,
+  "after1h": 48687,
+  "after4h": 48441.3
+ },
+ {
+  "at": "2026-12-30T14:43:14.510914609Z",
+  "symbol": "SOL/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 60.344",
+  "price": 60.44,
+  "after1h": 59.75,
+  "after4h": 58.93
+ },
+ {
+  "at": "2026-12-30T14:54:50.150843448Z",
+  "symbol": "BTC/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+1.1% in 15 minutes",
+  "price": 49147.8,
+  "idea": 1,
+  "against": true,
+  "after1h": 48862.1,
+  "after4h": 48304.6
+ },
+ {
+  "at": "2026-12-30T14:55:21.812433811Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Navitas Semiconductor Is Down 80% From Its June High. What Will It Take to Get Back to $34?",
+  "price": 37.35,
+  "idea": 8,
+  "after1h": 36.2,
+  "after4h": 35.43
+ },
+ {
+  "at": "2026-12-30T14:58:23.555435753Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia Is Down 41%. Still Hold It For Heirs?",
+  "price": 37.43,
+  "idea": 8,
+  "after1h": 36.2,
+  "after4h": 35.43
+ },
+ {
+  "at": "2026-12-30T15:00:00Z",
+  "symbol": "ETH/USD",
+  "kind": "1h sweep and reclaim",
+  "dir": -1,
+  "text": "ran the stops past 1591.03 and closed back, on 3.5x volume",
+  "price": 1585.35,
+  "idea": 7,
+  "against": true,
+  "after1h": 1576.95,
+  "after4h": 1558.88
+ },
+ {
+  "at": "2026-12-30T15:06:44.631164026Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia “Has Been Losing Market Share,” per Dan Niles. Evercore Sees Its Share Above 65% in 2028. Who’s Right?",
+  "price": 37.37,
+  "idea": 8,
+  "after1h": 35.91,
+  "after4h": 35.36
+ },
+ {
+  "at": "2026-12-30T15:13:56.891746343Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Google Now Expects to Build as Many AI Chips as Nvidia in 2027",
+  "price": 37.21,
+  "idea": 8,
+  "after1h": 35.91,
+  "after4h": 35.36
+ },
+ {
+  "at": "2026-12-30T15:16:06.235693127Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Jensen Huang makes a $126 million move with his Nvidia stock",
+  "price": 37.1,
+  "idea": 8,
+  "after1h": 35.93,
+  "after4h": 34.97
+ },
+ {
+  "at": "2026-12-30T15:19:00.723353716Z",
+  "symbol": "ETH/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 1580.33",
+  "price": 1583.13,
+  "idea": 7,
+  "after1h": 1575.69,
+  "after4h": 1555.26
+ },
+ {
+  "at": "2026-12-30T15:23:18.686341625Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Viral Post Claims Satoshi Mined Bitcoin With a PlayStation 3. Is It True?",
+  "price": 48901.8,
+  "idea": 1,
+  "after1h": 48818.1,
+  "after4h": 48276.2
+ },
+ {
+  "at": "2026-12-30T15:29:30.47265976Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Opinion: “Don’t Hesitate. It’s Go Time,” per Morgan Stanley’s Mike Wilson. Is the Dip in Nvidia and Microsoft…",
+  "price": 36.8,
+  "idea": 8,
+  "after1h": 35.93,
+  "after4h": 34.97
+ },
+ {
+  "at": "2026-12-30T15:37:56.088866679Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 20 average 458.983",
+  "price": 459.69,
+  "idea": 4,
+  "against": true,
+  "after1h": 459.43,
+  "after4h": 455.68
+ },
+ {
+  "at": "2026-12-30T15:39:59.907585331Z",
+  "symbol": "ETH/USD",
+  "kind": "long wick",
+  "dir": 1,
+  "text": "bounced off 1564.78",
+  "price": 1577.26,
+  "idea": 7,
+  "after1h": 1572.38,
+  "after4h": 1559.33
+ },
+ {
+  "at": "2026-12-30T15:40:20.025002373Z",
+  "symbol": "DOGE/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 20 average 0.0464255",
+  "price": 0.04653,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.04628,
+  "after4h": 0.04575
+ },
+ {
+  "at": "2026-12-30T15:42:01.923159659Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Google's AI Chip Production Could Catch Nvidia's Next Year",
+  "price": 36.27,
+  "after1h": 35.84,
+  "after4h": 35.06
+ },
+ {
+  "at": "2026-12-30T15:42:01.930053487Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Wedbush Has a bullish Message For TSMC Stock Investors",
+  "price": 36.27,
+  "after1h": 35.84,
+  "after4h": 35.06
+ },
+ {
+  "at": "2026-12-30T15:43:37.310412458Z",
+  "symbol": "ETH/USD",
+  "kind": "heavy volume",
+  "dir": -1,
+  "text": "5x usual volume, -0.6%",
+  "price": 1572.2,
+  "idea": 7,
+  "against": true,
+  "after1h": 1572.38,
+  "after4h": 1559.33
+ },
+ {
+  "at": "2026-12-30T15:46:04.257433183Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Dan Ives Sees ‘Black Cloud’ Over Nvidia Stock Ahead of CES 2027. Here’s Why",
+  "price": 36.08,
+  "after1h": 35.96,
+  "after4h": 35.19
+ },
+ {
+  "at": "2026-12-30T15:47:06.669356851Z",
+  "symbol": "SOL/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 20 average 59.782",
+  "price": 59.89,
+  "after1h": 59.5,
+  "after4h": 58.79
+ },
+ {
+  "at": "2026-12-30T15:47:13.180749035Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "2 Dirt-Cheap AI Chip Stocks to Buy Hand Over Fist in 2027",
+  "price": 36.31,
+  "after1h": 35.96,
+  "after4h": 35.19
+ },
+ {
+  "at": "2026-12-30T15:48:17.172711337Z",
+  "symbol": "BTC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 48802.9",
+  "price": 48875,
+  "idea": 1,
+  "against": true,
+  "after1h": 48664.1,
+  "after4h": 48393.1
+ },
+ {
+  "at": "2026-12-30T16:00:00Z",
+  "symbol": "ETH/USD",
+  "kind": "1h sweep and reclaim",
+  "dir": -1,
+  "text": "ran the stops past 1591.03 and closed back, on 3.5x volume",
+  "price": 1576.95,
+  "idea": 7,
+  "against": true,
+  "after1h": 1570.26,
+  "after4h": 1560.11
+ },
+ {
+  "at": "2026-12-30T16:08:57.929101107Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Bitcoin price tests $49K as markets brace for Fed minutes",
+  "price": 48845.7,
+  "idea": 1,
+  "after1h": 48679.8,
+  "after4h": 48399.9
+ },
+ {
+  "at": "2026-12-30T16:09:58.512971025Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Prediction: Here's Where Nvidia Stock Will Be at the End of 2028 If Its Best AI Chips Stay Off-Limits to China",
+  "price": 36.17,
+  "idea": 13,
+  "after1h": 35.91,
+  "after4h": 34.96
+ },
+ {
+  "at": "2026-12-30T16:15:09.613426254Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Broadcom Agreed To Lend Up To $15.7 Billion, Reportedly To Oracle. The Loan Isn't The Real Risk",
+  "price": 36.06,
+  "idea": 13,
+  "after1h": 35.96,
+  "after4h": 35.37
+ },
+ {
+  "at": "2026-12-30T16:15:18.512761587Z",
+  "symbol": "HYPE/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 5 average 65.3078",
+  "price": 65.045,
+  "idea": 12,
+  "against": true,
+  "after1h": 65.29,
+  "after4h": 64.962
+ },
+ {
+  "at": "2026-12-30T16:16:10.182518286Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "US Stock Market Santa Rally Hopes Struggle Ahead Of Fed Minutes – Bitcoin Tracks First Gain In 5 Sessions, Oi…",
+  "price": 48754.4,
+  "idea": 1,
+  "after1h": 48675.8,
+  "after4h": 48366.9
+ },
+ {
+  "at": "2026-12-30T16:18:19.485322067Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Chip stocks face further 10% to 15% downside as BofA warns of slowing AI spending",
+  "price": 36.05,
+  "idea": 13,
+  "after1h": 35.96,
+  "after4h": 35.37
+ },
+ {
+  "at": "2026-12-30T16:23:30.570039346Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Opinion: With Nvidia, “You Already Know a Guide Down Is Coming,” per Dan Niles. Is the Dip a Trap?",
+  "price": 35.92,
+  "idea": 13,
+  "after1h": 35.96,
+  "after4h": 35.37
+ },
+ {
+  "at": "2026-12-30T16:24:31.140794396Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "New Research by Coinbase Exec Adds $1B to Estimated Satoshi Bitcoin Stash",
+  "price": 48765.8,
+  "idea": 1,
+  "after1h": 48675.8,
+  "after4h": 48366.9
+ },
+ {
+  "at": "2026-12-30T16:24:31.14542428Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Bitcoin Struggles to Hold Recovery as Crypto ETFs Record $1.7B December Outflows",
+  "price": 48765.8,
+  "idea": 1,
+  "after1h": 48675.8,
+  "after4h": 48366.9
+ },
+ {
+  "at": "2026-12-30T16:28:41.862240811Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+  "price": 48840.7,
+  "idea": 1,
+  "after1h": 48675.8,
+  "after4h": 48366.9
+ },
+ {
+  "at": "2026-12-30T16:30:43.014118541Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Jensen Huang Wants Nvidia to Get Paid for the Same AI Chip for Years. Here’s the Catch for NVDA Stock.",
+  "price": 35.93,
+  "idea": 13,
+  "after1h": 35.75,
+  "after4h": 35.43
+ },
+ {
+  "at": "2026-12-30T16:30:43.020723398Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Jim Cramer Said to Dump Nvidia for SpaceX. Nvidia Is Up 14% Since, SPCX 5%",
+  "price": 35.93,
+  "idea": 13,
+  "after1h": 35.75,
+  "after4h": 35.43
+ },
+ {
+  "at": "2026-12-30T16:32:44.144660314Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Why this strategist favors Nvidia and Broadcom despite tech fears",
+  "price": 35.93,
+  "idea": 13,
+  "after1h": 35.75,
+  "after4h": 35.43
+ },
+ {
+  "at": "2026-12-30T16:38:04.138540654Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 20 average 459.151",
+  "price": 460.03,
+  "idea": 4,
+  "against": true,
+  "after1h": 457.32,
+  "after4h": 456.35
+ },
+ {
+  "at": "2026-12-30T16:43:05.857960147Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia vs. AMD: My Prediction Is That a $5,000 Investment in This One Will Be Worth More by Year-End 2027",
+  "price": 35.72,
+  "idea": 13,
+  "after1h": 35.75,
+  "after4h": 35.43
+ },
+ {
+  "at": "2026-12-30T16:55:37.396260047Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Voters Sided Against Data Centers in 40 of 41 Ballot Measures. That’s a Risk to Nvidia’s Buyers",
+  "price": 36.05,
+  "idea": 13,
+  "after1h": 35.46,
+  "after4h": 35.42
+ },
+ {
+  "at": "2026-12-30T16:57:38.552976808Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Amazon keeps raising the rent on Nvidia’s chips, but not on its own",
+  "price": 36.06,
+  "idea": 13,
+  "after1h": 35.46,
+  "after4h": 35.42
+ },
+ {
+  "at": "2026-12-30T17:00:00Z",
+  "symbol": "ETH/USD",
+  "kind": "1h sweep and reclaim",
+  "dir": -1,
+  "text": "ran the stops past 1591.03 and closed back, on 3.5x volume",
+  "price": 1570.26,
+  "idea": 7,
+  "against": true,
+  "after1h": 1557.77,
+  "after4h": 1557.58
+ },
+ {
+  "at": "2026-12-30T17:05:59.65059505Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Companies Have Shifted to “Token Minimization” on AI Bills, per Dan Niles. That’s Bad News for Nvidia and Ant…",
+  "price": 35.86,
+  "idea": 13,
+  "after1h": 35.27,
+  "after4h": 35.32
+ },
+ {
+  "at": "2026-12-30T17:22:34.031589709Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Broadcom-Oracle Chip Financing Deal May Add Pressure on Nvidia, Wedbush Says",
+  "price": 36.06,
+  "idea": 13,
+  "after1h": 35.47,
+  "after4h": 35.32
+ },
+ {
+  "at": "2026-12-30T17:26:44.396604333Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia, Micron or Broadcom: Where Would $1,000 Go the Furthest?",
+  "price": 36.03,
+  "idea": 13,
+  "after1h": 35.47,
+  "after4h": 35.32
+ },
+ {
+  "at": "2026-12-30T17:26:44.400898609Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Which Major Bitcoin Price Predictions for 2026 Came Closest to Reality?",
+  "price": 48618.8,
+  "idea": 1,
+  "after1h": 48421.9,
+  "after4h": 48696.3
+ },
+ {
+  "at": "2026-12-30T17:36:06.426522209Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "How Stocks and Bitcoin Reacted to Trump’s Ukraine Peace Signal",
+  "price": 48634,
+  "idea": 1,
+  "after1h": 48441.3,
+  "after4h": 49006
+ },
+ {
+  "at": "2026-12-30T17:37:06.989905364Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Before the bell: Bitcoin's year-end rally never came",
+  "price": 48633.7,
+  "idea": 1,
+  "after1h": 48441.3,
+  "after4h": 49006
+ },
+ {
+  "at": "2026-12-30T17:41:13.623034551Z",
+  "symbol": "HYPE/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 5 average 65.3214",
+  "price": 65.174,
+  "idea": 12,
+  "against": true,
+  "after1h": 64.815,
+  "after4h": 65.683
+ },
+ {
+  "at": "2026-12-30T17:47:36.353791038Z",
+  "symbol": "BTC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 48514.1",
+  "price": 48587.3,
+  "idea": 1,
+  "against": true,
+  "after1h": 48304.6,
+  "after4h": 48849.5
+ },
+ {
+  "at": "2026-12-30T17:52:14.081549925Z",
+  "symbol": "SOXL/USD",
+  "kind": "heavy volume",
+  "dir": -1,
+  "text": "3x usual volume, -1.8%",
+  "price": 35.36,
+  "idea": 13,
+  "after1h": 35.43,
+  "after4h": 35.31
+ },
+ {
+  "at": "2026-12-30T17:53:57.773736942Z",
+  "symbol": "ETH/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 1557.32",
+  "price": 1560.18,
+  "idea": 7,
+  "after1h": 1558.88,
+  "after4h": 1568.26
+ },
+ {
+  "at": "2026-12-30T17:59:53.124835495Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "‘We Now Have Over 1.2M Blackwells, of Which 1M Are GB300s, Operational,’ Says Elon Musk. NVIDIA Is Down 26% T…",
+  "price": 35.39,
+  "idea": 13,
+  "after1h": 35.43,
+  "after4h": 35.31
+ },
+ {
+  "at": "2026-12-30T18:23:48.409340716Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Opinion: The Chip Slice of S\u0026P Earnings “Is Overstated” as AI Data Centers Get Pushed Out. Nvidia Holders Sho…",
+  "price": 35.48,
+  "idea": 13,
+  "after1h": 34.97,
+  "after4h": 35.46
+ },
+ {
+  "at": "2026-12-30T18:25:49.571061519Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Bitcoin is headed for its first back-to-back losing years ever: ' The depths of despair'",
+  "price": 48399.9,
+  "idea": 1,
+  "after1h": 48276.2,
+  "after4h": 49559.6
+ },
+ {
+  "at": "2026-12-30T18:26:50.147558357Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Broadcom Could Lend Oracle $15.7 Billion for OpenAI's Nvidia Rival",
+  "price": 35.48,
+  "idea": 13,
+  "after1h": 34.97,
+  "after4h": 35.46
+ },
+ {
+  "at": "2026-12-30T18:26:50.155575937Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Where Investors Are Moving Their Money After Bitcoin Just Crashed From $120K to $48K",
+  "price": 48424.7,
+  "idea": 1,
+  "after1h": 48276.2,
+  "after4h": 49559.6
+ },
+ {
+  "at": "2026-12-30T18:28:08.328811908Z",
+  "symbol": "BNB/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "7x usual volume, +0.4%",
+  "price": 456.3,
+  "idea": 4,
+  "against": true,
+  "after1h": 455.04,
+  "after4h": 462.73
+ },
+ {
+  "at": "2026-12-30T18:31:00.898674746Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia’s AI dominance will be tested as Jensen Huang battles mounting political troubles",
+  "price": 35.47,
+  "idea": 13,
+  "after1h": 35.06,
+  "after4h": 35.35
+ },
+ {
+  "at": "2026-12-30T18:41:23.21219927Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Bitcoin Has Always Been Highly Cyclical. History Says This Will Happen Next.",
+  "price": 48438.1,
+  "idea": 1,
+  "after1h": 48365.9,
+  "after4h": 49802.5
+ },
+ {
+  "at": "2026-12-30T18:48:48.995748766Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia Just Hit a Reality Check: Backlog vs. Circular AI Funding in 2027",
+  "price": 35.44,
+  "idea": 13,
+  "after1h": 35.19,
+  "after4h": 35.36
+ },
+ {
+  "at": "2026-12-30T18:52:51.364515127Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Broadcom Will Lend Oracle $15.7 Billion to Buy Broadcom’s Own Chips",
+  "price": 35.48,
+  "idea": 13,
+  "after1h": 35.19,
+  "after4h": 35.36
+ },
+ {
+  "at": "2026-12-30T18:57:01.944582868Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "The China Bill “Stops Almost Any Export of Any Advanced Microchip.” Nvidia Holders Should Model China at Zero",
+  "price": 35.4,
+  "idea": 13,
+  "after1h": 35.19,
+  "after4h": 35.36
+ },
+ {
+  "at": "2026-12-30T19:01:45.185835408Z",
+  "symbol": "ETH/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 1557.67",
+  "price": 1563.03,
+  "idea": 7,
+  "after1h": 1561.42,
+  "after4h": 1582.69
+ },
+ {
+  "at": "2026-12-30T19:08:25.09490739Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia (NVDA) Rose $39.52 a Share When Jensen Huang Returned as CEO, Then Gave Back $30.12",
+  "price": 35.45,
+  "idea": 13,
+  "after1h": 34.96,
+  "after4h": 35.1
+ },
+ {
+  "at": "2026-12-30T19:13:36.267948604Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+  "price": 48275.5,
+  "idea": 1,
+  "after1h": 48399.9,
+  "after4h": 49787.2
+ },
+ {
+  "at": "2026-12-30T19:28:09.066192399Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Binance Research's 2026 review finds a new kind of Bitcoin cycle",
+  "price": 48247.9,
+  "idea": 1,
+  "after1h": 48366.9,
+  "after4h": 49780.8
+ },
+ {
+  "at": "2026-12-30T19:43:44.156331598Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+  "price": 48304.1,
+  "idea": 1,
+  "after1h": 48316.3,
+  "after4h": 49795.2
+ },
+ {
+  "at": "2026-12-30T19:46:54.435398112Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "AMD Stock Has Beaten Nvidia Stock This Year. Can It Crush Its Rival Once Again in 2027?",
+  "price": 35.05,
+  "idea": 13,
+  "after1h": 35.42,
+  "after4h": 35.28
+ },
+ {
+  "at": "2026-12-30T20:04:18.246887942Z",
+  "symbol": "ETH/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 50 average 1557.89",
+  "price": 1561.08,
+  "idea": 7,
+  "after1h": 1560.15,
+  "after4h": 1596.2
+ },
+ {
+  "at": "2026-12-30T20:07:59.899879258Z",
+  "symbol": "ZEC/USD",
+  "kind": "long wick",
+  "dir": -1,
+  "text": "pushed back from 967.17",
+  "price": 947.85,
+  "idea": 6,
+  "against": true,
+  "after1h": 951.55,
+  "after4h": 970.21
+ },
+ {
+  "at": "2026-12-30T20:08:01.900576367Z",
+  "symbol": "HYPE/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 5 average 65.0854",
+  "price": 64.939,
+  "idea": 12,
+  "against": true,
+  "after1h": 64.692,
+  "after4h": 66.332
+ },
+ {
+  "at": "2026-12-30T20:11:50.487148936Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Michael Burry Swapped His NVIDIA Calls for Broadcom Last Week. Broadcom Has Climbed 26% in a Month, While NVI…",
+  "price": 34.95,
+  "idea": 13,
+  "after1h": 35.32,
+  "after4h": 35.14
+ },
+ {
+  "at": "2026-12-30T20:19:02.721746026Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
+  "price": 48429.1,
+  "idea": 1,
+  "after1h": 48696.3,
+  "after4h": 50684.8
+ },
+ {
+  "at": "2026-12-30T20:23:13.536958526Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia’s AI Chip Dominance Faces a 2027 Inference Test",
+  "price": 35.23,
+  "idea": 13,
+  "after1h": 35.32,
+  "after4h": 35.28
+ },
+ {
+  "at": "2026-12-30T20:30:26.049924017Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia vs. SpaceX: My Prediction Is That a $10,000 Investment in This Stock Will Be Worth More by Year-End 20…",
+  "price": 35.37,
+  "idea": 13,
+  "after1h": 35.34
+ },
+ {
+  "at": "2026-12-30T20:32:35.918791367Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Pork seller-turned-crypto player now bets on AI",
+  "price": 48346.3,
+  "idea": 1,
+  "after1h": 49006
+ },
+ {
+  "at": "2026-12-30T20:41:13.892974041Z",
+  "symbol": "SOXL/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 5 average 35.648",
+  "price": 35.46,
+  "idea": 13,
+  "after1h": 35.34
+ },
+ {
+  "at": "2026-12-30T20:41:49.430464812Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Should You Forget Anthropic and Buy Nvidia Instead?",
+  "price": 35.48,
+  "idea": 13,
+  "after1h": 35.34
+ },
+ {
+  "at": "2026-12-30T20:56:22.708197803Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "What Would $100 a Month in Bitcoin or Solana Since 2021 Be Worth Today?",
+  "price": 48271,
+  "idea": 1,
+  "after1h": 48849.5
+ },
+ {
+  "at": "2026-12-30T20:58:32.22631694Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Riot Platforms Falls 4% as Bitcoin Miners Slide, Pushes $573 Million Bridge Loan to February",
+  "price": 48289.4,
+  "idea": 1,
+  "after1h": 48849.5
+ },
+ {
+  "at": "2026-12-30T21:03:43.827796096Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Not Nvidia. Not AMD. This Is the AI Computing Stock I'm Eyeing in 2027.",
+  "price": 35.39,
+  "idea": 13,
+  "after1h": 35.54
+ },
+ {
+  "at": "2026-12-30T21:08:55.187419387Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Musk: SpaceX Now Runs “Over 1.2M Blackwells.” Nvidia’s Would-Be Biggest Buyer Isn’t Slowing",
+  "price": 35.4,
+  "idea": 13,
+  "after1h": 35.54
+ },
+ {
+  "at": "2026-12-30T21:08:55.192455802Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "TeraWulf Sinks 8% as AI Infrastructure and Bitcoin Miners Slide With the Market",
+  "price": 48235.7,
+  "idea": 1,
+  "after1h": 49736.6
+ },
+ {
+  "at": "2026-12-30T21:15:08.753095468Z",
+  "symbol": "UNI/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 4.7366",
+  "price": 4.763,
+  "idea": 10,
+  "after1h": 4.885
+ },
+ {
+  "at": "2026-12-30T21:17:32.802417639Z",
+  "symbol": "ETH/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 5 average 1560.92",
+  "price": 1558.06,
+  "idea": 7,
+  "against": true,
+  "after1h": 1584.94
+ },
+ {
+  "at": "2026-12-30T21:21:18.997128971Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "The AI race is becoming a custom chip race",
+  "price": 35.32,
+  "idea": 13,
+  "after1h": 35.46
+ },
+ {
+  "at": "2026-12-30T21:21:19.00575879Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Tokenized Stocks Surge Nearly Eightfold as Crypto Enters a Second Era, Blockworks Co-Founder Says",
+  "price": 48447.8,
+  "idea": 1,
+  "after1h": 49559.6
+ },
+ {
+  "at": "2026-12-30T21:24:15.313441415Z",
+  "symbol": "ZEC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 947.428",
+  "price": 951.4,
+  "idea": 6,
+  "after1h": 976.19
+ },
+ {
+  "at": "2026-12-30T21:32:28.601563242Z",
+  "symbol": "BTC/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+1.1% in 15 minutes",
+  "price": 48903.1,
+  "idea": 1,
+  "against": true,
+  "after1h": 49802.5
+ },
+ {
+  "at": "2026-12-30T21:35:19.634567271Z",
+  "symbol": "UNI/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+2.4% in 15 minutes",
+  "price": 4.885,
+  "idea": 10,
+  "after1h": 4.907
+ },
+ {
+  "at": "2026-12-30T21:36:24.112304552Z",
+  "symbol": "BTC/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "3x usual volume, +1.1%",
+  "price": 48983.1,
+  "idea": 1,
+  "against": true,
+  "after1h": 49802.5
+ },
+ {
+  "at": "2026-12-30T21:37:04.337385014Z",
+  "symbol": "BNB/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+0.9% in 15 minutes",
+  "price": 460.3,
+  "idea": 4,
+  "against": true,
+  "after1h": 462.98
+ },
+ {
+  "at": "2026-12-30T21:39:29.270077726Z",
+  "symbol": "BNB/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 50 average 459.691",
+  "price": 458.91,
+  "idea": 4,
+  "after1h": 462.98
+ },
+ {
+  "at": "2026-12-30T21:46:14.576743116Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia vs. SpaceX: Here's The Better Artificial Intelligence (AI) Stock to Buy With $1,000 Right Now",
+  "price": 35.34,
+  "idea": 13,
+  "after1h": 35.36
+ },
+ {
+  "at": "2026-12-30T21:53:27.282207118Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Fed officials float larger rate hikes as inflation progress stalls",
+  "price": 48909.4,
+  "idea": 1,
+  "after1h": 49628.2
+ },
+ {
+  "at": "2026-12-30T21:54:27.847422688Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Why Broadcom’s $15.7B AI Loan Deserves a Closer Look",
+  "price": 35.23,
+  "idea": 13,
+  "after1h": 35.36
+ },
+ {
+  "at": "2026-12-30T22:00:00Z",
+  "symbol": "DOGE/USD",
+  "kind": "1h fake-out",
+  "dir": 1,
+  "text": "broke below 0.04562 and came back inside",
+  "price": 0.04594,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.0466
+ },
+ {
+  "at": "2026-12-30T22:04:50.385964989Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Cathie Wood's ARK Raises TSMC Stake 29% While Halving Nvidia",
+  "price": 35.34,
+  "idea": 13,
+  "after1h": 35.1
+ },
+ {
+  "at": "2026-12-30T22:09:01.070362483Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Prediction: Here's What a $12,000 Investment in Nvidia Stock Could Be Worth by the End of 2027",
+  "price": 35.37,
+  "idea": 13,
+  "after1h": 35.1
+ },
+ {
+  "at": "2026-12-30T22:11:09.870534786Z",
+  "symbol": "SOL/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+1.4% in 15 minutes",
+  "price": 59.93,
+  "after1h": 60.06
+ },
+ {
+  "at": "2026-12-30T22:11:10.870766913Z",
+  "symbol": "DOGE/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+1.8% in 15 minutes",
+  "price": 0.04676,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.04665
+ },
+ {
+  "at": "2026-12-30T22:11:26.982791522Z",
+  "symbol": "ETH/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+1.6% in 15 minutes",
+  "price": 1592.9,
+  "idea": 7,
+  "after1h": 1582.69
+ },
+ {
+  "at": "2026-12-30T22:11:26.989554484Z",
+  "symbol": "ETH/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "4x usual volume, +1.6%",
+  "price": 1592.9,
+  "idea": 7,
+  "after1h": 1582.69
+ },
+ {
+  "at": "2026-12-30T22:13:53.91734682Z",
+  "symbol": "DOGE/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "3x usual volume, +2.0%",
+  "price": 0.04684,
+  "idea": 3,
+  "against": true,
+  "after1h": 0.04665
+ },
+ {
+  "at": "2026-12-30T22:16:21.909165681Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Hydra Host co-founder thinks OpenAI Jalapeno chip unlikely to dent Nvidia's lead",
+  "price": 35.53,
+  "idea": 13,
+  "after1h": 35.09
+ },
+ {
+  "at": "2026-12-30T22:18:00.436765202Z",
+  "symbol": "ZEC/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+2.8% in 15 minutes",
+  "price": 989.52,
+  "idea": 6,
+  "after1h": 978.42
+ },
+ {
+  "at": "2026-12-30T22:25:14.386656834Z",
+  "symbol": "BNB/USD",
+  "kind": "long wick",
+  "dir": -1,
+  "text": "pushed back from 466.23",
+  "price": 463.6,
+  "idea": 4,
+  "after1h": 462.36
+ },
+ {
+  "at": "2026-12-30T22:26:44.223628866Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Jensen Huang Gives Away $126 Million of Nvidia Stock in a Single Day",
+  "price": 35.46,
+  "idea": 13,
+  "after1h": 35.09
+ },
+ {
+  "at": "2026-12-30T22:37:05.989298968Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "OpenAI's chip bet could change its IPO story",
+  "price": 35.44,
+  "idea": 13,
+  "after1h": 35.28
+ },
+ {
+  "at": "2026-12-30T22:52:39.448665187Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
+  "price": 49717.6,
+  "idea": 1,
+  "after1h": 49979.6
+ },
+ {
+  "at": "2026-12-30T23:04:02.957198297Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "I'm Calling It: Nvidia Will Be a Very Different Stock After Jan. 3, 2027 for 1 Reason",
+  "price": 35.38,
+  "idea": 13,
+  "after1h": 35.14
+ },
+ {
+  "at": "2026-12-30T23:11:37.536187565Z",
+  "symbol": "SOXL/USD",
+  "kind": "failed at average",
+  "dir": -1,
+  "text": "rejected at the 1h 5 average 35.362",
+  "price": 35.2,
+  "idea": 13,
+  "after1h": 35.14
+ },
+ {
+  "at": "2026-12-30T23:17:27.261361237Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Crypto ATMs must leave the Land of 10,000 Lakes",
+  "price": 49842.2,
+  "idea": 1,
+  "after1h": 50684.8
+ },
+ {
+  "at": "2026-12-30T23:18:35.964820546Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "How Will the Next Decade of Halvings Affect Bitcoin and Litecoin’s Supply?",
+  "price": 49850.9,
+  "idea": 1,
+  "after1h": 50684.8
+ },
+ {
+  "at": "2026-12-30T23:22:38.270335715Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "AsiaStrategy Opens Door to Merger With Bitcoin Lender SALT",
+  "price": 49799.1,
+  "idea": 1,
+  "after1h": 50684.8
+ },
+ {
+  "at": "2026-12-30T23:31:59.938435207Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Google Could Match Nvidia's AI Chip Production in 2027",
+  "price": 35.09,
+  "idea": 13
+ },
+ {
+  "at": "2026-12-30T23:31:59.943958333Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Nvidia, Microsoft and Alphabet Just Got Major Vote of Confidence From Options Traders",
+  "price": 35.09,
+  "idea": 13
+ },
+ {
+  "at": "2026-12-30T23:31:59.948202433Z",
+  "symbol": "SOXL/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "Google's Quiet AI Chip Surge Puts Nvidia Stock on Alert",
+  "price": 35.09,
+  "idea": 13
+ },
+ {
+  "at": "2026-12-31T00:00:00Z",
+  "symbol": "ETH/USD",
+  "kind": "1h liquidation flush",
+  "dir": -1,
+  "text": "ran the stops past 1598 and closed back, on 2.8x volume, open interest -2.3%",
+  "price": 1595.46,
+  "idea": 7,
+  "against": true
+ },
+ {
+  "at": "2026-12-31T00:04:08.053405507Z",
+  "symbol": "BTC/USD",
+  "kind": "headline",
+  "dir": 0,
+  "text": "S\u0026P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflati…",
+  "price": 50046,
+  "idea": 1
+ },
+ {
+  "at": "2026-12-31T00:15:08.439494251Z",
+  "symbol": "ZEC/USD",
+  "kind": "failed at average",
+  "dir": 1,
+  "text": "held at the 1h 5 average 965.682",
+  "price": 969.49,
+  "idea": 6
+ },
+ {
+  "at": "2026-12-31T00:22:42.423848722Z",
+  "symbol": "BTC/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "4x usual volume, +0.8%",
+  "price": 50421.6
+ },
+ {
+  "at": "2026-12-31T00:25:44.61585425Z",
+  "symbol": "ETH/USD",
+  "kind": "heavy volume",
+  "dir": 1,
+  "text": "3x usual volume, +0.7%",
+  "price": 1609.25,
+  "idea": 7
+ },
+ {
+  "at": "2026-12-31T00:26:01.732426618Z",
+  "symbol": "BTC/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+1.5% in 15 minutes",
+  "price": 50767.2
+ },
+ {
+  "at": "2026-12-31T00:26:05.729595815Z",
+  "symbol": "BNB/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+0.9% in 15 minutes",
+  "price": 468.24,
+  "idea": 4,
+  "against": true
+ },
+ {
+  "at": "2026-12-31T00:28:27.663794952Z",
+  "symbol": "ETH/USD",
+  "kind": "sharp move",
+  "dir": 1,
+  "text": "+1.4% in 15 minutes",
+  "price": 1618.6,
+  "idea": 7
+ },
+ {
+  "at": "2026-12-31T00:37:57.376500672Z",
+  "symbol": "BTC/USD",
+  "kind": "long wick",
+  "dir": -1,
+  "text": "pushed back from 51200",
+  "price": 50700.8
+ },
+ {
+  "at": "2026-12-31T00:39:50.056037752Z",
+  "symbol": "BNB/USD",
+  "kind": "long wick",
+  "dir": -1,
+  "text": "pushed back from 471.08",
+  "price": 467.63
  }
 ]

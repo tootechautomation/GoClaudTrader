@@ -120,8 +120,9 @@
    true
   ],
   "alerted": false,
-  "seen": 1798608600,
-  "r": 0
+  "seen": 1798653300,
+  "closed": 1798653300,
+  "r": -1.1372299622435436
  },
  {
   "id": 6,
@@ -144,7 +145,80 @@
    true
   ],
   "alerted": false,
-  "seen": 1798608600,
+  "seen": 1798677600,
+  "r": 0
+ },
+ {
+  "id": 7,
+  "coin": "ZEC",
+  "kind": 3,
+  "side": 1,
+  "time": 1798609200,
+  "entry": 941.97,
+  "stop": 907.3,
+  "target": 1045.9800000000002,
+  "score": 0.0395102945761685,
+  "checklist": 90,
+  "met": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798677600,
+  "r": 0
+ },
+ {
+  "id": 8,
+  "coin": "ZEC",
+  "kind": 4,
+  "side": 1,
+  "time": 1798610400,
+  "entry": 936.87,
+  "stop": 927.2587379200937,
+  "target": 965.7037862397189,
+  "score": -0.045871849321601876,
+  "checklist": 100,
+  "met": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798620600,
+  "closed": 1798620600,
+  "r": 2.8440379642613367
+ },
+ {
+  "id": 9,
+  "coin": "BTC",
+  "kind": 3,
+  "side": 1,
+  "time": 1798675800,
+  "entry": 50022,
+  "stop": 49476.5,
+  "target": 51658.5,
+  "score": 0.037618623791616845,
+  "checklist": 100,
+  "met": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798677600,
   "r": 0
  }
 ]
