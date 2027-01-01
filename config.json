@@ -17,6 +17,7 @@
     "judgeSizes": false,
     "watch": true,
     "fast": false,
+    "shadow": true,
     "pullback": {
       "enabled": true,
       "timeframe": "4h",

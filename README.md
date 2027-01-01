@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.31.4** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2026.12.31.5** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -489,6 +489,26 @@ your own computer, then browse to the same address there:
 The moving averages and trend lines are for reading only; no strategy trades on them. Charts are drawn with
 [TradingView Lightweight Charts](https://www.tradingview.com/) 4.2.2 (Apache 2.0, license in
 `web/static/vendor/`), served by the app itself, so the page loads nothing from the internet.
+
+## Profit-taking tracker (record only)
+
+With `"shadow": true` in `config.json`, the app records what selling half of a winning trade would have
+done, beside the trade it actually holds. No order, stop or balance changes.
+
+| Rule | Sells half | Buys it back |
+|---|---|---|
+| `channel` | when price reaches the far edge of the medium 4h channel | at the other edge |
+| `reject` | when a candle reaches that edge and closes back inside | at the middle of the channel |
+| `6r` | once, at six times the risk | never |
+
+Channel sales need the trade at least 1R ahead. Shorts are mirrored: they buy back half at the lower
+edge. It reads finished 4h candles, so sales are what resting at those prices would have got, not
+confirmed fills. Trades filled before tracking began are worked out from history and totalled apart.
+
+    go run . shadow     # trade by trade; the totals are also on the books page
+
+The record is `journal/shadow.json`. In the 2021-26 replay each of these rules earned less than holding,
+with smaller drops; this is to see whether live results say otherwise.
 
 ## Timeframes
 

@@ -24,6 +24,7 @@ import (
 	"trendtraderv2025/m/v2/monitor"
 	"trendtraderv2025/m/v2/news"
 	"trendtraderv2025/m/v2/notify"
+	"trendtraderv2025/m/v2/shadow"
 	"trendtraderv2025/m/v2/soxl"
 	"trendtraderv2025/m/v2/strength"
 	"trendtraderv2025/m/v2/ui"
@@ -45,6 +46,7 @@ Usage:
   go run . plan-alert        Today's spot buys and sells, sent to Telegram and email
   go run . test-alert        Send a test message to Telegram and email
   go run . watch             What price did after each real-time warning
+  go run . shadow            What taking profit early would have done, trade by trade
   go run . fast              The fast paper trades and how each rule has done
   go run . strength          The strongest-against-weakest paper book
   go run . bench             The fixed test of the whole pullback bot, against the saved result
@@ -127,6 +129,8 @@ func main() {
 		err = runPaper(args)
 	case "version":
 		fmt.Println("GoTrendTrader " + ui.Version)
+	case "shadow":
+		err = shadow.Report(os.Stdout, shadow.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir))
 	case "test-alert":
 		err = runTestAlert()
 	case "plan-alert":
@@ -284,6 +288,14 @@ func runMonitor(args []string) error {
 	if watcher != nil {
 		panels = append(panels, watcher.Sections)
 	}
+	if mc := cfg.Monitor.WithDefaults(); mc.Shadow && mc.Source != "test" {
+		t, err := newShadow(mc, journal)
+		if err != nil {
+			return err
+		}
+		add(monitor.PageBooks, "PROFIT-TAKING TRACKER", t.Lines, nil)
+		go t.Run(ctx)
+	}
 	if mc := cfg.Monitor.WithDefaults(); mc.Strength.Enabled && mc.Source != "test" {
 		book, err := newStrength(mc)
 		if err != nil {
@@ -439,6 +451,19 @@ func useReads(w *watch.Watcher, mc config.MonitorConfig, desk *judge.Desk) error
 }
 
 // newStrength opens the strength book, with a 4h feed of its own.
+// newShadow records other ways of taking profit beside the bot's trades, with a feed of its own.
+func newShadow(mc config.MonitorConfig, journal *monitor.Journal) (*shadow.Tracker, error) {
+	feeds, err := market.New(mc)
+	if err != nil {
+		return nil, err
+	}
+	four, err := feeds.Build("4h", 5*time.Minute)
+	if err != nil {
+		return nil, err
+	}
+	return shadow.Open(mc.JournalDir, four, journal.Ideas, mc.SourceFees().TakerPct)
+}
+
 func newStrength(mc config.MonitorConfig) (*strength.Book, error) {
 	feeds, err := market.New(mc)
 	if err != nil {
