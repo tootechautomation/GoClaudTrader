@@ -495,8 +495,9 @@
    true
   ],
   "alerted": false,
-  "seen": 1798748100,
-  "r": 0
+  "seen": 1798816500,
+  "closed": 1798816500,
+  "r": 0.2502518518518586
  },
  {
   "id": 21,
@@ -519,8 +520,9 @@
    true
   ],
   "alerted": false,
-  "seen": 1798748100,
-  "r": 0
+  "seen": 1798818000,
+  "closed": 1798818000,
+  "r": 1.442909090909071
  },
  {
   "id": 22,
@@ -543,8 +545,9 @@
    true
   ],
   "alerted": true,
-  "seen": 1798748100,
-  "r": 0
+  "seen": 1798819200,
+  "closed": 1798819200,
+  "r": 0.6997569560047489
  },
  {
   "id": 23,
@@ -567,8 +570,9 @@
    true
   ],
   "alerted": false,
-  "seen": 1798748100,
-  "r": 0
+  "seen": 1798809900,
+  "closed": 1798809900,
+  "r": -1.1724324179504346
  },
  {
   "id": 24,
@@ -591,8 +595,9 @@
    true
   ],
   "alerted": false,
-  "seen": 1798748100,
-  "r": 0
+  "seen": 1798752300,
+  "closed": 1798752300,
+  "r": -1.0450950544844928
  },
  {
   "id": 25,
@@ -615,7 +620,179 @@
    true
   ],
   "alerted": false,
-  "seen": 1798748100,
+  "seen": 1798773000,
+  "closed": 1798773000,
+  "r": -1.2508366101694925
+ },
+ {
+  "id": 26,
+  "coin": "DOGE",
+  "kind": 7,
+  "side": -1,
+  "time": 1798814700,
+  "entry": 0.04623,
+  "stop": 0.04652911650844766,
+  "target": 0.04533265047465702,
+  "score": -0.011304246101614235,
+  "checklist": 70,
+  "met": [
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798820400,
+  "closed": 1798820400,
+  "r": -1.2472882569533696
+ },
+ {
+  "id": 27,
+  "coin": "SOL",
+  "kind": 8,
+  "side": 1,
+  "time": 1798823700,
+  "entry": 61.26,
+  "stop": 59.92,
+  "target": 65.27999999999999,
+  "score": -0.03621682202621332,
+  "checklist": 65,
+  "met": [
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798837800,
+  "closed": 1798837800,
+  "r": -1.0731462686567168
+ },
+ {
+  "id": 28,
+  "coin": "BNB",
+  "kind": 7,
+  "side": -1,
+  "time": 1798838100,
+  "entry": 459.28,
+  "stop": 462.56604717841265,
+  "target": 449.42185846476195,
+  "score": 0.038072289489419375,
+  "checklist": 45,
+  "met": [
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798843500,
+  "closed": 1798843500,
+  "r": 2.77637326547607
+ },
+ {
+  "id": 29,
+  "coin": "BTC",
+  "kind": 1,
+  "side": -1,
+  "time": 1798839900,
+  "entry": 47624.5,
+  "stop": 48093.6,
+  "target": 46217.200000000004,
+  "score": 0.26996093851024383,
+  "checklist": 70,
+  "met": [
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": true,
+  "seen": 1798867500,
+  "r": 0
+ },
+ {
+  "id": 30,
+  "coin": "DOGE",
+  "kind": 1,
+  "side": -1,
+  "time": 1798840200,
+  "entry": 0.04416,
+  "stop": 0.04499,
+  "target": 0.041669999999999985,
+  "score": 0.26249388623913117,
+  "checklist": 90,
+  "met": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": true,
+  "seen": 1798867500,
+  "r": 0
+ },
+ {
+  "id": 31,
+  "coin": "BNB",
+  "kind": 1,
+  "side": -1,
+  "time": 1798843500,
+  "entry": 450.95,
+  "stop": 456,
+  "target": 435.79999999999995,
+  "score": 0.11249982486094556,
+  "checklist": 100,
+  "met": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798867500,
+  "r": 0
+ },
+ {
+  "id": 32,
+  "coin": "ETH",
+  "kind": 1,
+  "side": -1,
+  "time": 1798844700,
+  "entry": 1559.23,
+  "stop": 1577.86,
+  "target": 1503.3400000000004,
+  "score": 0.017544967399395983,
+  "checklist": 70,
+  "met": [
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "alerted": false,
+  "seen": 1798867500,
   "r": 0
  }
 ]

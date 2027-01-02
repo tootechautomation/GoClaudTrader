@@ -1,0 +1,300 @@
+{
+  "since": "2027-01-01T00:20:19.740521606Z",
+  "trades": [
+    {
+      "id": 1,
+      "symbol": "BTC/USD",
+      "side": "short",
+      "filledAt": "2026-12-28T13:38:43.319465444Z",
+      "closed": true,
+      "fromHistory": true,
+      "hold": -38.73535250614098,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "symbol": "SOL/USD",
+      "side": "short",
+      "filledAt": "2026-12-28T16:56:16.030764057Z",
+      "closed": true,
+      "fromHistory": true,
+      "hold": -38.53548164225157,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "symbol": "DOGE/USD",
+      "side": "short",
+      "filledAt": "2026-12-28T20:03:24.621739033Z",
+      "closed": false,
+      "fromHistory": true,
+      "hold": 82.14783480743212,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "symbol": "BNB/USD",
+      "side": "short",
+      "filledAt": "2026-12-28T16:08:46.641831965Z",
+      "closed": true,
+      "fromHistory": true,
+      "hold": -38.79743946389066,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "symbol": "SOXL/USD",
+      "side": "short",
+      "filledAt": "2026-12-28T14:30:41.193387211Z",
+      "closed": true,
+      "fromHistory": true,
+      "hold": -38.41499832657201,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "symbol": "ZEC/USD",
+      "side": "long",
+      "filledAt": "2026-12-28T16:20:54.908852866Z",
+      "closed": false,
+      "fromHistory": true,
+      "hold": 137.3554745920006,
+      "rules": {
+        "6r": {
+          "diff": 43.390093972825774,
+          "fills": [
+            {
+              "at": "2026-12-31T00:00:00Z",
+              "price": 1013.3117142857142
+            }
+          ]
+        },
+        "channel": {
+          "diff": -48.1718467552015,
+          "fills": [
+            {
+              "at": "2026-12-29T04:00:00Z",
+              "price": 827.99
+            }
+          ]
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 7,
+      "symbol": "ETH/USD",
+      "side": "long",
+      "filledAt": "2026-12-29T07:57:52.220656225Z",
+      "closed": false,
+      "fromHistory": true,
+      "hold": -33.263378585899844,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "symbol": "SOXL/USD",
+      "side": "long",
+      "filledAt": "2026-12-29T09:39:08.100242226Z",
+      "closed": true,
+      "fromHistory": true,
+      "hold": -75.76571667978826,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 9,
+      "symbol": "HYPE/USD",
+      "side": "long",
+      "filledAt": "2026-12-29T07:46:03.37160869Z",
+      "closed": true,
+      "fromHistory": true,
+      "hold": -76.83420683568717,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "symbol": "UNI/USD",
+      "side": "long",
+      "filledAt": "2026-12-29T12:16:23.005160698Z",
+      "closed": false,
+      "fromHistory": true,
+      "hold": -29.77493841386999,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 37.16956659939428,
+          "fills": [
+            {
+              "at": "2026-12-31T08:00:00Z",
+              "price": 5.004918918918919
+            },
+            {
+              "at": "2027-01-01T20:00:00Z",
+              "price": 4.709621621621621,
+              "buyBack": true
+            }
+          ]
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 11,
+      "symbol": "ZEC/USD",
+      "side": "long",
+      "filledAt": "2026-12-30T09:33:23.608908417Z",
+      "closed": true,
+      "fromHistory": true,
+      "hold": -10.53985150025449,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "symbol": "HYPE/USD",
+      "side": "long",
+      "filledAt": "2026-12-30T15:36:51.203314843Z",
+      "closed": false,
+      "fromHistory": true,
+      "hold": 87.74075030356725,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 14.822919724599691,
+          "fills": [
+            {
+              "at": "2026-12-31T00:00:00Z",
+              "price": 69.50841860465117
+            }
+          ]
+        },
+        "reject": {
+          "diff": 14.70564062620808,
+          "fills": [
+            {
+              "at": "2026-12-31T00:00:00Z",
+              "price": 69.499
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "symbol": "SOXL/USD",
+      "side": "short",
+      "filledAt": "2026-12-31T14:30:56.856926556Z",
+      "closed": false,
+      "fromHistory": true,
+      "hold": 78.44728061027236,
+      "rules": {
+        "6r": {
+          "diff": 0
+        },
+        "channel": {
+          "diff": 0
+        },
+        "reject": {
+          "diff": 0
+        }
+      }
+    }
+  ]
+}
