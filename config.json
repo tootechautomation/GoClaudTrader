@@ -18,6 +18,7 @@
     "watch": true,
     "fast": false,
     "shadow": true,
+    "newsWatch": true,
     "pullback": {
       "enabled": true,
       "timeframe": "4h",

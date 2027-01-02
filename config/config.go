@@ -113,6 +113,7 @@ type MonitorConfig struct {
 	JudgeSizes  bool           `json:"judgeSizes"`  // let the verdict change the order's size; off since testing showed it cost money
 	Fast        bool           `json:"fast"`        // paper trade big moves on 15m candles, apart from the account; needs watch
 	Shadow      bool           `json:"shadow"`      // record other ways of taking profit beside the bot's trades
+	NewsWatch   bool           `json:"newsWatch"`   // record what cutting longs on war news would have done; needs judge
 	PerpSymbols []string       `json:"perpSymbols"` // extra contracts, such as "SOXL/USD", for the pullback orders only
 	Pullback    PullbackConfig `json:"pullback"`
 	Strength    StrengthConfig `json:"strength"` // paper book: long the strongest coins, short the weakest

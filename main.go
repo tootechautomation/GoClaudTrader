@@ -23,6 +23,7 @@ import (
 	"trendtraderv2025/m/v2/market"
 	"trendtraderv2025/m/v2/monitor"
 	"trendtraderv2025/m/v2/news"
+	"trendtraderv2025/m/v2/newswatch"
 	"trendtraderv2025/m/v2/notify"
 	"trendtraderv2025/m/v2/shadow"
 	"trendtraderv2025/m/v2/soxl"
@@ -47,6 +48,7 @@ Usage:
   go run . test-alert        Send a test message to Telegram and email
   go run . watch             What price did after each real-time warning
   go run . shadow            What taking profit early would have done, trade by trade
+  go run . newswatch         What cutting longs on war news would have done
   go run . fast              The fast paper trades and how each rule has done
   go run . strength          The strongest-against-weakest paper book
   go run . bench             The fixed test of the whole pullback bot, against the saved result
@@ -131,6 +133,8 @@ func main() {
 		fmt.Println("GoTrendTrader " + ui.Version)
 	case "shadow":
 		err = shadow.Report(os.Stdout, shadow.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir))
+	case "newswatch":
+		err = newswatch.Report(os.Stdout, newswatch.Path(mustLoadConfig().Monitor.WithDefaults().JournalDir))
 	case "test-alert":
 		err = runTestAlert()
 	case "plan-alert":
@@ -261,6 +265,22 @@ func runMonitor(args []string) error {
 			desk.Story = watcher.Headline
 		}
 	}
+	var onNews *newswatch.Watch
+	if mc := cfg.Monitor.WithDefaults(); mc.NewsWatch && desk != nil {
+		if onNews, err = newNewsWatch(mc, journal); err != nil {
+			return err
+		}
+		onNews.Notify = func(text string) {
+			if alerts != nil {
+				alerts.Send(text)
+			}
+			if !ui.IsInteractive() {
+				fmt.Println(text)
+			}
+		}
+		desk.Fresh = onNews.Headline
+		go onNews.Run(ctx)
+	}
 	if desk != nil {
 		go desk.Run(ctx)
 	}
@@ -284,6 +304,9 @@ func runMonitor(args []string) error {
 	}
 	if desk != nil {
 		add(monitor.PageSignals, "NEWS AND JUDGE", desk.Lines, nil)
+	}
+	if onNews != nil {
+		panels = append(panels, onNews.Sections)
 	}
 	if watcher != nil {
 		panels = append(panels, watcher.Sections)
@@ -450,7 +473,19 @@ func useReads(w *watch.Watcher, mc config.MonitorConfig, desk *judge.Desk) error
 	return nil
 }
 
-// newStrength opens the strength book, with a 4h feed of its own.
+// newNewsWatch records what acting on war news would have done, with a feed of its own.
+func newNewsWatch(mc config.MonitorConfig, journal *monitor.Journal) (*newswatch.Watch, error) {
+	feeds, err := market.New(mc)
+	if err != nil {
+		return nil, err
+	}
+	hourly, err := feeds.Build("1h", time.Minute)
+	if err != nil {
+		return nil, err
+	}
+	return newswatch.Open(mc.JournalDir, hourly, journal.Ideas, mc.SourceFees().TakerPct)
+}
+
 // newShadow records other ways of taking profit beside the bot's trades, with a feed of its own.
 func newShadow(mc config.MonitorConfig, journal *monitor.Journal) (*shadow.Tracker, error) {
 	feeds, err := market.New(mc)
@@ -464,6 +499,7 @@ func newShadow(mc config.MonitorConfig, journal *monitor.Journal) (*shadow.Track
 	return shadow.Open(mc.JournalDir, four, journal.Ideas, mc.SourceFees().TakerPct)
 }
 
+// newStrength opens the strength book, with a 4h feed of its own.
 func newStrength(mc config.MonitorConfig) (*strength.Book, error) {
 	feeds, err := market.New(mc)
 	if err != nil {

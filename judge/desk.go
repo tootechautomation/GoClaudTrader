@@ -55,6 +55,8 @@ type Desk struct {
 	Notify func(text string) // adverse headlines, once each; may be nil
 	// Story is called once for each new headline, with the symbol it bears on; may be nil.
 	Story func(symbol, title string)
+	// Fresh is called once for each new headline, whatever it is about; may be nil.
+	Fresh func(title string)
 
 	src    Sources
 	client *http.Client
@@ -135,6 +137,7 @@ func (d *Desk) headlines(ctx context.Context) {
 	d.mu.Lock()
 	var fresh []string
 	var stories [][2]string
+	var news []string
 	if len(found) > 0 {
 		d.stories = found
 		for _, s := range found {
@@ -144,6 +147,7 @@ func (d *Desk) headlines(ctx context.Context) {
 			}
 			if time.Since(s.at) < time.Hour && !d.seen[s.title] {
 				d.seen[s.title] = true
+				news = append(news, s.title)
 				if about(s.title, "BTC") {
 					stories = append(stories, [2]string{"BTC/USD", s.title})
 				}
@@ -157,6 +161,11 @@ func (d *Desk) headlines(ctx context.Context) {
 	if d.Story != nil {
 		for _, x := range stories {
 			d.Story(x[0], x[1])
+		}
+	}
+	if d.Fresh != nil {
+		for _, title := range news {
+			d.Fresh(title)
 		}
 	}
 	if d.Notify != nil && len(fresh) > 0 {

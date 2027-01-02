@@ -1,6 +1,6 @@
 # GoTrendTrader: Trade Monitor
 
-**Version 2026.12.31.5** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
+**Version 2027.01.02.1** (also in `version.txt`). The running app shows it at the top of the screen, and `go run . version`
 prints it. If they differ from the repo, pull and restart the app.
 
 Watches the market, applies its strategies, and **reports** trade ideas as limit orders
@@ -509,6 +509,27 @@ confirmed fills. Trades filled before tracking began are worked out from history
 
 The record is `journal/shadow.json`. In the 2021-26 replay each of these rules earned less than holding,
 with smaller drops; this is to see whether live results say otherwise.
+
+## News watch (record only)
+
+With `"newsWatch": true` in `config.json` (it needs `judge`, which reads the headlines), the app records
+what acting on war news would have done. No order, stop or balance changes.
+
+1. A headline reporting fighting between major powers starting, spreading or about to starts a watch.
+   It lasts 48 hours from the latest such headline.
+2. It is **confirmed** if a 1h Bitcoin candle then closes below the low of the 12 hours before it.
+3. For each long open at that moment it compares holding with halving it, closing it, and closing it
+   and shorting (first stop 2 four-hour ranges, trailing 6).
+4. For longs filled during a watch it also records what half size or skipping them would have done.
+
+    go run . newswatch     # watch by watch; the totals are also on the signals page
+
+You get a message when a watch starts and when it is confirmed. The record is `journal/newswatch.json`.
+Headlines are picked by keywords, from the same feeds as the judge (Cointelegraph, BBC World, Yahoo), so
+expect false alarms, misses and reports that arrive after price has moved. Russia and Ukraine are left
+out, or the watch would never end. The 48 and 12 hours are first guesses. In 2021-26 testing, cutting
+longs or shorting on a sharp price drop alone mostly lost money; whether news adds anything is what this
+is here to find out.
 
 ## Timeframes
 
